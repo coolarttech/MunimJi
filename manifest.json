@@ -1,0 +1,25 @@
+{
+  "name": "MunimJi — Digital Billing & Khata",
+  "short_name": "MunimJi",
+  "description": "Grahani, Student, Teacher aur Dukandar ke liye digital hisab-kitab aur billing app.",
+  "start_url": "./dashboard.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071B36",
+  "theme_color": "#071B36",
+  "icons": [
+    {
+      "src": "dukandar favicon.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "dukandar favicon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
