@@ -127,17 +127,17 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Dukandar Seamless White-Merged GIF Loader Splash */
+    /* Orbital Splash Loader: Shutter BG + Rotating Pastel Feature Ring + Center Malik Photo */
     .dukandar-splash-overlay {
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: #FFFFFF;
+      background: #0F172A;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     .dukandar-splash-overlay.fade-out {
@@ -145,34 +145,131 @@
       visibility: hidden;
       pointer-events: none;
     }
-    .dukandar-gif-stage {
-      width: min(310px, 76vw);
-      background: #FFFFFF;
+    .mj-shutter-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+      opacity: 0.42;
+      filter: brightness(0.68) contrast(1.06);
+    }
+    .mj-shutter-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: radial-gradient(circle at center, rgba(7, 27, 54, 0.52) 0%, rgba(5, 19, 38, 0.88) 78%);
+    }
+    .mj-orbit-stage {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
-    .dukandar-gif-stage img {
+    .mj-orbit-ring {
+      position: relative;
+      width: var(--orbit-size, 320px);
+      height: var(--orbit-size, 320px);
+      border-radius: 9999px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      animation: mjOrbitSpin 16s linear infinite;
+      --orbit-size: 310px;
+      --card-w: 84px;
+      --card-h: 34px;
+    }
+    @media (min-width: 640px) {
+      .mj-orbit-ring {
+        --orbit-size: 450px;
+        --card-w: 116px;
+        --card-h: 38px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .mj-orbit-ring {
+        --orbit-size: 540px;
+        --card-w: 132px;
+        --card-h: 42px;
+      }
+    }
+    .mj-orbit-node {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--card-w);
+      height: var(--card-h);
+      margin-top: calc(var(--card-h) / -2);
+      margin-left: calc(var(--card-w) / -2);
+      transform: rotate(var(--angle)) translateY(calc(var(--orbit-size) / -2)) rotate(calc(var(--angle) * -1));
+    }
+    .mj-orbit-counter {
       width: 100%;
-      height: auto;
+      height: 100%;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 8px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #0F172A;
+      background: var(--pastel-bg, #E0F2FE);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      animation: mjCounterSpin 16s linear infinite;
+    }
+    @media (min-width: 640px) {
+      .mj-orbit-counter {
+        font-size: 11px;
+        gap: 5px;
+      }
+    }
+    @keyframes mjOrbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes mjCounterSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+    .mj-center-malik-wrap {
+      position: absolute;
+      z-index: 6;
+      bottom: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+    .mj-center-malik-img {
+      height: clamp(220px, 44vh, 390px);
+      width: auto;
       object-fit: contain;
-      display: block;
-      mix-blend-mode: multiply;
-      filter: contrast(1.04) brightness(1.03);
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
     }
     .dukandar-splash-brand {
       position: fixed;
-      bottom: 24px;
+      bottom: 14px;
       left: 0;
       right: 0;
+      z-index: 8;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 2px;
       text-align: center;
-      color: #64748B;
+      color: #E2E8F0;
       font-size: 11px;
       font-weight: 600;
     }
@@ -182,14 +279,21 @@
       gap: 6px;
       flex-wrap: wrap;
       justify-content: center;
+      background: rgba(7, 27, 54, 0.78);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .dukandar-splash-brand img {
-      height: 18px;
+      height: 15px;
       width: auto;
+      background: #FFFFFF;
+      padding: 1px 5px;
+      border-radius: 5px;
       object-fit: contain;
     }
     .dukandar-splash-brand strong {
-      color: #071B36;
+      color: #34D399;
       font-weight: 800;
     }
 
@@ -628,12 +732,19 @@
 </head>
 <body data-theme="munimji" class="tier-trial min-h-screen flex flex-col">
 
-  <!-- Dukandar Welcome GIF Loader (Blends seamlessly into white background) -->
-  <div id="dukandarSplashOverlay" class="dukandar-splash-overlay hidden" role="status" aria-label="दुकानदार डैशबोर्ड लोड हो रहा है">
-    <div class="dukandar-gif-stage">
-      <img id="dukandarGifImg" src="gif dukandar.gif" alt="MunimJi Dukandar Edition" />
+  <!-- Orbital Splash Loader: Shutter Background + Rotating Pastel Feature Ring + Center Malik Photo -->
+  <div id="dukandarSplashOverlay" class="dukandar-splash-overlay hidden" role="status" aria-label="MunimJi डैशबोर्ड लोड हो रहा है">
+    <img src="Shutter copy.jpg" alt="Shop Shutter" class="mj-shutter-bg" />
+    <div class="mj-shutter-scrim"></div>
+
+    <div class="mj-orbit-stage">
+      <div id="mjOrbitRing" class="mj-orbit-ring"></div>
+
+      <div class="mj-center-malik-wrap">
+        <img src="malik photo.png" alt="MunimJi" class="mj-center-malik-img" />
+      </div>
     </div>
-    <div class="text-xs font-extrabold text-[#071B36] mt-2 tracking-wide">दुकानदार खाता खुल रहा है...</div>
+
     <div class="dukandar-splash-brand">
       <div class="dukandar-splash-brand-row">
         <span>Powered by</span>
@@ -1775,7 +1886,34 @@
       general: "सामान्य खाता"
     };
 
-    // Dynamic Favicon & Dukandar Welcome GIF Splash Handler
+    // Build 12 Pastel Feature Orbit Cards (Shopkeeper + Grahani + Common MunimJi Features)
+    (function buildPastelFeatureOrbit() {
+      const ring = document.getElementById("mjOrbitRing");
+      if (!ring) return;
+      const orbitItems = [
+        { label: "डिजिटल बिल", bg: "#DCFCE7" },
+        { label: "उधार खाता", bg: "#FEF3C7" },
+        { label: "गल्ला रिपोर्ट", bg: "#E0F2FE" },
+        { label: "वेंडर सूची", bg: "#FCE7F3" },
+        { label: "UPI QR पेमेंट", bg: "#EDE9FE" },
+        { label: "लेने-देने खाता", bg: "#CCFBF1" },
+        { label: "गृहणी बजट", bg: "#FFEDD5" },
+        { label: "दूध / राशन", bg: "#E0E7FF" },
+        { label: "पॉकेट मनी", bg: "#FEF9C3" },
+        { label: "ट्यूशन फ़ीस", bg: "#DCFCE7" },
+        { label: "वॉयस टाइपिंग", bg: "#E0F2FE" },
+        { label: "WhatsApp पर्ची", bg: "#FCE7F3" }
+      ];
+      const total = orbitItems.length;
+      ring.innerHTML = orbitItems
+        .map((it, i) => {
+          const deg = (360 / total) * i;
+          return `<div class="mj-orbit-node" style="--angle:${deg}deg;"><div class="mj-orbit-counter" style="--pastel-bg:${it.bg};">${it.label}</div></div>`;
+        })
+        .join("");
+    })();
+
+    // Dynamic Favicon & Orbital Splash Handler (~2.8s so it finishes before 3s)
     function updateCategoryFaviconAndSplash(categoryKey, triggerSplash = false) {
       const isDukandar = categoryKey === "shop";
       const favLink = document.getElementById("dynamicFavicon");
@@ -1789,21 +1927,6 @@
         if (appleLink) {
           appleLink.href = "dukandar favicon.jpg";
         }
-        try { localStorage.setItem("mj_last_category", "shop"); } catch (_) {}
-
-        if (triggerSplash && !dukandarSplashShown) {
-          dukandarSplashShown = true;
-          const splashEl = document.getElementById("dukandarSplashOverlay");
-          const gifEl = document.getElementById("dukandarGifImg");
-          if (splashEl && gifEl) {
-            gifEl.src = `gif dukandar.gif?v=${Date.now()}`;
-            splashEl.classList.remove("hidden", "fade-out");
-            setTimeout(() => {
-              splashEl.classList.add("fade-out");
-              setTimeout(() => splashEl.classList.add("hidden"), 480);
-            }, 2200);
-          }
-        }
       } else {
         if (favLink) {
           favLink.type = "image/png";
@@ -1812,14 +1935,25 @@
         if (appleLink) {
           appleLink.href = "favicon.png";
         }
-        try { localStorage.setItem("mj_last_category", categoryKey || "general"); } catch (_) {}
+      }
+      try { localStorage.setItem("mj_last_category", categoryKey || "general"); } catch (_) {}
+
+      if (triggerSplash && !dukandarSplashShown) {
+        dukandarSplashShown = true;
+        const splashEl = document.getElementById("dukandarSplashOverlay");
+        if (splashEl) {
+          splashEl.classList.remove("hidden", "fade-out");
+          setTimeout(() => {
+            splashEl.classList.add("fade-out");
+            setTimeout(() => splashEl.classList.add("hidden"), 350);
+          }, 2450);
+        }
       }
     }
 
     try {
-      if (localStorage.getItem("mj_last_category") === "shop") {
-        updateCategoryFaviconAndSplash("shop", true);
-      }
+      const cachedCat = localStorage.getItem("mj_last_category") || "shop";
+      updateCategoryFaviconAndSplash(cachedCat, true);
     } catch (_) {}
 
     function isProAccount() {
