@@ -3,185 +3,329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>लॉगिन / शुरू करें — MunimJi by Cool Art®</title>
-  <link rel="manifest" href="manifest.json" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#071B36" />
+  <title>लॉगिन करें — MunimJi by Cool Art®</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navyPrimary: "#071b36",
-            emeraldAccent: "#079d76"
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { padding-bottom: 64px; }
-    @media (max-width: 768px) { body { padding-bottom: 70px; } }
-    .google-gsi-btn {
+    * {
+      box-sizing: border-box;
+      letter-spacing: normal;
+      word-spacing: normal;
+      font-stretch: normal;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Clean Header matching demo.jpg (No top green strip) */
+    .login-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .login-header-in {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-home-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand-home-link img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .back-site-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .back-site-link:hover {
+      background: #F1F5F9;
+      color: #071B36;
+    }
+
+    /* Shutter Stage with Slow Pastel Orbit & Center Malik Photo */
+    .shutter-stage {
+      position: relative;
       width: 100%;
+      flex: 1;
+      min-height: 430px;
+      background: #F8FAFC;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      background: #ffffff;
-      color: #1f1f1f;
-      border: 1px solid #dadce0;
-      border-radius: 9999px;
-      padding: 11px 20px;
-      font-family: "Roboto", "Segoe UI", Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.25px;
-      cursor: pointer;
-      box-shadow: 0 1px 2px rgba(60, 64, 67, 0.12);
-      transition: background-color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
-    .google-gsi-btn:hover:not(:disabled) {
-      background: #f8faff;
-      border-color: #c6dafc;
-      box-shadow: 0 1px 3px rgba(60, 64, 67, 0.22);
+    .shutter-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
     }
-    .google-gsi-btn:active:not(:disabled) { background: #eef3fe; }
-    .google-gsi-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    .mj-fixed-footer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 70; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); border-top: 1px solid #e2e8f0; box-shadow: 0 -6px 24px rgba(7, 27, 54, 0.06); padding: 8px 20px; color: #334155; font-size: 12px; }
-    .mj-ff-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .mj-ff-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .mj-ff-coolart-img { height: 16px; width: auto; object-fit: contain; display: block; }
-    .mj-ff-mj-img { height: 18px; width: auto; object-fit: contain; display: inline-block; }
-    .mj-ff-sep { color: #cbd5e1; }
-    .mj-ff-phone { color: #0f294a; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
-    .mj-ff-phone:hover { color: #079d76; }
-    .mj-ff-right { display: inline-flex; align-items: center; gap: 6px; color: #64748b; font-size: 12px; white-space: nowrap; }
-    .mj-ff-right strong { color: #0f294a; font-weight: 800; }
-    @media (max-width: 768px) {
-      .mj-fixed-footer { padding: 8px 12px; }
-      .mj-ff-inner { flex-direction: column; justify-content: center; gap: 3px; text-align: center; }
-      .mj-ff-left { justify-content: center; gap: 0; }
-      .mj-ff-coolart-img, .mj-ff-sep, .mj-ff-phone { display: none; }
-      .mj-ff-copy { font-size: 11px; color: #475569; }
-      .mj-ff-right { font-size: 11px; flex-wrap: wrap; justify-content: center; gap: 4px; }
-      .mj-ff-mj-img { height: 16px; }
+    /* Slow Motion Pastel Orbit Ring */
+    .orbit-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orbit-wheel {
+      position: relative;
+      --wheel-size: 310px;
+      --pill-w: 92px;
+      --pill-h: 34px;
+      width: var(--wheel-size);
+      height: var(--wheel-size);
+      border-radius: 9999px;
+      border: 1px dashed rgba(15, 41, 74, 0.16);
+      animation: slowOrbitSpin 28s linear infinite;
+    }
+    @media (min-width: 640px) {
+      .orbit-wheel {
+        --wheel-size: 420px;
+        --pill-w: 118px;
+        --pill-h: 38px;
+      }
+    }
+    .orbit-item {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--pill-w);
+      height: var(--pill-h);
+      margin-top: calc(var(--pill-h) / -2);
+      margin-left: calc(var(--pill-w) / -2);
+      transform: rotate(var(--deg)) translateY(calc(var(--wheel-size) / -2)) rotate(calc(var(--deg) * -1));
+    }
+    .orbit-pill {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: var(--bg-pastel, #E0F2FE);
+      color: #0F172A;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      animation: slowCounterSpin 28s linear infinite;
+    }
+    @media (min-width: 640px) {
+      .orbit-pill { font-size: 11px; }
+    }
+    @keyframes slowOrbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes slowCounterSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    /* Malik Photo standing cleanly in center */
+    .malik-center-box {
+      position: relative;
+      z-index: 4;
+      margin-left: calc(var(--wheel-size, 310px) * -1);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .malik-center-box img {
+      height: clamp(270px, 46vh, 410px);
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.18));
+    }
+
+    /* Bottom Google Sign-In & Footer Section matching demo.jpg */
+    .login-bottom-area {
+      background: #FFFFFF;
+      padding: 20px 16px 24px;
+      text-align: center;
+      border-top: 1px solid #F1F5F9;
+      position: relative;
+      z-index: 10;
+    }
+    .google-pill-btn {
+      width: min(440px, 100%);
+      margin: 0 auto;
+      background: #FFFFFF;
+      color: #1E293B;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 9999px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+    .google-pill-btn:hover {
+      border-color: #94A3B8;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+    .google-pill-btn:active {
+      transform: scale(0.99);
+    }
+    .status-note {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #DC2626;
+      font-weight: 600;
+      min-height: 16px;
+    }
+    .login-footer-copy {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #334155;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .powered-line {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #334155;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .powered-line img {
+      height: 16px;
+      width: auto;
+      object-fit: contain;
+      vertical-align: middle;
     }
   </style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800 flex flex-col justify-between">
-
-  <div class="bg-gradient-to-r from-[#067a5c] to-[#0aa67d] text-white text-xs py-2.5 px-4 text-center font-semibold">
-    MunimJi by Cool Art® — 7 दिन का फ्री डेमो व आसान क्लाउड लॉगिन ·
-    <a href="https://wa.me/919458614610?text=Namaste%2C%20mujhe%20MunimJi%20ka%20demo%20chahiye" target="_blank" rel="noopener" class="underline font-bold">WhatsApp सहायता: 9458614610</a>
-  </div>
-
-  <header class="bg-white border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3">
-        <img src="logo.png" alt="MunimJi by Cool Art®" class="h-10 w-auto object-contain" />
+<body>
+  <header class="login-header">
+    <div class="login-header-in">
+      <a href="index.html" class="brand-home-link" aria-label="MunimJi Home">
+        <img src="logo.png" alt="MunimJi by Cool Art®" />
       </a>
-      <a href="index.html" class="text-sm font-bold text-slate-600 hover:text-navyPrimary">← मुख्य वेबसाइट पर जाएं</a>
+      <a href="index.html" class="back-site-link">← मुख्य वेबसाइट पर जाएं</a>
     </div>
   </header>
 
-  <main class="flex-grow flex items-center justify-center px-4 py-10 relative z-10">
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200 p-7 relative z-20">
-      <div class="text-center mb-6">
-        <span class="inline-block bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
-          डिजिटल मुनीम · क्लाउड एक्सेस
-        </span>
-        <h1 class="text-2xl font-extrabold text-navyPrimary">अपने खाते में प्रवेश करें</h1>
-        <p class="text-xs text-slate-500 mt-1">नए यूज़र्स को स्वतः 7 दिन का फ्री डेमो मिलता है</p>
-      </div>
+  <section class="shutter-stage" aria-label="MunimJi Shutter Showcase">
+    <img src="Shutter copy.jpg" alt="Shop Shutter" class="shutter-bg-img" />
 
-      <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-2xl mb-5 text-xs font-extrabold">
-        <button type="button" id="tabLogin" class="py-2.5 rounded-xl bg-white text-navyPrimary shadow-sm">लॉगिन करें</button>
-        <button type="button" id="tabSignup" class="py-2.5 rounded-xl text-slate-600">नया खाता बनाएं</button>
-      </div>
-
-      <div id="authMessage" class="hidden mb-4 p-3 rounded-xl text-xs font-bold"></div>
-
-      <button type="button" id="googleLoginBtn" class="google-gsi-btn mb-5" aria-label="Google से जारी रखें">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.72z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
-        </svg>
-        <span id="googleBtnText">Google से जारी रखें</span>
-      </button>
-
-      <div class="relative flex items-center my-4">
-        <div class="flex-grow border-t border-slate-200"></div>
-        <span class="px-3 text-[11px] font-bold text-slate-400 uppercase">या ईमेल व पासवर्ड/PIN से</span>
-        <div class="flex-grow border-t border-slate-200"></div>
-      </div>
-
-      <form id="authForm" class="space-y-4">
-        <div id="signupExtraFields" class="hidden space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">आपका नाम / व्यापार या घर का नाम</label>
-            <input type="text" id="fullNameInput" placeholder="जैसे: शर्मा किराना / घरेलू बजट" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emeraldAccent focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल नंबर (वैकल्पिक)</label>
-            <input type="tel" id="phoneInput" maxlength="10" placeholder="9458614610" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emeraldAccent focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">उपयोग श्रेणी</label>
-            <select id="businessTypeInput" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emeraldAccent focus:outline-none">
-              <option value="shop">दुकानदार / किराना / रिटेल</option>
-              <option value="mandi">मंडी, बीज व थोक व्यापार</option>
-              <option value="school">स्कूल, कोचिंग व टीचर</option>
-              <option value="household">गृहणी / स्टूडेंट / पर्सनल हिसाब</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">ईमेल पता</label>
-          <input type="email" id="emailInput" required placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emeraldAccent focus:outline-none" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">पासवर्ड या PIN (कम से कम 6 अक्षर)</label>
-          <input type="password" id="passwordInput" required minlength="6" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emeraldAccent focus:outline-none" />
-        </div>
-
-        <button type="submit" id="submitAuthBtn" class="w-full py-3.5 rounded-2xl bg-emeraldAccent hover:bg-[#068664] text-white font-extrabold text-sm shadow-md transition">
-          लॉगिन करें 🚀
-        </button>
-      </form>
-
-      <div class="mt-5 pt-4 border-t border-slate-100 text-center">
-        <a href="https://wa.me/919458614610?text=Namaste%2C%20mujhe%20MunimJi%20login%20ya%20demo%20mein%20sahayata%20chahiye" target="_blank" rel="noopener" class="text-xs font-bold text-emerald-700 hover:underline">
-          लॉगिन या डेमो में मदद चाहिए? WhatsApp करें →
-        </a>
+    <div class="orbit-layer">
+      <div id="loginOrbitWheel" class="orbit-wheel"></div>
+      <div class="malik-center-box">
+        <img src="malik photo.png" alt="MunimJi" />
       </div>
     </div>
-  </main>
+  </section>
 
-  <footer class="mj-fixed-footer" role="contentinfo">
-    <div class="mj-ff-inner">
-      <div class="mj-ff-left">
-        <img src="cool art logo.png" alt="Cool Art" class="mj-ff-coolart-img" />
-        <span class="mj-ff-copy">© 2026 <strong>Cool Art®</strong>. All Rights Reserved.</span>
-        <span class="mj-ff-sep">|</span>
-        <a href="tel:+919458614610" class="mj-ff-phone">📞 Helpline: +91 9458614610</a>
-      </div>
-      <div class="mj-ff-right">
+  <div class="login-bottom-area">
+    <button type="button" id="googleLoginBtn" class="google-pill-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.92z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+      </svg>
+      <span>Google से जारी रखें</span>
+    </button>
+
+    <div id="loginStatusMsg" class="status-note"></div>
+
+    <div class="login-footer-copy">
+      <div>© 2026 Cool Art®. All Rights Reserved.</div>
+      <div class="powered-line">
         <span>Powered by</span>
-        <img src="logo.png" alt="MunimJi by Cool Art®" class="mj-ff-mj-img" />
+        <img src="logo.png" alt="MunimJi" />
         <span>• Developed by <strong>Cool Art®</strong></span>
       </div>
     </div>
-  </footer>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    (function buildSlowPastelOrbit() {
+      const wheel = document.getElementById("loginOrbitWheel");
+      if (!wheel) return;
+      const items = [
+        { label: "डिजिटल बिल", bg: "#DCFCE7" },
+        { label: "उधार खाता", bg: "#FEF3C7" },
+        { label: "गल्ला रिपोर्ट", bg: "#E0F2FE" },
+        { label: "वेंडर सूची", bg: "#FCE7F3" },
+        { label: "UPI QR पेमेंट", bg: "#EDE9FE" },
+        { label: "लेने-देने खाता", bg: "#CCFBF1" },
+        { label: "गृहणी बजट", bg: "#FFEDD5" },
+        { label: "दूध / राशन", bg: "#E0E7FF" },
+        { label: "पॉकेट मनी", bg: "#FEF9C3" },
+        { label: "ट्यूशन फ़ीस", bg: "#DCFCE7" },
+        { label: "वॉयस टाइपिंग", bg: "#E0F2FE" },
+        { label: "WhatsApp पर्ची", bg: "#FCE7F3" }
+      ];
+      wheel.innerHTML = items
+        .map((it, idx) => {
+          const deg = (360 / items.length) * idx;
+          return `<div class="orbit-item" style="--deg:${deg}deg;"><div class="orbit-pill" style="--bg-pastel:${it.bg};">${it.label}</div></div>`;
+        })
+        .join("");
+    })();
+  </script>
 
   <script type="module">
     import {
@@ -190,152 +334,58 @@
       signInWithPopup,
       signInWithRedirect,
       getRedirectResult,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
       onAuthStateChanged,
       ensureUserProfile,
       SUPER_ADMIN_EMAIL
     } from "./firebase-config.js";
 
-    let isSignup = false;
-    let isRedirecting = false;
-    const tabLogin = document.getElementById("tabLogin");
-    const tabSignup = document.getElementById("tabSignup");
-    const signupExtra = document.getElementById("signupExtraFields");
-    const submitBtn = document.getElementById("submitAuthBtn");
-    const msgBox = document.getElementById("authMessage");
-    const authForm = document.getElementById("authForm");
-    const googleBtn = document.getElementById("googleLoginBtn");
-    const googleBtnText = document.getElementById("googleBtnText");
+    const statusEl = document.getElementById("loginStatusMsg");
+    const loginBtn = document.getElementById("googleLoginBtn");
 
-    function showMessage(text, isError = true) {
-      msgBox.textContent = text;
-      msgBox.className = `mb-4 p-3 rounded-xl text-xs font-bold ${
-        isError
-          ? "bg-red-50 text-red-700 border border-red-200"
-          : "bg-emerald-50 text-emerald-700 border border-emerald-200"
-      }`;
-      msgBox.classList.remove("hidden");
+    function routeAuthenticatedUser(user) {
+      if (!user) return;
+      const isAdmin = (user.email || "").toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase();
+      window.location.replace(isAdmin ? "admin.html" : "dashboard.html");
     }
-
-    async function completeLoginAndRedirect(user, extraData = {}) {
-      if (isRedirecting) return;
-      isRedirecting = true;
-      const target = (user.email || "").toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase()
-        ? "admin.html"
-        : "dashboard.html";
-      try {
-        await ensureUserProfile(user, extraData);
-      } catch (err) {
-        showMessage("प्रोफाइल सेव करने में समस्या: " + (err?.message || err), true);
-      }
-      window.location.replace(target);
-    }
-
-    function friendlyAuthError(err) {
-      const code = err?.code || "";
-      if (code === "auth/unauthorized-domain") {
-        return "डोमेन की अनुमति नहीं मिली है। Firebase Console > Authentication > Settings > Authorized domains में coolarttech.github.io जोड़ें।";
-      }
-      if (code === "auth/popup-closed-by-user") {
-        return "Google लॉगिन विंडो बंद कर दी गई थी। दोबारा क्लिक करें।";
-      }
-      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-        return "ईमेल या पासवर्ड/PIN सही नहीं है।";
-      }
-      if (code === "auth/email-already-in-use") {
-        return "यह ईमेल पहले से पंजीकृत है। कृपया 'लॉगिन करें' टैब से लॉगिन करें।";
-      }
-      return err?.message || "लॉगिन में समस्या आई है।";
-    }
-
-    tabLogin.addEventListener("click", () => {
-      isSignup = false;
-      tabLogin.className = "py-2.5 rounded-xl bg-white text-navyPrimary shadow-sm";
-      tabSignup.className = "py-2.5 rounded-xl text-slate-600";
-      signupExtra.classList.add("hidden");
-      submitBtn.textContent = "लॉगिन करें 🚀";
-      msgBox.classList.add("hidden");
-    });
-
-    tabSignup.addEventListener("click", () => {
-      isSignup = true;
-      tabSignup.className = "py-2.5 rounded-xl bg-white text-navyPrimary shadow-sm";
-      tabLogin.className = "py-2.5 rounded-xl text-slate-600";
-      signupExtra.classList.remove("hidden");
-      submitBtn.textContent = "7-दिन फ्री डेमो के साथ खाता बनाएं ✨";
-      msgBox.classList.add("hidden");
-    });
 
     getRedirectResult(auth)
-      .then(async (result) => {
-        if (result?.user) {
-          await completeLoginAndRedirect(result.user);
+      .then(async (res) => {
+        if (res && res.user) {
+          await ensureUserProfile(res.user);
+          routeAuthenticatedUser(res.user);
         }
       })
-      .catch((err) => {
-        if (err?.code) showMessage(friendlyAuthError(err), true);
-      });
+      .catch(() => {});
 
-    googleBtn.addEventListener("click", async (e) => {
-      e.preventDefault();
-      if (googleBtn.disabled || isRedirecting) return;
-      googleBtn.disabled = true;
-      googleBtnText.textContent = "लॉगिन हो रहा है...";
-      showMessage("Google पॉपअप खुल रहा है...", false);
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        try { await ensureUserProfile(user); } catch (_) {}
+        routeAuthenticatedUser(user);
+      }
+    });
 
+    loginBtn.addEventListener("click", async () => {
+      statusEl.textContent = "";
+      loginBtn.disabled = true;
       try {
         const result = await signInWithPopup(auth, googleProvider);
-        showMessage("लॉगिन सफल! प्रोफाइल व डैशबोर्ड तैयार हो रहा है...", false);
-        await completeLoginAndRedirect(result.user);
+        if (result && result.user) {
+          await ensureUserProfile(result.user);
+          routeAuthenticatedUser(result.user);
+        }
       } catch (err) {
-        if (err?.code === "auth/popup-blocked") {
-          showMessage("पॉपअप ब्लॉक है, रीडायरेक्ट से खोला जा रहा है...", false);
+        if (err && (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request")) {
           try {
             await signInWithRedirect(auth, googleProvider);
             return;
-          } catch (redirErr) {
-            googleBtn.disabled = false;
-            googleBtnText.textContent = "Google से जारी रखें";
-            showMessage(friendlyAuthError(redirErr), true);
+          } catch (rErr) {
+            statusEl.textContent = rErr.message || "लॉगिन नहीं हो सका।";
           }
         } else {
-          googleBtn.disabled = false;
-          googleBtnText.textContent = "Google से जारी रखें";
-          showMessage(friendlyAuthError(err), true);
+          statusEl.textContent = err.message || "Google लॉगिन में समस्या आई।";
         }
-      }
-    });
-
-    authForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (submitBtn.disabled || isRedirecting) return;
-      const email = document.getElementById("emailInput").value.trim();
-      const password = document.getElementById("passwordInput").value;
-      submitBtn.disabled = true;
-
-      try {
-        if (isSignup) {
-          const displayName = document.getElementById("fullNameInput").value.trim() || "MunimJi User";
-          const phone = document.getElementById("phoneInput").value.trim();
-          const businessType = document.getElementById("businessTypeInput").value;
-          showMessage("खाता बनाया जा रहा है...", false);
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
-          await completeLoginAndRedirect(cred.user, { displayName, phone, businessType });
-        } else {
-          showMessage("लॉगिन हो रहा है...", false);
-          const cred = await signInWithEmailAndPassword(auth, email, password);
-          await completeLoginAndRedirect(cred.user);
-        }
-      } catch (err) {
-        submitBtn.disabled = false;
-        showMessage(friendlyAuthError(err), true);
-      }
-    });
-
-    onAuthStateChanged(auth, async (user) => {
-      if (user && !isRedirecting && !googleBtn.disabled) {
-        await completeLoginAndRedirect(user);
+      } finally {
+        loginBtn.disabled = false;
       }
     });
   </script>
