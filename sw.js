@@ -1,4 +1,4 @@
-const CACHE_NAME = 'munimji-v1';
+const CACHE_NAME = 'munimji-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
