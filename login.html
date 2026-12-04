@@ -27,13 +27,11 @@
       background: #FFFFFF;
       color: #0F172A;
       font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      display: flex;
-      flex-direction: column;
       -webkit-font-smoothing: antialiased;
       overflow: hidden;
     }
 
-    /* Fixed Header at Top */
+    /* Fixed Header: MunimJi Logo Centered at Top + Home Button on Right */
     .login-header {
       position: fixed;
       top: 0;
@@ -46,38 +44,35 @@
       z-index: 50;
       display: flex;
       align-items: center;
-    }
-    .login-header-in {
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: center;
     }
     .brand-home-link {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       text-decoration: none;
     }
     .brand-home-link img {
-      height: 34px;
+      height: 36px;
       width: auto;
       object-fit: contain;
       display: block;
     }
     .home-nav-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
+      gap: 5px;
+      font-size: 12px;
       font-weight: 800;
       color: #071B36;
       background: #F8FAFC;
       border: 1px solid #CBD5E1;
       text-decoration: none;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 10px;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
@@ -86,13 +81,23 @@
       border-color: #94A3B8;
     }
 
-    /* Shutter Stage between Fixed Header (56px) and Fixed Bottom Panel */
-    .shutter-stage {
+    /* Main Responsive Shell (Mobile: Stacked | Desktop >= 900px: 2-Column Split) */
+    .login-main-shell {
       position: fixed;
       top: 56px;
       left: 0;
       right: 0;
-      bottom: 204px;
+      bottom: 44px;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+    }
+
+    /* Left / Top Shutter + Orbit + Malik Stage */
+    .shutter-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
       background: #E5E7EB;
       overflow: hidden;
       display: flex;
@@ -109,30 +114,21 @@
       z-index: 1;
     }
 
-    /* Shared Center Anchor for Shifted-Up Orbit Ring & Bottom-Aligned Malik Photo */
+    /* Orbit Ring Centered Behind Head & Hand (Shifted down 50% from previous high offset) */
     .showcase-anchor {
       position: relative;
       z-index: 3;
-      --orbit-diam: 255px;
-      --orbit-shift-y: -58px;
-      --card-w: 66px;
-      --card-h: 40px;
+      --orbit-diam: 268px;
+      --orbit-shift-y: -26px;
+      --card-w: 68px;
+      --card-h: 38px;
       width: 100%;
       height: 100%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
-    @media (min-width: 768px) {
-      .showcase-anchor {
-        --orbit-diam: 330px;
-        --orbit-shift-y: -72px;
-        --card-w: 78px;
-        --card-h: 44px;
-      }
-    }
 
-    /* Slow Motion Pastel Orbit Ring Shifted Up Behind Upper Body / Chest */
     .orbit-ring {
       position: absolute;
       top: calc(50% + var(--orbit-shift-y));
@@ -160,7 +156,7 @@
       width: 100%;
       height: 100%;
       border-radius: 10px;
-      background: var(--pastel-bg, #E0F2FE);
+      background-color: var(--pastel-bg);
       color: #0F172A;
       border: 1.5px solid #FFFFFF;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
@@ -176,9 +172,6 @@
       overflow: hidden;
       animation: slowCounterSpin 32s linear infinite;
     }
-    @media (min-width: 768px) {
-      .orbit-card { font-size: 10px; }
-    }
     @keyframes slowOrbitSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -188,7 +181,7 @@
       to { transform: rotate(-360deg); }
     }
 
-    /* Malik Photo Strictly Aligned to Bottom of Shutter Stage */
+    /* Malik Photo Strictly Aligned to Bottom Edge */
     .malik-bottom-aligned {
       position: relative;
       z-index: 4;
@@ -199,8 +192,8 @@
       line-height: 0;
     }
     .malik-bottom-aligned img {
-      max-height: 94%;
-      height: clamp(220px, 38vh, 330px);
+      max-height: 92%;
+      height: clamp(235px, 41vh, 345px);
       width: auto;
       object-fit: contain;
       object-position: bottom center;
@@ -208,37 +201,54 @@
       filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.18));
     }
 
-    /* Fixed Rectangular Bottom Login & Notice Panel */
-    .login-fixed-panel {
-      position: fixed;
-      bottom: 44px;
-      left: 0;
-      right: 0;
-      height: 160px;
+    /* Right / Bottom Login Panel */
+    .login-action-panel {
+      flex-shrink: 0;
       background: #FFFFFF;
       border-top: 1px solid #CBD5E1;
-      padding: 10px 14px;
-      text-align: center;
+      padding: 12px 14px;
       z-index: 45;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 8px;
     }
-    .login-heading-sub {
-      font-size: 14px;
-      font-weight: 800;
-      color: #071B36;
-      margin: 0 0 7px;
+
+    /* Mobile Row: MunimJi Logo Left + Google Button Right */
+    .login-cta-row {
+      width: min(440px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .side-mj-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 6px 10px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+    .side-mj-badge img {
+      height: 24px;
+      width: auto;
+      object-fit: contain;
+      display: block;
     }
     .google-pill-btn {
-      width: min(300px, 86%);
-      margin: 0 auto;
+      flex: 1;
+      max-width: 260px;
+      height: 40px;
       background: #FFFFFF;
       color: #1E293B;
       border: 1.5px solid #CBD5E1;
       border-radius: 12px;
-      padding: 8px 14px;
+      padding: 0 14px;
       font-size: 13px;
       font-weight: 800;
       display: inline-flex;
@@ -253,24 +263,82 @@
       border-color: #64748B;
       box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
     }
-    .account-warning-note {
-      width: min(520px, 96%);
-      margin: 8px auto 0;
-      font-size: 10.5px;
-      line-height: 1.38;
-      color: #334155;
+
+    .short-en-note {
+      width: min(440px, 100%);
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.35;
+      color: #475569;
       font-weight: 600;
+      text-align: center;
       background: #F8FAFC;
-      border: 1px solid #CBD5E1;
+      border: 1px solid #E2E8F0;
       border-radius: 8px;
-      padding: 5px 8px;
+      padding: 5px 10px;
     }
     .status-note {
-      margin-top: 3px;
       font-size: 11px;
       color: #DC2626;
       font-weight: 600;
       min-height: 14px;
+      text-align: center;
+    }
+
+    /* Desktop 2-Column Split Layout (>= 900px) */
+    @media (min-width: 900px) {
+      .login-main-shell {
+        flex-direction: row;
+      }
+      .shutter-stage {
+        flex: 1.25;
+        height: 100%;
+      }
+      .showcase-anchor {
+        --orbit-diam: 400px;
+        --orbit-shift-y: -28px;
+        --card-w: 88px;
+        --card-h: 46px;
+      }
+      .orbit-card {
+        font-size: 10.5px;
+      }
+      .malik-bottom-aligned img {
+        max-height: 92%;
+        height: clamp(360px, 68vh, 520px);
+      }
+      .login-action-panel {
+        flex: 0.75;
+        min-width: 360px;
+        max-width: 440px;
+        height: 100%;
+        border-top: none;
+        border-left: 1px solid #CBD5E1;
+        padding: 32px 28px;
+        gap: 14px;
+      }
+      .login-cta-row {
+        flex-direction: column;
+        gap: 14px;
+      }
+      .side-mj-badge {
+        height: 54px;
+        padding: 8px 18px;
+      }
+      .side-mj-badge img {
+        height: 34px;
+      }
+      .google-pill-btn {
+        width: 100%;
+        max-width: 300px;
+        height: 46px;
+        font-size: 14px;
+      }
+      .short-en-note {
+        max-width: 300px;
+        font-size: 11.5px;
+        padding: 8px 12px;
+      }
     }
 
     /* Fixed Bottom Footer Bar */
@@ -315,50 +383,53 @@
 </head>
 <body>
   <header class="login-header">
-    <div class="login-header-in">
-      <a href="index.html" class="brand-home-link" aria-label="MunimJi Home">
-        <img src="logo.png" alt="MunimJi by Cool Art®" />
-      </a>
-      <a href="index.html" class="home-nav-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 10.5L12 3l9 7.5"/>
-          <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
-        </svg>
-        <span>होम</span>
-      </a>
-    </div>
+    <a href="index.html" class="brand-home-link" aria-label="MunimJi Home">
+      <img src="logo.png" alt="MunimJi by Cool Art®" />
+    </a>
+    <a href="index.html" class="home-nav-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"/>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+      </svg>
+      <span>होम</span>
+    </a>
   </header>
 
-  <section class="shutter-stage" aria-label="MunimJi Shutter Showcase">
-    <img src="Shutter copy.jpg" alt="Shop Shutter" class="shutter-bg-img" />
+  <main class="login-main-shell">
+    <!-- Left / Top Visual Stage -->
+    <section class="shutter-stage" aria-label="MunimJi Shutter Showcase">
+      <img src="Shutter copy.jpg" alt="Shop Shutter" class="shutter-bg-img" />
 
-    <div class="showcase-anchor">
-      <div id="loginOrbitWheel" class="orbit-ring"></div>
-      <div class="malik-bottom-aligned">
-        <img src="malik photo.png" alt="MunimJi" />
+      <div class="showcase-anchor">
+        <div id="loginOrbitWheel" class="orbit-ring"></div>
+        <div class="malik-bottom-aligned">
+          <img src="malik photo.png" alt="MunimJi" />
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="login-fixed-panel">
-    <div class="login-heading-sub">लॉगिन — MunimJi by Cool Art®</div>
+    <!-- Right / Bottom Login Panel -->
+    <aside class="login-action-panel">
+      <div class="login-cta-row">
+        <div class="side-mj-badge">
+          <img src="logo.png" alt="MunimJi" />
+        </div>
 
-    <button type="button" id="googleLoginBtn" class="google-pill-btn">
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.92z"/>
-        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
-      </svg>
-      <span>Google से जारी रखें</span>
-    </button>
+        <button type="button" id="googleLoginBtn" class="google-pill-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.92z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Google से जारी रखें</span>
+        </button>
+      </div>
 
-    <div id="loginStatusMsg" class="status-note"></div>
-
-    <div class="account-warning-note">
-      ⚠️ ध्यान दें: आपका खाता और सारा डेटा उसी Google ID से जुड़ा रहता है जिससे आपने शुरुआत में साइन-अप किया था। दूसरी ID से लॉगिन करने पर पुराना डेटा नहीं दिखेगा, इसलिए हमेशा उसी ID का उपयोग करें।
-    </div>
-  </div>
+      <p class="short-en-note">Note: Always sign in with the same Google ID to access your saved data.</p>
+      <div id="loginStatusMsg" class="status-note"></div>
+    </aside>
+  </main>
 
   <footer class="login-fixed-footer" role="contentinfo">
     <div>© 2026 Cool Art®. All Rights Reserved.</div>
@@ -376,27 +447,27 @@
       });
     }
 
-    (function buildCompactPastelOrbit() {
+    (function buildMultiColorPastelOrbit() {
       const wheel = document.getElementById("loginOrbitWheel");
       if (!wheel) return;
       const items = [
         { label: "डिजिटल<br>बिल", bg: "#DCFCE7" },
         { label: "उधार<br>खाता", bg: "#FEF3C7" },
-        { label: "गल्ला<br>रिपोर्ट", bg: "#E0F2FE" },
+        { label: "गल्ला<br>रिपोर्ट", bg: "#DBEAFE" },
         { label: "वेंडर<br>सूची", bg: "#FCE7F3" },
         { label: "UPI QR<br>पेमेंट", bg: "#EDE9FE" },
         { label: "लेने-देने<br>खाता", bg: "#CCFBF1" },
         { label: "गृहणी<br>बजट", bg: "#FFEDD5" },
         { label: "दूध /<br>राशन", bg: "#E0E7FF" },
         { label: "पॉकेट<br>मनी", bg: "#FEF9C3" },
-        { label: "ट्यूशन<br>फ़ीस", bg: "#DCFCE7" },
-        { label: "वॉयस<br>टाइपिंग", bg: "#E0F2FE" },
-        { label: "WhatsApp<br>पर्ची", bg: "#FCE7F3" }
+        { label: "ट्यूशन<br>फ़ीस", bg: "#F3E8FF" },
+        { label: "वॉयस<br>टाइपिंग", bg: "#CFFAFE" },
+        { label: "WhatsApp<br>पर्ची", bg: "#FFE4E6" }
       ];
       wheel.innerHTML = items
         .map((it, idx) => {
           const deg = (360 / items.length) * idx;
-          return `<div class="orbit-slot" style="--deg:${deg}deg;"><div class="orbit-card" style="--bg-pastel:${it.bg};">${it.label}</div></div>`;
+          return `<div class="orbit-slot" style="--deg:${deg}deg;"><div class="orbit-card" style="background-color:${it.bg};">${it.label}</div></div>`;
         })
         .join("");
     })();
