@@ -145,6 +145,28 @@
       transform: scale(0.985);
     }
 
+    .mj-plan-drawer-card {
+      background: linear-gradient(145deg, #191305 0%, #261C06 100%);
+      color: #F8FAFC;
+      border: 1.5px solid #D4A12A;
+      border-radius: 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      padding: 16px 18px;
+    }
+    .mj-plan-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .mj-plan-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F59E0B 0%, #FACC15 100%);
+      transition: width 0.35s ease;
+    }
+
     .vector-icon-box {
       width: 34px;
       height: 34px;
@@ -176,7 +198,6 @@
       opacity: 0.78;
     }
 
-    /* Full-Width Nature Hero Banner */
     .nature-hero-full {
       position: relative;
       width: 100%;
@@ -350,7 +371,6 @@
       50% { height: 12px; }
     }
 
-    /* Clean Modern Parchi Sheet */
     .mj-parchi-sheet {
       background: #FFFFFF;
       border: 1.5px solid #CBD5E1;
@@ -367,7 +387,6 @@
       border-bottom: 3px solid #079D76;
     }
 
-    /* Ruled Notebook Page */
     .ruled-list-page {
       background-color: #FFFDF7;
       border: 1.5px solid #E2D9C2;
@@ -563,7 +582,7 @@
 </head>
 <body data-theme="munimji" class="tier-trial min-h-screen flex flex-col">
 
-  <!-- Fixed Brand Header with Person Profile Icon -->
+  <!-- Fixed Brand Header with Check Plan Button & Person Profile Icon -->
   <header class="fixed-brand-header sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-13 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
@@ -571,7 +590,10 @@
           <img src="logo.png" alt="MunimJi Logo" class="h-7 sm:h-8 w-auto object-contain" />
         </a>
         <span id="headerTierBadge" class="tier-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full">TRIAL</span>
-        <span id="headerTrialDaysPill" class="hidden sm:inline-block text-[10.5px] font-bold bg-white/10 text-amber-200 border border-white/15 px-2.5 py-0.5 rounded-full"></span>
+        <button type="button" id="togglePlanDrawerBtn" class="text-[10.5px] font-bold bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-300/35 px-2.5 py-0.5 rounded-full transition flex items-center gap-1">
+          <span>Check Plan</span>
+          <span id="headerTrialDaysPill" class="opacity-90"></span>
+        </button>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
@@ -597,6 +619,54 @@
       <button type="button" id="stopVoiceToastBtn" class="bg-red-600 text-white px-2.5 py-0.5 rounded-full text-[11px]">रोकें</button>
     </div>
 
+    <!-- Expandable Plan Details Drawer (Opens on Clicking "Check Plan") -->
+    <div id="planDetailsDrawer" class="hidden mj-plan-drawer-card space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="text-sm sm:text-base font-extrabold text-amber-300">सॉफ्टवेयर प्लान विवरण</div>
+        <div class="flex items-center gap-2">
+          <span id="drawerStatusPill" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">ट्रायल सक्रिय</span>
+          <button type="button" id="closePlanDrawerBtn" class="text-slate-300 hover:text-white text-lg leading-none px-1">&times;</button>
+        </div>
+      </div>
+
+      <div class="flex items-baseline justify-between gap-2">
+        <div id="drawerPlanTitle" class="text-sm sm:text-base font-extrabold text-white">1-Month PRO Trial</div>
+        <div id="drawerRemainingDaysText" class="text-base sm:text-lg font-extrabold text-amber-300">30 दिन बाकी</div>
+      </div>
+
+      <div class="mj-plan-progress-track">
+        <div id="drawerPlanProgressBar" class="mj-plan-progress-fill" style="width: 10%;"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+        <div>
+          <span class="text-slate-300">शुरू:</span>
+          <strong id="drawerStartDateText" class="text-white ml-1">-</strong>
+        </div>
+        <div class="text-right">
+          <span class="text-slate-300">समाप्त:</span>
+          <strong id="drawerEndDateText" class="text-white ml-1">-</strong>
+        </div>
+      </div>
+
+      <div class="border-t border-amber-300/20 pt-2 flex items-center justify-between gap-2 text-xs">
+        <div>
+          <span class="text-slate-300">चला:</span>
+          <strong id="drawerElapsedDaysText" class="text-white ml-1">0 दिन</strong>
+        </div>
+        <div id="drawerPricingRateText" class="text-amber-200 font-bold text-right">
+          ₹365 / वर्ष (~₹30/माह)
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10 text-[11px] text-slate-300">
+        <span id="drawerVersionMetaText">Last Updated: 04 Dec 2026 (v2.2) · डेटा सुरक्षित</span>
+        <a href="https://wa.me/919458614610?text=Namaste%20Cool%20Art%2C%20mujhe%20MunimJi%20%E2%82%B9365%2Fyear%20plan%20ke%20liye%20sampark%20karna%20hai." target="_blank" rel="noopener" class="text-amber-300 font-bold underline">
+          प्लान सहायता / संपर्क →
+        </a>
+      </div>
+    </div>
+
     <!-- RED CARD Alert Banner (Shown on Expired 30-Day Trial or Blocked Account — Read-Only Mode) -->
     <div id="redCardAlertBanner" class="hidden clean-card border-2 border-red-600 bg-red-50 p-3.5 text-red-950 shadow-md">
       <div class="flex flex-wrap items-start justify-between gap-2.5">
@@ -606,22 +676,22 @@
             <span id="redCardHeadingText" class="text-xs sm:text-sm font-extrabold text-red-900">1 महीने का PRO ट्रायल समाप्त हो गया है</span>
           </div>
           <p id="redCardBodyText" class="text-[11.5px] leading-snug text-red-900 font-medium">
-            आपका पुराना सारा डेटा (बिल, उधार खाता, गल्ला, वेंडर सूची व निजी हिसाब) <strong>100% सुरक्षित</strong> है। नई एंट्री या बदलाव जारी रखने के लिए <strong>₹365/माह</strong> प्लान एक्टिवेट करें।
+            आपका पुराना सारा डेटा (बिल, उधार खाता, गल्ला, वेंडर सूची व निजी हिसाब) <strong>100% सुरक्षित</strong> है। नई एंट्री या बदलाव जारी रखने के लिए <strong>₹365/वर्ष</strong> (~₹30/माह) प्लान एक्टिवेट करें।
           </p>
         </div>
-        <a href="https://wa.me/919458614610?text=Namaste%20Cool%20Art%2C%20mujhe%20MunimJi%20PRO%20plan%20(%E2%82%B9365%2Fmonth)%20activate%20karwana%20hai." target="_blank" rel="noopener" class="bg-red-600 hover:bg-red-700 text-white text-[11px] font-extrabold px-3.5 py-2 rounded-full flex-shrink-0 shadow-sm">
-          ₹365/माह एक्टिवेट करें →
+        <a href="https://wa.me/919458614610?text=Namaste%20Cool%20Art%2C%20mujhe%20MunimJi%20%E2%82%B9365%2Fyear%20plan%20activate%20karwana%20hai." target="_blank" rel="noopener" class="bg-red-600 hover:bg-red-700 text-white text-[11px] font-extrabold px-3.5 py-2 rounded-full flex-shrink-0 shadow-sm">
+          ₹365/वर्ष प्लान →
         </a>
       </div>
     </div>
 
-    <!-- 1-Month PRO Trial Live Progress Strip -->
+    <!-- Compact 1-Month PRO Trial Live Progress Strip -->
     <div id="trialStatusStrip" class="clean-card border-emerald-200 bg-emerald-50/90 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-950">
       <div class="flex items-center gap-1.5 flex-wrap">
         <span id="accountSignModeBadge" class="bg-[#071B36] text-amber-300 text-[9.5px] font-extrabold px-2 py-0.5 rounded-full">खाता सक्रिय</span>
         <span id="trialProgressSummary" class="font-bold">1 महीने का PRO ट्रायल: 0 दिन बीत गए · 30 दिन शेष</span>
       </div>
-      <span id="planRateHintText" class="text-[10.5px] font-semibold text-emerald-800">नवीनीकरण: ₹365/माह</span>
+      <span id="planRateHintText" class="text-[10.5px] font-semibold text-emerald-800">₹365/वर्ष (~₹30/माह)</span>
     </div>
 
     <!-- 1. Compact User / Shop Identity Strip -->
@@ -656,7 +726,7 @@
         <div class="nature-right-clock">
           <div id="liveClockDay" class="text-[10px] font-bold text-amber-300">शुक्रवार</div>
           <div class="flex items-baseline justify-center gap-1 mt-0.5">
-            <span id="liveClockTime" class="text-base sm:text-xl font-extrabold text-white">02:08</span>
+            <span id="liveClockTime" class="text-base sm:text-xl font-extrabold text-white">11:43</span>
             <span id="liveClockAmPm" class="text-[9px] font-bold text-amber-200">PM</span>
           </div>
           <div id="liveClockDate" class="text-[9.5px] text-white/85 mt-0.5 pt-0.5 border-t border-white/20 w-full">04/12/2026</div>
@@ -666,7 +736,6 @@
 
     <!-- 3. 4-Card Action Row with Big Live Counts (Total Bills & Total Customers) -->
     <section class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
-      <!-- Card 1: Naya Bill Banayein + Total Bills Big Count -->
       <button type="button" id="openBillingCardBtn" class="clean-card p-2.5 sm:p-3.5 text-left flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span class="vector-icon-box">
@@ -683,7 +752,6 @@
         </div>
       </button>
 
-      <!-- Card 2: Naya Grahak Jodein + Total Customers Big Count -->
       <button type="button" id="openCustomerBtn" class="clean-card p-2.5 sm:p-3.5 text-left flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span class="vector-icon-box">
@@ -700,7 +768,6 @@
         </div>
       </button>
 
-      <!-- Card 3: Udhar Khata & Bill History -->
       <button type="button" id="openKhataBtn" class="clean-card p-2.5 sm:p-3.5 text-left flex items-center gap-2.5">
         <span class="vector-icon-box">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/></svg>
@@ -711,7 +778,6 @@
         </div>
       </button>
 
-      <!-- Card 4: UPI QR -->
       <button type="button" id="upiSetupCardBtn" class="clean-card pro-bw-card p-2.5 sm:p-3.5 text-left flex items-center gap-2.5">
         <span class="vector-icon-box font-extrabold text-sm">₹</span>
         <div class="min-w-0">
@@ -905,8 +971,8 @@
           <p class="mt-1 text-slate-700">हाँ, आप अपनी दुकान या व्यापार की ज़रूरत के अनुसार इसमें कस्टम बदलाव, नए फ़ील्ड या फीचर जुड़वा/घटवा सकते हैं। इसके लिए Cool Art® हेल्पलाइन (+91 9458614610) पर संपर्क करें।</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="font-extrabold text-sm text-[#071B36]">2. 1 महीने के PRO ट्रायल और ₹365/माह प्लान में क्या होता है?</div>
-          <p class="mt-1 text-slate-700">पहले साइन-इन पर 1 महीने (30 दिन) के लिए PRO सुविधाएँ मिलती हैं। 30 दिन पूरे होने पर आपका पुराना सारा डेटा सुरक्षित रहता है और ₹365/माह पर आगे का उपयोग जारी रखा जा सकता है।</p>
+          <div class="font-extrabold text-sm text-[#071B36]">2. 1 महीने के PRO ट्रायल और ₹365/वर्ष प्लान में क्या होता है?</div>
+          <p class="mt-1 text-slate-700">पहले साइन-इन पर 1 महीने (30 दिन) के लिए PRO सुविधाएँ मिलती हैं। 30 दिन पूरे होने पर आपका पुराना सारा डेटा सुरक्षित रहता है और वार्षिक प्लान ₹365/वर्ष (~₹30/माह) के हिसाब से आगे का उपयोग जारी रखा जा सकता है।</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
           <div class="font-extrabold text-sm text-[#071B36]">3. क्या दुकान के खाते और निजी "लेने हैं / देने हैं" हिसाब का आपस में कोई मेल है?</div>
@@ -917,7 +983,7 @@
       <div id="infoContentTerms" class="info-panel hidden space-y-2.5 text-xs leading-relaxed text-slate-700">
         <p><strong>1. उपयोग की शर्तें:</strong> MunimJi एप्लिकेशन Cool Art® द्वारा व्यापारिक व दैनिक हिसाब-किताब की सुविधा के लिए प्रदान किया जाता है।</p>
         <p><strong>2. डेटा की ज़िम्मेदारी:</strong> खाते में दर्ज की गई बिल राशि, बकाया उधार, गल्ला एंट्री और निजी लेन-देन की शुद्धता के लिए संबंधित यूज़र स्वयं उत्तरदायी होगा।</p>
-        <p><strong>3. सेवा व प्लान:</strong> 1 महीने के PRO ट्रायल के बाद नवीनीकरण शुल्क ₹365/माह है। PRO सदस्यता या कस्टम कार्य के लिए +91 9458614610 पर संपर्क मान्य होगा।</p>
+        <p><strong>3. सेवा व प्लान:</strong> 1 महीने के PRO ट्रायल के बाद वार्षिक प्लान ₹365/वर्ष (~₹30/माह) है। PRO सदस्यता या कस्टम कार्य के लिए +91 9458614610 पर संपर्क मान्य होगा।</p>
       </div>
 
       <div id="infoContentLicense" class="info-panel hidden space-y-2.5 text-xs leading-relaxed text-slate-700">
@@ -929,7 +995,7 @@
       <div id="infoContentHelpline" class="info-panel hidden space-y-3 text-xs">
         <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
           <div class="font-extrabold text-sm text-emerald-950">Cool Art® आधिकारिक हेल्पलाइन</div>
-          <div class="text-slate-700">सपोर्ट, PRO अपग्रेड (₹365/माह) या कस्टम सॉफ्टवेयर बनवाने के लिए सीधा संपर्क करें:</div>
+          <div class="text-slate-700">सपोर्ट, PRO अपग्रेड (₹365/वर्ष) या कस्टम सॉफ्टवेयर बनवाने के लिए सीधा संपर्क करें:</div>
           <div class="font-extrabold text-base text-[#071B36]">📞 +91 9458614610</div>
           <div class="flex gap-2 pt-1">
             <a href="tel:+919458614610" class="bg-[#071B36] text-white font-bold px-4 py-2 rounded-full">अभी कॉल करें</a>
@@ -968,26 +1034,26 @@
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-xs font-semibold mb-1">कहाँ के रहने वाले हैं</label>
-              <input type="text" id="personalPlaceInput" placeholder="गाँव / शहर" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              <input type="text" id="personalPlaceInput" placeholder="गाँव / शहर" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">फ़ोन नंबर</label>
-              <input type="tel" id="personalPhoneInput" maxlength="15" placeholder="9458600000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              <input type="tel" id="personalPhoneInput" maxlength="15" placeholder="9458600000" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-xs font-semibold mb-1">रुपये (₹)</label>
-              <input type="number" id="personalAmountInput" min="1" step="any" placeholder="100" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              <input type="number" id="personalAmountInput" min="1" step="any" placeholder="100" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">कब लिए / दिए (तारीख)</label>
-              <input type="date" id="personalDateInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              <input type="date" id="personalDateInput" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
             </div>
           </div>
           <div>
             <label class="block text-xs font-semibold mb-1">विवरण / नोट</label>
-            <input type="text" id="personalNoteInput" placeholder="जैसे: निजी व्यवहार" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+            <input type="text" id="personalNoteInput" placeholder="जैसे: निजी व्यवहार" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
           </div>
           <button type="button" id="savePersonalLedgerBtn" class="w-full bg-[#071B36] text-white font-bold py-2.5 rounded-full hover:bg-black transition text-sm">
             रिकॉर्ड सुरक्षित करें
@@ -1375,7 +1441,6 @@
         </div>
       </div>
 
-      <!-- Search & Filter Bar for 100 / 500 / 1000+ Records -->
       <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
         <input type="text" id="khataGlobalSearchInput" placeholder="ग्राहक का नाम, मोबाइल या बिल नंबर खोजें..." class="sm:col-span-8 px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50" />
         <input type="text" id="khataBillDateFilterInput" placeholder="तारीख (जैसे 04/12/2026)" class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50" />
@@ -1609,7 +1674,7 @@
               <div id="ruledDateMetaBox" class="ruled-date-card">
                 <div id="hindiCopyDayLabel" class="text-[11px] font-bold text-[#0F294A]">शुक्रवार</div>
                 <div id="hindiCopyDate" class="text-xs font-extrabold text-[#DC2626]">04/12/2026</div>
-                <div id="hindiCopyTimeLabel" class="text-[10.5px] font-bold text-[#475569]">02:08 PM</div>
+                <div id="hindiCopyTimeLabel" class="text-[10.5px] font-bold text-[#475569]">11:43 PM</div>
               </div>
             </div>
 
@@ -1680,7 +1745,6 @@
       });
     }
 
-    // Frontend Security & Anti-Zoom Deterrence
     document.addEventListener("contextmenu", (e) => {
       if (!["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) e.preventDefault();
     });
@@ -1700,7 +1764,7 @@
     }, { passive: false });
 
     const TRIAL_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 1 month (30 days)
-    const MONTHLY_PLAN_INR = 365; // ₹365/month (no extra GST)
+    const YEARLY_PLAN_INR = 365; // ₹365/year (~₹30/month)
 
     let currentUser = null;
     let currentProfile = null;
@@ -1726,6 +1790,11 @@
       general: "सामान्य खाता"
     };
 
+    function formatShortDateEn(msVal) {
+      const d = new Date(Number(msVal || Date.now()));
+      return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
     function getTrialAndPlanState(profile = currentProfile) {
       const nowMs = Date.now();
       const rawStatus = (profile?.planStatus || "trial").toLowerCase();
@@ -1744,19 +1813,27 @@
           isReadOnly: true,
           elapsedDays,
           remainingDays: 0,
+          progressPct: 100,
+          startDateStr: formatShortDateEn(startMs),
+          endDateStr: formatShortDateEn(endMs),
           reason: "आपका खाता अस्थायी रूप से BLOCKED है"
         };
       }
 
       if (rawStatus === "active") {
         if (!paidUntilMs || paidUntilMs > nowMs) {
-          const paidRem = paidUntilMs > nowMs ? Math.max(1, Math.ceil((paidUntilMs - nowMs) / 86400000)) : 30;
+          const paidRem = paidUntilMs > nowMs ? Math.max(1, Math.ceil((paidUntilMs - nowMs) / 86400000)) : 365;
+          const totalSpan = paidUntilMs > startMs ? Math.max(1, (paidUntilMs - startMs) / 86400000) : 365;
+          const pct = Math.min(100, Math.max(5, Math.round((elapsedDays / totalSpan) * 100)));
           return {
             mode: "active_pro",
             hasProAccess: true,
             isReadOnly: false,
             elapsedDays,
             remainingDays: paidRem,
+            progressPct: pct,
+            startDateStr: formatShortDateEn(startMs),
+            endDateStr: paidUntilMs > 0 ? formatShortDateEn(paidUntilMs) : formatShortDateEn(startMs + 365 * 86400000),
             reason: ""
           };
         }
@@ -1766,17 +1843,24 @@
           isReadOnly: true,
           elapsedDays: 30,
           remainingDays: 0,
-          reason: "मासिक PRO प्लान (₹365/माह) की अवधि समाप्त हो गई है"
+          progressPct: 100,
+          startDateStr: formatShortDateEn(startMs),
+          endDateStr: formatShortDateEn(paidUntilMs || endMs),
+          reason: "वार्षिक PRO प्लान (₹365/वर्ष) की अवधि समाप्त हो गई है"
         };
       }
 
       if (nowMs < endMs && remainingDays > 0) {
+        const pct = Math.min(100, Math.max(6, Math.round((elapsedDays / 30) * 100)));
         return {
           mode: "trial_active",
           hasProAccess: true,
           isReadOnly: false,
           elapsedDays,
           remainingDays,
+          progressPct: pct,
+          startDateStr: formatShortDateEn(startMs),
+          endDateStr: formatShortDateEn(endMs),
           reason: ""
         };
       }
@@ -1787,8 +1871,38 @@
         isReadOnly: true,
         elapsedDays: 30,
         remainingDays: 0,
+        progressPct: 100,
+        startDateStr: formatShortDateEn(startMs),
+        endDateStr: formatShortDateEn(endMs),
         reason: "1 महीने का PRO ट्रायल समाप्त हो गया है"
       };
+    }
+
+    function syncPlanDrawerUI(profile = currentProfile) {
+      const sub = getTrialAndPlanState(profile);
+      document.getElementById("drawerStartDateText").textContent = sub.startDateStr;
+      document.getElementById("drawerEndDateText").textContent = sub.endDateStr;
+      document.getElementById("drawerElapsedDaysText").textContent = `${sub.elapsedDays} दिन`;
+      document.getElementById("drawerPlanProgressBar").style.width = `${sub.progressPct}%`;
+      document.getElementById("drawerPricingRateText").textContent = `₹${YEARLY_PLAN_INR} / वर्ष (~₹30/माह)`;
+
+      const pill = document.getElementById("drawerStatusPill");
+      const title = document.getElementById("drawerPlanTitle");
+      const rem = document.getElementById("drawerRemainingDaysText");
+
+      if (sub.mode === "active_pro") {
+        pill.textContent = "सक्रिय (₹365/वर्ष)";
+        title.textContent = "PRO Annual Plan (~₹30/माह)";
+        rem.textContent = `${sub.remainingDays} दिन बाकी`;
+      } else if (sub.mode === "trial_active") {
+        pill.textContent = "ट्रायल सक्रिय (1-माह)";
+        title.textContent = "1-Month PRO Trial";
+        rem.textContent = `${sub.remainingDays} दिन बाकी`;
+      } else {
+        pill.textContent = "RED CARD · Read-Only";
+        title.textContent = sub.reason;
+        rem.textContent = "0 दिन बाकी";
+      }
     }
 
     function isProAccount() {
@@ -1799,7 +1913,14 @@
       return getTrialAndPlanState().isReadOnly;
     }
 
-    // Dynamic Category Favicon Handler
+    document.getElementById("togglePlanDrawerBtn").addEventListener("click", () => {
+      syncPlanDrawerUI();
+      document.getElementById("planDetailsDrawer").classList.toggle("hidden");
+    });
+    document.getElementById("closePlanDrawerBtn").addEventListener("click", () => {
+      document.getElementById("planDetailsDrawer").classList.add("hidden");
+    });
+
     function updateCategoryFavicon(categoryKey) {
       const isDukandar = categoryKey === "shop";
       const favLink = document.getElementById("dynamicFavicon");
@@ -1915,7 +2036,7 @@
       let chosen = validThemes.includes(themeKey) ? themeKey : "munimji";
 
       if (chosen !== "munimji" && !isProAccount()) {
-        alert("यह थीम पैलेट केवल PRO या सक्रिय ट्रायल सदस्यों के लिए उपलब्ध है। PRO एक्टिवेट करने के लिए +91 9458614610 पर संपर्क करें।");
+        alert("यह थीम पैलेट केवल सक्रिय ट्रायल या PRO सदस्यों के लिए उपलब्ध है। PRO के लिए +91 9458614610 पर संपर्क करें।");
         chosen = "munimji";
       }
 
@@ -2155,7 +2276,7 @@
       const sub = getTrialAndPlanState();
       if (sub.isReadOnly) {
         document.getElementById("redCardAlertBanner").classList.remove("hidden");
-        alert(`RED CARD (${sub.reason}): आपका पुराना सारा डेटा सुरक्षित है (Read-Only मोड)। नई एंट्री या बदलाव करने के लिए ₹${MONTHLY_PLAN_INR}/माह प्लान एक्टिवेट करें (+91 9458614610)।`);
+        alert(`RED CARD (${sub.reason}): आपका पुराना सारा डेटा सुरक्षित है (Read-Only मोड)। आगे का उपयोग जारी रखने के लिए ₹${YEARLY_PLAN_INR}/वर्ष (~₹30/माह) प्लान की जानकारी देखें (+91 9458614610)।`);
         return true;
       }
       return false;
@@ -2164,7 +2285,7 @@
     function requireProFeature(msgText) {
       if (guardBlockedAction()) return false;
       if (isProAccount()) return true;
-      alert(`${msgText}\nयह सुविधा सक्रिय ट्रायल या PRO खाते (₹${MONTHLY_PLAN_INR}/माह) में उपलब्ध है। संपर्क: +91 9458614610`);
+      alert(`${msgText}\nयह सुविधा सक्रिय ट्रायल या PRO खाते (₹${YEARLY_PLAN_INR}/वर्ष) में उपलब्ध है। संपर्क: +91 9458614610`);
       return false;
     }
 
@@ -2176,7 +2297,6 @@
       document.getElementById("personalParchiPreviewModal").classList.add("hidden");
     });
 
-    // Info Modal Tabs
     function switchInfoTab(tabKey) {
       const titles = {
         faq: "अक्सर पूछे जाने वाले सवाल (FAQ)",
@@ -2245,7 +2365,6 @@
       }
     });
 
-    // Khata Tabs (Customers vs Saved Bills)
     document.getElementById("tabKhataCustomersBtn").addEventListener("click", () => {
       document.getElementById("khataCustomersPane").classList.remove("hidden");
       document.getElementById("khataBillsPane").classList.add("hidden");
@@ -2259,7 +2378,6 @@
       document.getElementById("tabKhataCustomersBtn").className = "px-3.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-800";
     });
 
-    // Party Select Dropdown in Billing Modal
     document.getElementById("billPartySelect").addEventListener("change", (e) => {
       const selectedId = e.target.value;
       const party = existingCustomers.find((c) => c.id === selectedId);
@@ -2327,9 +2445,9 @@
       document.getElementById("modalEmailText").textContent = currentUser.email || "";
       document.getElementById("modalTrialMetaText").textContent =
         sub.mode === "trial_active"
-          ? `1-माह PRO ट्रायल: ${sub.elapsedDays} दिन बीत गए · ${sub.remainingDays} दिन शेष (बाद में ₹${MONTHLY_PLAN_INR}/माह)`
+          ? `1-माह PRO ट्रायल: ${sub.elapsedDays} दिन बीत गए · ${sub.remainingDays} दिन शेष (₹${YEARLY_PLAN_INR}/वर्ष · ~₹30/माह)`
           : sub.mode === "active_pro"
-          ? `PRO प्लान सक्रिय (₹${MONTHLY_PLAN_INR}/माह) · ${sub.remainingDays} दिन शेष`
+          ? `PRO प्लान सक्रिय (₹${YEARLY_PLAN_INR}/वर्ष) · ${sub.remainingDays} दिन शेष`
           : `RED CARD: ${sub.reason} — डेटा सुरक्षित (Read-Only)`;
 
       document.getElementById("profileNameInput").value = p.displayName || currentUser.displayName || "";
@@ -2434,7 +2552,7 @@
       if (sub.mode === "active_pro") {
         document.body.classList.add("tier-pro");
         headerBadge.textContent = "PRO";
-        headerDaysPill.textContent = `PRO · ${sub.remainingDays} दिन शेष`;
+        headerDaysPill.textContent = `· ${sub.remainingDays}d`;
         redCardBanner.classList.add("hidden");
         trialStrip.classList.remove("hidden");
         trialSummaryEl.textContent = `PRO प्लान सक्रिय · ${sub.remainingDays} दिन शेष`;
@@ -2442,8 +2560,8 @@
         liveDotEl.className = "text-[10px] font-bold text-emerald-600 flex-shrink-0";
       } else if (sub.mode === "trial_active") {
         document.body.classList.add("tier-pro");
-        headerBadge.textContent = `TRIAL · ${sub.remainingDays}d`;
-        headerDaysPill.textContent = `${sub.elapsedDays} दिन बीते · ${sub.remainingDays} दिन शेष`;
+        headerBadge.textContent = "TRIAL";
+        headerDaysPill.textContent = `· ${sub.remainingDays}d बाकी`;
         redCardBanner.classList.add("hidden");
         trialStrip.classList.remove("hidden");
         trialSummaryEl.textContent = `1 महीने का PRO ट्रायल: ${sub.elapsedDays} दिन बीत गए · ${sub.remainingDays} दिन शेष`;
@@ -2452,7 +2570,7 @@
       } else {
         document.body.classList.add("tier-blocked", "tier-trial");
         headerBadge.textContent = "RED CARD";
-        headerDaysPill.textContent = "0 दिन शेष · Read-Only";
+        headerDaysPill.textContent = "· 0d";
         trialStrip.classList.add("hidden");
         redCardBanner.classList.remove("hidden");
         document.getElementById("redCardHeadingText").textContent = sub.reason;
@@ -2460,6 +2578,7 @@
         liveDotEl.className = "text-[10px] font-bold text-red-600 flex-shrink-0";
       }
 
+      syncPlanDrawerUI(profile);
       syncThemeAvailabilityForTier();
     }
 
@@ -2632,7 +2751,7 @@
       const todayStr = new Date().toLocaleDateString("en-GB");
       const insightEl = document.getElementById("personalNetInsightText");
       if (!isProAccount()) {
-        insightEl.innerHTML = `💡 निजी "रुपये लेने हैं / देने हैं" और बचत-ज़रूरत गणित <strong>PRO (₹${MONTHLY_PLAN_INR}/माह)</strong> खाते में उपलब्ध है।`;
+        insightEl.innerHTML = `💡 निजी "रुपये लेने हैं / देने हैं" और बचत-ज़रूरत गणित <strong>PRO (₹${YEARLY_PLAN_INR}/वर्ष)</strong> खाते में उपलब्ध है।`;
       } else if (recTotal === 0 && payTotal === 0) {
         insightEl.innerHTML = `💡 आज (<strong>${todayStr}</strong>) अपना निजी लेने-देने का हिसाब जोड़ें, यहाँ अपने आप बचत या ज़रूरत का हिसाब दिखेगा।`;
       } else if (payTotal > recTotal) {
@@ -2680,7 +2799,6 @@
         .join("");
     }
 
-    // Duplicate mobile check
     function checkDuplicateMobile() {
       const rawMob = document.getElementById("modalCustomerMobile").value.replace(/\D/g, "");
       const warnBox = document.getElementById("duplicateMobileWarning");
@@ -2738,7 +2856,6 @@
       document.getElementById("modalCustomerAmount").value = "";
     });
 
-    // Live Modern Bill Parchi Builder
     function getBillTotals() {
       const itemsSum = currentBillItems.reduce((acc, item) => acc + item.price, 0);
       const extra = Math.max(0, parseFloat(document.getElementById("billExtraCharges").value) || 0);
@@ -2932,7 +3049,6 @@
       openModal("billingModal");
     };
 
-    // Reminder Parchi Handler (Allowed even in Read-Only mode so old dues can be viewed/shared)
     window.openReminderParchi = function (name, mobile, balance) {
       const pro = isProAccount();
       const shopTitle = pro && currentProfile?.shopName ? currentProfile.shopName.trim() : "MunimJi खाता";
@@ -3252,7 +3368,6 @@
       await shareOrDownloadElementAsImage("hindiCopyCapture", "MunimJi_Vendor_Stock_List");
     });
 
-    // Search & Filter Renderers for Khata Customers and Saved Bills (Handles 100 / 500 / 1000+ Records)
     function renderKhataCustomersAndBills() {
       const qText = (document.getElementById("khataGlobalSearchInput")?.value || "").trim().toLowerCase();
       const dText = (document.getElementById("khataBillDateFilterInput")?.value || "").trim().toLowerCase();
@@ -3426,7 +3541,6 @@
           if (ensured.isNewUser) isFirstSignUpSession = true;
           currentProfile = ensured.profile ? ensured.profile : ensured;
         }
-        // Backfill 30-day trial window on first login if missing on profile
         if (currentProfile && !currentProfile.proTrialStartMs && (currentProfile.planStatus || "trial") === "trial") {
           const startMs = currentProfile.createdAt?.toMillis ? currentProfile.createdAt.toMillis() : Date.now();
           const endMs = startMs + TRIAL_DURATION_MS;
