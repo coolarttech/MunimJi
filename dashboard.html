@@ -125,6 +125,7 @@
       -webkit-font-smoothing: antialiased;
       padding-bottom: 102px;
       transition: background 0.25s ease, color 0.25s ease;
+      touch-action: pan-x pan-y;
     }
 
     .fixed-brand-header {
@@ -349,7 +350,7 @@
       50% { height: 12px; }
     }
 
-    /* Clean Modern Parchi Sheet (No Cutout Zigzag Line, Clean Border) */
+    /* Clean Modern Parchi Sheet */
     .mj-parchi-sheet {
       background: #FFFFFF;
       border: 1.5px solid #CBD5E1;
@@ -570,6 +571,7 @@
           <img src="logo.png" alt="MunimJi Logo" class="h-7 sm:h-8 w-auto object-contain" />
         </a>
         <span id="headerTierBadge" class="tier-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full">TRIAL</span>
+        <span id="headerTrialDaysPill" class="hidden sm:inline-block text-[10.5px] font-bold bg-white/10 text-amber-200 border border-white/15 px-2.5 py-0.5 rounded-full"></span>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
@@ -595,14 +597,31 @@
       <button type="button" id="stopVoiceToastBtn" class="bg-red-600 text-white px-2.5 py-0.5 rounded-full text-[11px]">रोकें</button>
     </div>
 
-    <!-- Blocked Notice Banner -->
-    <div id="blockedBanner" class="hidden clean-card border-red-300 bg-red-50 p-3 flex flex-wrap items-center justify-between gap-2 text-red-900">
-      <div class="text-xs font-bold">
-        ⚠️ आपका खाता फिलहाल <strong>BLOCKED</strong> है। सहायता: <strong>+91 9458614610</strong>
+    <!-- RED CARD Alert Banner (Shown on Expired 30-Day Trial or Blocked Account — Read-Only Mode) -->
+    <div id="redCardAlertBanner" class="hidden clean-card border-2 border-red-600 bg-red-50 p-3.5 text-red-950 shadow-md">
+      <div class="flex flex-wrap items-start justify-between gap-2.5">
+        <div class="space-y-1 min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wide">RED CARD · READ-ONLY</span>
+            <span id="redCardHeadingText" class="text-xs sm:text-sm font-extrabold text-red-900">1 महीने का PRO ट्रायल समाप्त हो गया है</span>
+          </div>
+          <p id="redCardBodyText" class="text-[11.5px] leading-snug text-red-900 font-medium">
+            आपका पुराना सारा डेटा (बिल, उधार खाता, गल्ला, वेंडर सूची व निजी हिसाब) <strong>100% सुरक्षित</strong> है। नई एंट्री या बदलाव जारी रखने के लिए <strong>₹365/माह</strong> प्लान एक्टिवेट करें।
+          </p>
+        </div>
+        <a href="https://wa.me/919458614610?text=Namaste%20Cool%20Art%2C%20mujhe%20MunimJi%20PRO%20plan%20(%E2%82%B9365%2Fmonth)%20activate%20karwana%20hai." target="_blank" rel="noopener" class="bg-red-600 hover:bg-red-700 text-white text-[11px] font-extrabold px-3.5 py-2 rounded-full flex-shrink-0 shadow-sm">
+          ₹365/माह एक्टिवेट करें →
+        </a>
       </div>
-      <a href="https://wa.me/919458614610?text=Namaste%2C%20mera%20MunimJi%20account%20plan%20activate%20karna%20hai" target="_blank" rel="noopener" class="text-[11px] font-bold bg-red-600 text-white px-3 py-1 rounded-full">
-        WhatsApp करें
-      </a>
+    </div>
+
+    <!-- 1-Month PRO Trial Live Progress Strip -->
+    <div id="trialStatusStrip" class="clean-card border-emerald-200 bg-emerald-50/90 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-950">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span id="accountSignModeBadge" class="bg-[#071B36] text-amber-300 text-[9.5px] font-extrabold px-2 py-0.5 rounded-full">खाता सक्रिय</span>
+        <span id="trialProgressSummary" class="font-bold">1 महीने का PRO ट्रायल: 0 दिन बीत गए · 30 दिन शेष</span>
+      </div>
+      <span id="planRateHintText" class="text-[10.5px] font-semibold text-emerald-800">नवीनीकरण: ₹365/माह</span>
     </div>
 
     <!-- 1. Compact User / Shop Identity Strip -->
@@ -618,7 +637,7 @@
           <div id="cardShopSubline" class="text-[10.5px] opacity-75 truncate">सामान्य खाता · विवरण हेतु प्रोफ़ाइल खोलें</div>
         </div>
       </div>
-      <span class="text-[10px] font-bold text-emerald-600 flex-shrink-0">● सक्रिय</span>
+      <span id="liveAccountDot" class="text-[10px] font-bold text-emerald-600 flex-shrink-0">● सक्रिय</span>
     </section>
 
     <!-- 2. Full-Width Nature Hero Banner with Embedded Right-Side Digital Clock -->
@@ -886,8 +905,8 @@
           <p class="mt-1 text-slate-700">हाँ, आप अपनी दुकान या व्यापार की ज़रूरत के अनुसार इसमें कस्टम बदलाव, नए फ़ील्ड या फीचर जुड़वा/घटवा सकते हैं। इसके लिए Cool Art® हेल्पलाइन (+91 9458614610) पर संपर्क करें।</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="font-extrabold text-sm text-[#071B36]">2. TRIAL (सामान्य) और PRO खाते में क्या अंतर है?</div>
-          <p class="mt-1 text-slate-700">TRIAL खाते में बुनियादी बिलिंग, उधार खाता, गल्ला और वेंडर सूची मिलती है। PRO खाते में दुकान का नाम व पूरा पता, पर्ची पर नाम/तारीख व UPI QR, निजी "लेने हैं / देने हैं" हिसाब, प्रीमियम थीम और नए अपडेट मिलते हैं।</p>
+          <div class="font-extrabold text-sm text-[#071B36]">2. 1 महीने के PRO ट्रायल और ₹365/माह प्लान में क्या होता है?</div>
+          <p class="mt-1 text-slate-700">पहले साइन-इन पर 1 महीने (30 दिन) के लिए PRO सुविधाएँ मिलती हैं। 30 दिन पूरे होने पर आपका पुराना सारा डेटा सुरक्षित रहता है और ₹365/माह पर आगे का उपयोग जारी रखा जा सकता है।</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
           <div class="font-extrabold text-sm text-[#071B36]">3. क्या दुकान के खाते और निजी "लेने हैं / देने हैं" हिसाब का आपस में कोई मेल है?</div>
@@ -898,7 +917,7 @@
       <div id="infoContentTerms" class="info-panel hidden space-y-2.5 text-xs leading-relaxed text-slate-700">
         <p><strong>1. उपयोग की शर्तें:</strong> MunimJi एप्लिकेशन Cool Art® द्वारा व्यापारिक व दैनिक हिसाब-किताब की सुविधा के लिए प्रदान किया जाता है।</p>
         <p><strong>2. डेटा की ज़िम्मेदारी:</strong> खाते में दर्ज की गई बिल राशि, बकाया उधार, गल्ला एंट्री और निजी लेन-देन की शुद्धता के लिए संबंधित यूज़र स्वयं उत्तरदायी होगा।</p>
-        <p><strong>3. सेवा व प्लान:</strong> सेवा में सुधार या सुरक्षा के कारण समय-समय पर बदलाव किए जा सकते हैं। PRO सदस्यता या कस्टम कार्य के लिए +91 9458614610 पर संपर्क मान्य होगा।</p>
+        <p><strong>3. सेवा व प्लान:</strong> 1 महीने के PRO ट्रायल के बाद नवीनीकरण शुल्क ₹365/माह है। PRO सदस्यता या कस्टम कार्य के लिए +91 9458614610 पर संपर्क मान्य होगा।</p>
       </div>
 
       <div id="infoContentLicense" class="info-panel hidden space-y-2.5 text-xs leading-relaxed text-slate-700">
@@ -910,7 +929,7 @@
       <div id="infoContentHelpline" class="info-panel hidden space-y-3 text-xs">
         <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
           <div class="font-extrabold text-sm text-emerald-950">Cool Art® आधिकारिक हेल्पलाइन</div>
-          <div class="text-slate-700">सपोर्ट, PRO अपग्रेड या कस्टम सॉफ्टवेयर बनवाने के लिए सीधा संपर्क करें:</div>
+          <div class="text-slate-700">सपोर्ट, PRO अपग्रेड (₹365/माह) या कस्टम सॉफ्टवेयर बनवाने के लिए सीधा संपर्क करें:</div>
           <div class="font-extrabold text-base text-[#071B36]">📞 +91 9458614610</div>
           <div class="flex gap-2 pt-1">
             <a href="tel:+919458614610" class="bg-[#071B36] text-white font-bold px-4 py-2 rounded-full">अभी कॉल करें</a>
@@ -1075,7 +1094,7 @@
           <div id="modalAvatarInitial" class="w-11 h-11 rounded-full bg-[#071B36] text-amber-300 font-bold flex items-center justify-center text-sm">M</div>
           <div class="text-xs min-w-0">
             <div id="modalEmailText" class="font-bold truncate"></div>
-            <div class="text-amber-900 font-semibold mt-0.5">दुकानदार श्रेणी चुनने पर दुकानदार फेविकॉन और वेलकम एनिमेशन सक्रिय हो जाता है।</div>
+            <div id="modalTrialMetaText" class="text-amber-900 font-semibold mt-0.5">दुकानदार श्रेणी चुनने पर दुकानदार फेविकॉन सक्रिय हो जाता है।</div>
           </div>
         </div>
 
@@ -1146,7 +1165,6 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-6 space-y-3">
-          <!-- Saved Party Selector -->
           <div class="bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
             <label class="block text-[11px] font-bold text-[#071B36] mb-1">पार्टी / ग्राहक चुनें (सेव की गई सूची से)</label>
             <select id="billPartySelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
@@ -1289,7 +1307,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: Add Customer + Saved Customers List Underneath -->
+  <!-- MODAL 2: Add Customer + Searchable Saved Customers List Underneath -->
   <div id="customerModal" class="fixed inset-0 bg-black/45 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 w-full max-w-lg rounded-3xl shadow-2xl border border-black/[0.08] p-6 max-h-[90vh] overflow-y-auto space-y-5">
       <div>
@@ -1326,12 +1344,12 @@
         </div>
       </div>
 
-      <!-- Saved Parties / Customers List Directly Underneath -->
-      <div class="border-t border-slate-200 pt-4">
-        <div class="flex items-center justify-between mb-2.5">
+      <div class="border-t border-slate-200 pt-4 space-y-2.5">
+        <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold text-[#071B36]">📋 सभी सेव किए गए ग्राहक / पार्टी की सूची</span>
           <span class="text-[11px] text-slate-500">क्लिक करके सीधा बिल बनाएं</span>
         </div>
+        <input type="text" id="partyMiniSearchInput" placeholder="ग्राहक का नाम या मोबाइल खोजें..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50" />
         <div id="savedPartiesMiniList" class="space-y-2 max-h-56 overflow-y-auto pr-1">
           <p class="text-xs text-slate-400 italic text-center py-4">अभी कोई ग्राहक दर्ज नहीं है।</p>
         </div>
@@ -1339,23 +1357,30 @@
     </div>
   </div>
 
-  <!-- MODAL 3: Khata List + Saved Bills List -->
+  <!-- MODAL 3: Khata List + Saved Bills List with Search & Date Filter -->
   <div id="khataModal" class="fixed inset-0 bg-black/45 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl border border-black/[0.08] p-6 max-h-[90vh] overflow-y-auto space-y-4">
       <div class="flex justify-between items-center pb-3 border-b border-slate-200">
         <div>
           <h3 class="text-lg font-bold">डिजिटल उधार खाता व बिल सूची</h3>
-          <p class="text-xs text-slate-500">ग्राहकों का बकाया और बनाए गए सभी बिलों की पर्ची यहाँ देखें</p>
+          <p class="text-xs text-slate-500">ग्राहकों का बकाया और बनाए गए सभी बिलों की पर्ची यहाँ खोजें व देखें</p>
         </div>
         <button type="button" class="close-modal text-slate-500 hover:text-slate-900 text-2xl leading-none">&times;</button>
       </div>
 
-      <div class="flex gap-2 text-xs">
-        <button type="button" id="tabKhataCustomersBtn" class="px-3.5 py-1.5 rounded-full font-bold bg-[#071B36] text-white">ग्राहक उधार सूची</button>
-        <button type="button" id="tabKhataBillsBtn" class="px-3.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-800">बनाए गए बिल (<span id="khataTabBillCount">0</span>)</button>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex gap-2">
+          <button type="button" id="tabKhataCustomersBtn" class="px-3.5 py-1.5 rounded-full font-bold bg-[#071B36] text-white">ग्राहक उधार सूची</button>
+          <button type="button" id="tabKhataBillsBtn" class="px-3.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-800">बनाए गए बिल (<span id="khataTabBillCount">0</span>)</button>
+        </div>
       </div>
 
-      <!-- Tab 1: Customers Table -->
+      <!-- Search & Filter Bar for 100 / 500 / 1000+ Records -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+        <input type="text" id="khataGlobalSearchInput" placeholder="ग्राहक का नाम, मोबाइल या बिल नंबर खोजें..." class="sm:col-span-8 px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50" />
+        <input type="text" id="khataBillDateFilterInput" placeholder="तारीख (जैसे 04/12/2026)" class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50" />
+      </div>
+
       <div id="khataCustomersPane" class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
@@ -1372,7 +1397,6 @@
         </table>
       </div>
 
-      <!-- Tab 2: Saved Bills List -->
       <div id="khataBillsPane" class="hidden space-y-2 max-h-80 overflow-y-auto">
         <p class="text-xs text-slate-400 italic text-center py-6">अभी तक कोई बिल सेव नहीं हुआ है।</p>
       </div>
@@ -1630,7 +1654,7 @@
         <span>• Developed by <strong>Cool Art®</strong></span>
       </div>
     </div>
-    <div class="mj-build-version">Build v2.0 · Updated 04 Dec 2026</div>
+    <div class="mj-build-version">Build v2.2 · Updated 04 Dec 2026</div>
   </footer>
 
   <script type="module">
@@ -1656,23 +1680,31 @@
       });
     }
 
-    // Frontend Deterrence
+    // Frontend Security & Anti-Zoom Deterrence
     document.addEventListener("contextmenu", (e) => {
-      if (!["INPUT", "TEXTAREA"].includes(e.target.tagName)) e.preventDefault();
+      if (!["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) e.preventDefault();
     });
     document.addEventListener("keydown", (e) => {
-      const k = e.key.toLowerCase();
+      const k = (e.key || "").toLowerCase();
       if (
         e.key === "F12" ||
-        ((e.ctrlKey || e.metaKey) && ["u", "s"].includes(k)) ||
+        ((e.ctrlKey || e.metaKey) && ["u", "s", "+", "-", "="].includes(k)) ||
         ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(k))
       ) {
         e.preventDefault();
       }
     });
+    document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("wheel", (e) => {
+      if (e.ctrlKey || e.metaKey) e.preventDefault();
+    }, { passive: false });
+
+    const TRIAL_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 1 month (30 days)
+    const MONTHLY_PLAN_INR = 365; // ₹365/month (no extra GST)
 
     let currentUser = null;
     let currentProfile = null;
+    let isFirstSignUpSession = false;
     let existingCustomers = [];
     let savedBills = [];
     let duplicateConfirmedFor = "";
@@ -1694,6 +1726,79 @@
       general: "सामान्य खाता"
     };
 
+    function getTrialAndPlanState(profile = currentProfile) {
+      const nowMs = Date.now();
+      const rawStatus = (profile?.planStatus || "trial").toLowerCase();
+      const createdFallback = profile?.createdAt?.toMillis ? profile.createdAt.toMillis() : nowMs;
+      const startMs = Number(profile?.proTrialStartMs || profile?.createdAtMs || createdFallback);
+      const endMs = Number(profile?.proTrialEndMs || (startMs + TRIAL_DURATION_MS));
+      const paidUntilMs = Number(profile?.proPaidUntilMs || 0);
+
+      const elapsedDays = Math.min(30, Math.max(0, Math.floor((nowMs - startMs) / 86400000)));
+      const remainingDays = Math.max(0, Math.ceil((endMs - nowMs) / 86400000));
+
+      if (rawStatus === "blocked") {
+        return {
+          mode: "red_locked",
+          hasProAccess: false,
+          isReadOnly: true,
+          elapsedDays,
+          remainingDays: 0,
+          reason: "आपका खाता अस्थायी रूप से BLOCKED है"
+        };
+      }
+
+      if (rawStatus === "active") {
+        if (!paidUntilMs || paidUntilMs > nowMs) {
+          const paidRem = paidUntilMs > nowMs ? Math.max(1, Math.ceil((paidUntilMs - nowMs) / 86400000)) : 30;
+          return {
+            mode: "active_pro",
+            hasProAccess: true,
+            isReadOnly: false,
+            elapsedDays,
+            remainingDays: paidRem,
+            reason: ""
+          };
+        }
+        return {
+          mode: "red_locked",
+          hasProAccess: false,
+          isReadOnly: true,
+          elapsedDays: 30,
+          remainingDays: 0,
+          reason: "मासिक PRO प्लान (₹365/माह) की अवधि समाप्त हो गई है"
+        };
+      }
+
+      if (nowMs < endMs && remainingDays > 0) {
+        return {
+          mode: "trial_active",
+          hasProAccess: true,
+          isReadOnly: false,
+          elapsedDays,
+          remainingDays,
+          reason: ""
+        };
+      }
+
+      return {
+        mode: "red_locked",
+        hasProAccess: false,
+        isReadOnly: true,
+        elapsedDays: 30,
+        remainingDays: 0,
+        reason: "1 महीने का PRO ट्रायल समाप्त हो गया है"
+      };
+    }
+
+    function isProAccount() {
+      return getTrialAndPlanState().hasProAccess;
+    }
+
+    function isBlockedOrExpiredReadOnly() {
+      return getTrialAndPlanState().isReadOnly;
+    }
+
     // Dynamic Category Favicon Handler
     function updateCategoryFavicon(categoryKey) {
       const isDukandar = categoryKey === "shop";
@@ -1713,10 +1818,6 @@
       const cachedCat = localStorage.getItem("mj_last_category") || "shop";
       updateCategoryFavicon(cachedCat);
     } catch (_) {}
-
-    function isProAccount() {
-      return (currentProfile?.planStatus || "").toLowerCase() === "active";
-    }
 
     function getPositiveListTitles() {
       const cat = currentProfile?.businessType || "shop";
@@ -1814,7 +1915,7 @@
       let chosen = validThemes.includes(themeKey) ? themeKey : "munimji";
 
       if (chosen !== "munimji" && !isProAccount()) {
-        alert("यह थीम पैलेट केवल PRO सदस्यों के लिए उपलब्ध है। PRO एक्टिवेट करने के लिए +91 9458614610 पर संपर्क करें।");
+        alert("यह थीम पैलेट केवल PRO या सक्रिय ट्रायल सदस्यों के लिए उपलब्ध है। PRO एक्टिवेट करने के लिए +91 9458614610 पर संपर्क करें।");
         chosen = "munimji";
       }
 
@@ -1972,7 +2073,6 @@
       });
     }
 
-    // Inline Data-URL Conversion for Local Logos so html2canvas NEVER drops logo.png
     let cachedLogoDataUrl = "";
     async function getLocalLogoDataUrl() {
       if (cachedLogoDataUrl) return cachedLogoDataUrl;
@@ -2051,23 +2151,20 @@
       }
     }
 
-    function isBlockedUser() {
-      return (currentProfile?.planStatus || "").toLowerCase() === "blocked";
-    }
-
     function guardBlockedAction() {
-      if (isBlockedUser()) {
-        document.getElementById("blockedBanner").classList.remove("hidden");
-        alert("आपका खाता फिलहाल BLOCKED स्थिति में है। कृपया +91 9458614610 पर संपर्क करें।");
+      const sub = getTrialAndPlanState();
+      if (sub.isReadOnly) {
+        document.getElementById("redCardAlertBanner").classList.remove("hidden");
+        alert(`RED CARD (${sub.reason}): आपका पुराना सारा डेटा सुरक्षित है (Read-Only मोड)। नई एंट्री या बदलाव करने के लिए ₹${MONTHLY_PLAN_INR}/माह प्लान एक्टिवेट करें (+91 9458614610)।`);
         return true;
       }
       return false;
     }
 
     function requireProFeature(msgText) {
+      if (guardBlockedAction()) return false;
       if (isProAccount()) return true;
-      alert(`${msgText}
-यह सुविधा PRO खाते में उपलब्ध है। PRO के लिए +91 9458614610 पर संपर्क करें।`);
+      alert(`${msgText}\nयह सुविधा सक्रिय ट्रायल या PRO खाते (₹${MONTHLY_PLAN_INR}/माह) में उपलब्ध है। संपर्क: +91 9458614610`);
       return false;
     }
 
@@ -2123,6 +2220,7 @@
     }
 
     window.startBillForParty = function (custId) {
+      if (guardBlockedAction()) return;
       const found = existingCustomers.find((c) => c.id === custId);
       closeAllModals();
       openBillingWithRefresh(found || null);
@@ -2189,11 +2287,17 @@
           .join("");
       if (currentVal) selectEl.value = currentVal;
 
+      const miniSearch = (document.getElementById("partyMiniSearchInput")?.value || "").trim().toLowerCase();
+      const filteredParties = existingCustomers.filter((c) => {
+        if (!miniSearch) return true;
+        return (c.name || "").toLowerCase().includes(miniSearch) || String(c.mobile || "").includes(miniSearch);
+      });
+
       const miniList = document.getElementById("savedPartiesMiniList");
-      if (!existingCustomers.length) {
-        miniList.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-4">अभी कोई ग्राहक दर्ज नहीं है।</p>';
+      if (!filteredParties.length) {
+        miniList.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-4">कोई ग्राहक नहीं मिला।</p>';
       } else {
-        miniList.innerHTML = existingCustomers
+        miniList.innerHTML = filteredParties
           .map(
             (c) => `
             <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
@@ -2211,11 +2315,23 @@
       }
     }
 
+    document.getElementById("partyMiniSearchInput").addEventListener("input", syncPartySelectorsUI);
+
     function openProfileEditor(focusUpi = false) {
       if (!currentUser) return;
       const p = currentProfile || {};
-      const pro = isProAccount();
+      const sub = getTrialAndPlanState(p);
+      const pro = sub.hasProAccess;
+      const readOnly = sub.isReadOnly;
+
       document.getElementById("modalEmailText").textContent = currentUser.email || "";
+      document.getElementById("modalTrialMetaText").textContent =
+        sub.mode === "trial_active"
+          ? `1-माह PRO ट्रायल: ${sub.elapsedDays} दिन बीत गए · ${sub.remainingDays} दिन शेष (बाद में ₹${MONTHLY_PLAN_INR}/माह)`
+          : sub.mode === "active_pro"
+          ? `PRO प्लान सक्रिय (₹${MONTHLY_PLAN_INR}/माह) · ${sub.remainingDays} दिन शेष`
+          : `RED CARD: ${sub.reason} — डेटा सुरक्षित (Read-Only)`;
+
       document.getElementById("profileNameInput").value = p.displayName || currentUser.displayName || "";
       document.getElementById("profileCategoryInput").value = p.businessType || "shop";
       document.getElementById("profileShopNameInput").value = pro ? (p.shopName || "") : "";
@@ -2227,10 +2343,11 @@
       document.getElementById("profileShopNameInput").disabled = !pro;
       document.getElementById("profileAddressInput").disabled = !pro;
       document.getElementById("profileUpiInput").disabled = !pro;
+      document.getElementById("saveProfileBtn").disabled = readOnly;
       document.getElementById("proBrandingLockTag").textContent = pro ? "PRO सक्रिय" : "केवल PRO में";
 
       openModal("profileModal");
-      if (focusUpi) setTimeout(() => document.getElementById("profileUpiInput").focus(), 120);
+      if (focusUpi && pro) setTimeout(() => document.getElementById("profileUpiInput").focus(), 120);
     }
 
     document.getElementById("openProfileBtn").addEventListener("click", () => openProfileEditor(false));
@@ -2240,7 +2357,7 @@
     });
 
     document.getElementById("saveProfileBtn").addEventListener("click", async () => {
-      if (!currentUser) return;
+      if (!currentUser || guardBlockedAction()) return;
       const pro = isProAccount();
       const prevCategory = currentProfile?.businessType || "";
       const displayName = document.getElementById("profileNameInput").value.trim() || "MunimJi User";
@@ -2269,14 +2386,14 @@
         if (businessType === "shop" && prevCategory !== "shop") {
           dukandarSplashShown = false;
         }
-        renderUserIdentity(currentUser, currentProfile, businessType === "shop");
+        renderUserIdentity(currentUser, currentProfile);
         renderLiveBillParchi();
         renderRuledNeedList();
         closeAllModals();
       } catch (err) {
         alert("प्रोफाइल सेव करने में त्रुटि: " + err.message);
       } finally {
-        saveBtn.disabled = false;
+        saveBtn.disabled = isBlockedOrExpiredReadOnly();
         saveBtn.textContent = "कन्फ़र्म व सेव करें";
       }
     });
@@ -2298,25 +2415,51 @@
       }
     }
 
-    function applyTierStyle(planStatus) {
-      const status = (planStatus || "trial").toLowerCase();
+    function applyTierStyle(profile) {
+      const sub = getTrialAndPlanState(profile);
       document.body.classList.remove("tier-pro", "tier-trial", "tier-blocked");
-      const headerBadge = document.getElementById("headerTierBadge");
-      const blockedBanner = document.getElementById("blockedBanner");
 
-      if (status === "active") {
+      const headerBadge = document.getElementById("headerTierBadge");
+      const headerDaysPill = document.getElementById("headerTrialDaysPill");
+      const redCardBanner = document.getElementById("redCardAlertBanner");
+      const trialStrip = document.getElementById("trialStatusStrip");
+      const signModeBadge = document.getElementById("accountSignModeBadge");
+      const trialSummaryEl = document.getElementById("trialProgressSummary");
+      const liveDotEl = document.getElementById("liveAccountDot");
+
+      signModeBadge.textContent = isFirstSignUpSession
+        ? "नया साइन-अप · ट्रायल शुरू"
+        : "पुराना खाता · डेटा सुरक्षित";
+
+      if (sub.mode === "active_pro") {
         document.body.classList.add("tier-pro");
         headerBadge.textContent = "PRO";
-        blockedBanner.classList.add("hidden");
-      } else if (status === "blocked") {
-        document.body.classList.add("tier-blocked");
-        headerBadge.textContent = "BLOCKED";
-        blockedBanner.classList.remove("hidden");
+        headerDaysPill.textContent = `PRO · ${sub.remainingDays} दिन शेष`;
+        redCardBanner.classList.add("hidden");
+        trialStrip.classList.remove("hidden");
+        trialSummaryEl.textContent = `PRO प्लान सक्रिय · ${sub.remainingDays} दिन शेष`;
+        liveDotEl.textContent = "● PRO सक्रिय";
+        liveDotEl.className = "text-[10px] font-bold text-emerald-600 flex-shrink-0";
+      } else if (sub.mode === "trial_active") {
+        document.body.classList.add("tier-pro");
+        headerBadge.textContent = `TRIAL · ${sub.remainingDays}d`;
+        headerDaysPill.textContent = `${sub.elapsedDays} दिन बीते · ${sub.remainingDays} दिन शेष`;
+        redCardBanner.classList.add("hidden");
+        trialStrip.classList.remove("hidden");
+        trialSummaryEl.textContent = `1 महीने का PRO ट्रायल: ${sub.elapsedDays} दिन बीत गए · ${sub.remainingDays} दिन शेष`;
+        liveDotEl.textContent = `● ट्रायल (${sub.remainingDays} दिन शेष)`;
+        liveDotEl.className = "text-[10px] font-bold text-emerald-600 flex-shrink-0";
       } else {
-        document.body.classList.add("tier-trial");
-        headerBadge.textContent = "TRIAL";
-        blockedBanner.classList.add("hidden");
+        document.body.classList.add("tier-blocked", "tier-trial");
+        headerBadge.textContent = "RED CARD";
+        headerDaysPill.textContent = "0 दिन शेष · Read-Only";
+        trialStrip.classList.add("hidden");
+        redCardBanner.classList.remove("hidden");
+        document.getElementById("redCardHeadingText").textContent = sub.reason;
+        liveDotEl.textContent = "● Read-Only लॉक";
+        liveDotEl.className = "text-[10px] font-bold text-red-600 flex-shrink-0";
       }
+
       syncThemeAvailabilityForTier();
     }
 
@@ -2327,7 +2470,7 @@
       const photo = profile?.photoURL || user.photoURL || (catKey === "shop" ? "dukandar favicon.jpg" : "");
       const catShort = categoryShortLabels[catKey] || categoryShortLabels.general;
       const listTitles = getPositiveListTitles();
-      const pro = (profile?.planStatus || "").toLowerCase() === "active";
+      const pro = isProAccount();
 
       updateCategoryFavicon(catKey);
 
@@ -2363,7 +2506,7 @@
 
       setAvatar(document.getElementById("cardAvatarImg"), document.getElementById("cardAvatarInitial"), photo, fullName);
       setAvatar(document.getElementById("modalAvatarPreview"), document.getElementById("modalAvatarInitial"), photo, fullName);
-      applyTierStyle(profile?.planStatus || "trial");
+      applyTierStyle(profile || { planStatus: "trial" });
       if (profile?.uiTheme && pro) {
         applyTheme(profile.uiTheme, false);
       }
@@ -2449,15 +2592,9 @@
       document.getElementById("ppAmountVal").textContent = `₹${Number(item.amount || 0).toFixed(2)}`;
       document.getElementById("ppAmountVal").className = `text-lg font-extrabold ${isRec ? "text-emerald-700" : "text-rose-700"}`;
 
-      const waMsg = `*${ownerName} — निजी लेन-देन विवरण*
-नाम: ${item.personName}${item.place ? ` (${item.place})` : ""}
-प्रकार: ${
+      const waMsg = `*${ownerName} — निजी लेन-देन विवरण*\nनाम: ${item.personName}${item.place ? ` (${item.place})` : ""}\nप्रकार: ${
         isRec ? "रुपये लेने हैं" : "रुपये देने हैं"
-      }
-राशि: *₹${Number(item.amount || 0).toFixed(2)}*
-तारीख: ${item.txDate || "-"}${item.note ? `
-विवरण: ${item.note}` : ""}
-_Powered by MunimJi • Developed by Cool Art®_`;
+      }\nराशि: *₹${Number(item.amount || 0).toFixed(2)}*\nतारीख: ${item.txDate || "-"}${item.note ? `\nविवरण: ${item.note}` : ""}\n_Powered by MunimJi • Developed by Cool Art®_`;
       const cleanPhone = String(item.phone || "").replace(/\D/g, "");
       document.getElementById("ppWhatsappLink").href = cleanPhone.length >= 10
         ? `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(waMsg)}`
@@ -2495,7 +2632,7 @@ _Powered by MunimJi • Developed by Cool Art®_`;
       const todayStr = new Date().toLocaleDateString("en-GB");
       const insightEl = document.getElementById("personalNetInsightText");
       if (!isProAccount()) {
-        insightEl.innerHTML = `💡 निजी "रुपये लेने हैं / देने हैं" और बचत-ज़रूरत गणित <strong>PRO</strong> खाते में उपलब्ध है।`;
+        insightEl.innerHTML = `💡 निजी "रुपये लेने हैं / देने हैं" और बचत-ज़रूरत गणित <strong>PRO (₹${MONTHLY_PLAN_INR}/माह)</strong> खाते में उपलब्ध है।`;
       } else if (recTotal === 0 && payTotal === 0) {
         insightEl.innerHTML = `💡 आज (<strong>${todayStr}</strong>) अपना निजी लेने-देने का हिसाब जोड़ें, यहाँ अपने आप बचत या ज़रूरत का हिसाब दिखेगा।`;
       } else if (payTotal > recTotal) {
@@ -2671,6 +2808,7 @@ _Powered by MunimJi • Developed by Cool Art®_`;
     }
 
     document.getElementById("addBillLineBtn").addEventListener("click", () => {
+      if (guardBlockedAction()) return;
       const name = document.getElementById("itemName").value.trim();
       const qty = document.getElementById("itemQty").value.trim();
       const price = parseFloat(document.getElementById("itemPrice").value);
@@ -2690,7 +2828,7 @@ _Powered by MunimJi • Developed by Cool Art®_`;
     });
 
     async function recordSavedBillAndSyncKhata(grandTotal, extra) {
-      if (!currentUser || !currentBillItems.length) return;
+      if (!currentUser || !currentBillItems.length || guardBlockedAction()) return;
       const custName = document.getElementById("billCustomerName").value.trim() || "सामान्य ग्राहक";
       const custMobile = document.getElementById("billCustomerMobile").value.replace(/\D/g, "");
       const billNo = document.getElementById("billNumberInput").value.trim() || `Dec'26/${String(savedBills.length + 1).padStart(3, "0")}`;
@@ -2736,6 +2874,7 @@ _Powered by MunimJi • Developed by Cool Art®_`;
     }
 
     document.getElementById("shareBillImageBtn").addEventListener("click", async () => {
+      if (guardBlockedAction()) return;
       if (!currentBillItems.length) {
         alert("कृपया कम से कम एक आइटम जोड़ें।");
         return;
@@ -2748,6 +2887,7 @@ _Powered by MunimJi • Developed by Cool Art®_`;
     });
 
     document.getElementById("sendWaBillBtn").addEventListener("click", async () => {
+      if (guardBlockedAction()) return;
       if (!currentBillItems.length) {
         alert("कृपया कम से कम एक आइटम जोड़ें।");
         return;
@@ -2757,32 +2897,21 @@ _Powered by MunimJi • Developed by Cool Art®_`;
       await recordSavedBillAndSyncKhata(grandTotal, extra);
 
       const shopTitle = pro && currentProfile?.shopName ? currentProfile.shopName.trim() : "MunimJi पर्ची";
-      const addrLine = pro && currentProfile?.shopAddress ? `
-पता: ${currentProfile.shopAddress.trim()}` : "";
+      const addrLine = pro && currentProfile?.shopAddress ? `\nपता: ${currentProfile.shopAddress.trim()}` : "";
       const custName = document.getElementById("billCustomerName").value.trim() || "ग्राहक";
       const custMobile = document.getElementById("billCustomerMobile").value.replace(/\D/g, "");
       const billNo = document.getElementById("billNumberInput").value.trim() || "Dec'26/001";
-      const upiLine = pro && currentProfile?.upiId ? `
-UPI: ${currentProfile.upiId}` : "";
+      const upiLine = pro && currentProfile?.upiId ? `\nUPI: ${currentProfile.upiId}` : "";
 
-      let msg = `*${shopTitle}*${addrLine}
-`;
+      let msg = `*${shopTitle}*${addrLine}\n`;
       if (pro) {
-        msg += `Bill No: ${billNo} (${formatNowLabel()})
-ग्राहक: ${custName}
-`;
+        msg += `Bill No: ${billNo} (${formatNowLabel()})\nग्राहक: ${custName}\n`;
       }
-      msg += `------------------
-`;
+      msg += `------------------\n`;
       currentBillItems.forEach((i, idx) => {
-        msg += `${idx + 1}. ${i.name}${i.qty ? ` (${i.qty})` : ""} : ₹${i.price}
-`;
+        msg += `${idx + 1}. ${i.name}${i.qty ? ` (${i.qty})` : ""} : ₹${i.price}\n`;
       });
-      msg += `------------------
-सामान योग: ₹${itemsSum}
-अतिरिक्त चार्ज: + ₹${extra}
-*कुल योग: ₹${grandTotal}*${upiLine}
-_Powered by MunimJi • Developed by Cool Art®_`;
+      msg += `------------------\nसामान योग: ₹${itemsSum}\nअतिरिक्त चार्ज: + ₹${extra}\n*कुल योग: ₹${grandTotal}*${upiLine}\n_Powered by MunimJi • Developed by Cool Art®_`;
 
       const url = custMobile.length >= 10
         ? `https://wa.me/91${custMobile}?text=${encodeURIComponent(msg)}`
@@ -2803,7 +2932,7 @@ _Powered by MunimJi • Developed by Cool Art®_`;
       openModal("billingModal");
     };
 
-    // Reminder Parchi Handler
+    // Reminder Parchi Handler (Allowed even in Read-Only mode so old dues can be viewed/shared)
     window.openReminderParchi = function (name, mobile, balance) {
       const pro = isProAccount();
       const shopTitle = pro && currentProfile?.shopName ? currentProfile.shopName.trim() : "MunimJi खाता";
@@ -2831,15 +2960,11 @@ _Powered by MunimJi • Developed by Cool Art®_`;
 
       renderQrInto("remQrCanvas", "remQrBox", "remUpiLabel", pro ? (currentProfile?.upiId || "") : "", shopTitle, numBal);
 
-      let waText = `*${shopTitle} — बकाया उधार विवरण*
-`;
-      if (pro) waText += `नाम: ${name}
-`;
+      let waText = `*${shopTitle} — बकाया उधार विवरण*\n`;
+      if (pro) waText += `नाम: ${name}\n`;
       waText += `कुल बकाया: *₹${numBal.toFixed(2)}*${
-        pro && currentProfile?.upiId ? `
-UPI ID: ${currentProfile.upiId}` : ""
-      }
-_Powered by MunimJi • Developed by Cool Art®_`;
+        pro && currentProfile?.upiId ? `\nUPI ID: ${currentProfile.upiId}` : ""
+      }\n_Powered by MunimJi • Developed by Cool Art®_`;
       const cleanMob = String(mobile || "").replace(/\D/g, "");
       document.getElementById("shareReminderWaLink").href = cleanMob.length >= 10
         ? `https://wa.me/91${cleanMob}?text=${encodeURIComponent(waText)}`
@@ -2876,7 +3001,7 @@ _Powered by MunimJi • Developed by Cool Art®_`;
 
     // Vendor Stock / Need List
     async function persistCurrentNeedList() {
-      if (!currentUser) return;
+      if (!currentUser || guardBlockedAction()) return;
       const now = new Date();
       const { dayName, dateStr, timeStr } = getHindiDayDateTime(now);
       const vendorPhone = document.getElementById("vendorWhatsappInput").value.replace(/\D/g, "");
@@ -2904,6 +3029,7 @@ _Powered by MunimJi • Developed by Cool Art®_`;
     }
 
     document.getElementById("newBlankNeedParchiBtn").addEventListener("click", () => {
+      if (guardBlockedAction()) return;
       activeNeedParchiId = null;
       needItemsList = [];
       editingNeedIndex = -1;
@@ -2915,6 +3041,7 @@ _Powered by MunimJi • Developed by Cool Art®_`;
     });
 
     window.editNeedItemAt = function (idx) {
+      if (guardBlockedAction()) return;
       const entry = needItemsList[idx];
       if (!entry) return;
       editingNeedIndex = idx;
@@ -2925,6 +3052,7 @@ _Powered by MunimJi • Developed by Cool Art®_`;
     };
 
     window.deleteNeedItemAt = async function (idx) {
+      if (guardBlockedAction()) return;
       needItemsList.splice(idx, 1);
       if (editingNeedIndex === idx) {
         editingNeedIndex = -1;
@@ -3084,6 +3212,7 @@ _Powered by MunimJi • Developed by Cool Art®_`;
     }
 
     document.getElementById("sendNeedListWhatsappBtn").addEventListener("click", async () => {
+      if (guardBlockedAction()) return;
       if (!needItemsList.length) {
         alert("पहले सूची में सामान जोड़ें।");
         return;
@@ -3096,22 +3225,15 @@ _Powered by MunimJi • Developed by Cool Art®_`;
       const listTitles = getPositiveListTitles();
       const vendorPhone = document.getElementById("vendorWhatsappInput").value.replace(/\D/g, "");
 
-      let msg = `*${listTitles.sheetTitle}*
-*${titlePart}*
-`;
+      let msg = `*${listTitles.sheetTitle}*\n*${titlePart}*\n`;
       if (pro) {
-        msg += `दिन व तारीख: ${nowInfo.dayName}, ${nowInfo.dateStr} (${nowInfo.timeStr})
-`;
+        msg += `दिन व तारीख: ${nowInfo.dayName}, ${nowInfo.dateStr} (${nowInfo.timeStr})\n`;
       }
-      msg += `------------------
-`;
+      msg += `------------------\n`;
       needItemsList.forEach((s, idx) => {
-        msg += `${idx + 1}. ${s.item} — *${s.qty}*
-`;
+        msg += `${idx + 1}. ${s.item} — *${s.qty}*\n`;
       });
-      msg += `------------------
-_Powered by MunimJi • Developed by Cool Art®_
-_हर तरह के सॉफ्टवेयर व वेबसाइट बनवाने के लिए संपर्क करें: Cool Art® · +91 9458614610_`;
+      msg += `------------------\n_Powered by MunimJi • Developed by Cool Art®_\n_हर तरह के सॉफ्टवेयर व वेबसाइट बनवाने के लिए संपर्क करें: Cool Art® · +91 9458614610_`;
 
       const url = vendorPhone.length >= 10
         ? `https://wa.me/91${vendorPhone}?text=${encodeURIComponent(msg)}`
@@ -3120,6 +3242,7 @@ _हर तरह के सॉफ्टवेयर व वेबसाइट �
     });
 
     document.getElementById("shareThermalBtn").addEventListener("click", async () => {
+      if (guardBlockedAction()) return;
       if (!needItemsList.length) {
         alert("पहले सूची में सामान जोड़ें।");
         return;
@@ -3129,39 +3252,94 @@ _हर तरह के सॉफ्टवेयर व वेबसाइट �
       await shareOrDownloadElementAsImage("hindiCopyCapture", "MunimJi_Vendor_Stock_List");
     });
 
+    // Search & Filter Renderers for Khata Customers and Saved Bills (Handles 100 / 500 / 1000+ Records)
+    function renderKhataCustomersAndBills() {
+      const qText = (document.getElementById("khataGlobalSearchInput")?.value || "").trim().toLowerCase();
+      const dText = (document.getElementById("khataBillDateFilterInput")?.value || "").trim().toLowerCase();
+
+      const filteredCustomers = existingCustomers.filter((data) => {
+        if (!qText) return true;
+        return (
+          String(data.name || "").toLowerCase().includes(qText) ||
+          String(data.mobile || "").toLowerCase().includes(qText)
+        );
+      });
+
+      const rows = filteredCustomers.map((data) => {
+        const bal = Number(data.balance || 0);
+        const safeName = String(data.name || "").replace(/'/g, "");
+        const safeMobile = String(data.mobile || "").replace(/\D/g, "");
+        return `
+          <tr>
+            <td class="p-3 font-semibold">${data.name}</td>
+            <td class="p-3 text-slate-500">${data.mobile}</td>
+            <td class="p-3 font-bold text-red-600">₹${bal.toFixed(2)}</td>
+            <td class="p-3 text-right space-x-1">
+              <button type="button" onclick="window.startBillForParty('${data.id}')" class="bg-slate-100 text-slate-800 px-2.5 py-1 rounded-full text-xs font-bold hover:bg-slate-200">
+                + बिल
+              </button>
+              <button type="button" onclick="window.openReminderParchi('${safeName}', '${safeMobile}', ${bal})" class="bg-emerald-50 text-[#079D76] border border-emerald-200 px-2.5 py-1 rounded-full text-xs font-bold hover:bg-emerald-100">
+                पर्ची / रिमाइंडर
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("customerTableBody").innerHTML = rows.length
+        ? rows.join("")
+        : '<tr><td colspan="4" class="p-5 text-center text-slate-400 italic">कोई ग्राहक नहीं मिला।</td></tr>';
+
+      const filteredBills = savedBills.filter((b) => {
+        const matchesQuery =
+          !qText ||
+          String(b.customerName || "").toLowerCase().includes(qText) ||
+          String(b.customerMobile || "").toLowerCase().includes(qText) ||
+          String(b.billNo || "").toLowerCase().includes(qText);
+        const matchesDate = !dText || String(b.dateStr || "").toLowerCase().includes(dText);
+        return matchesQuery && matchesDate;
+      });
+
+      const billsPane = document.getElementById("khataBillsPane");
+      if (!filteredBills.length) {
+        billsPane.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-6">कोई बिल नहीं मिला।</p>';
+      } else {
+        billsPane.innerHTML = filteredBills
+          .map(
+            (b) => `
+            <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-[#071B36] truncate">${b.customerName || "ग्राहक"} · <span class="text-[#079D76]">${b.billNo || ""}</span></div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${b.dateStr || ""} ${b.timeStr || ""} · ${(b.items || []).length} सामान</div>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <div class="text-sm font-extrabold text-slate-900">₹${Number(b.grandTotal || 0).toFixed(0)}</div>
+                <button type="button" onclick="window.loadSavedBillIntoParchi('${b.id}')" class="mt-1 text-[10.5px] font-bold bg-[#071B36] text-amber-300 px-2.5 py-0.5 rounded-full">
+                  पर्ची खोलें
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+    }
+
+    document.getElementById("khataGlobalSearchInput").addEventListener("input", renderKhataCustomersAndBills);
+    document.getElementById("khataBillDateFilterInput").addEventListener("input", renderKhataCustomersAndBills);
+
     function subscribeUserData(uid) {
       onSnapshot(query(collection(db, "customers"), where("ownerUid", "==", uid)), (snap) => {
         existingCustomers = [];
         let totalUdhar = 0;
-        const rows = [];
         snap.forEach((d) => {
           const data = d.data();
           existingCustomers.push({ id: d.id, ...data });
-          const bal = Number(data.balance || 0);
-          totalUdhar += bal;
-          const safeName = String(data.name || "").replace(/'/g, "");
-          const safeMobile = String(data.mobile || "").replace(/\D/g, "");
-          rows.push(`
-            <tr>
-              <td class="p-3 font-semibold">${data.name}</td>
-              <td class="p-3 text-slate-500">${data.mobile}</td>
-              <td class="p-3 font-bold text-red-600">₹${bal.toFixed(2)}</td>
-              <td class="p-3 text-right space-x-1">
-                <button type="button" onclick="window.startBillForParty('${d.id}')" class="bg-slate-100 text-slate-800 px-2.5 py-1 rounded-full text-xs font-bold hover:bg-slate-200">
-                  + बिल
-                </button>
-                <button type="button" onclick="window.openReminderParchi('${safeName}', '${safeMobile}', ${bal})" class="bg-emerald-50 text-[#079D76] border border-emerald-200 px-2.5 py-1 rounded-full text-xs font-bold hover:bg-emerald-100">
-                  पर्ची / रिमाइंडर
-                </button>
-              </td>
-            </tr>
-          `);
+          totalUdhar += Number(data.balance || 0);
         });
         syncPartySelectorsUI();
         document.getElementById("totalUdharDisplay").textContent = `₹${totalUdhar.toLocaleString("en-IN", { minimumFractionDigits: 2 })}`;
-        document.getElementById("customerTableBody").innerHTML = rows.length
-          ? rows.join("")
-          : '<tr><td colspan="4" class="p-5 text-center text-slate-400 italic">अभी कोई ग्राहक नहीं जोड़ा गया है।</td></tr>';
+        renderKhataCustomersAndBills();
       });
 
       onSnapshot(query(collection(db, "bills"), where("ownerUid", "==", uid)), (snap) => {
@@ -3173,30 +3351,7 @@ _हर तरह के सॉफ्टवेयर व वेबसाइट �
         document.getElementById("totalBillsCountDisplay").textContent = String(savedBills.length);
         document.getElementById("khataTabBillCount").textContent = String(savedBills.length);
         document.getElementById("billNumberInput").value = `Dec'26/${String(savedBills.length + 1).padStart(3, "0")}`;
-
-        const billsPane = document.getElementById("khataBillsPane");
-        if (!savedBills.length) {
-          billsPane.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-6">अभी तक कोई बिल सेव नहीं हुआ है।</p>';
-        } else {
-          billsPane.innerHTML = savedBills
-            .map(
-              (b) => `
-              <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-xs font-extrabold text-[#071B36] truncate">${b.customerName || "ग्राहक"} · <span class="text-[#079D76]">${b.billNo || ""}</span></div>
-                  <div class="text-[11px] text-slate-500 mt-0.5">${b.dateStr || ""} ${b.timeStr || ""} · ${(b.items || []).length} सामान</div>
-                </div>
-                <div class="text-right flex-shrink-0">
-                  <div class="text-sm font-extrabold text-slate-900">₹${Number(b.grandTotal || 0).toFixed(0)}</div>
-                  <button type="button" onclick="window.loadSavedBillIntoParchi('${b.id}')" class="mt-1 text-[10.5px] font-bold bg-[#071B36] text-amber-300 px-2.5 py-0.5 rounded-full">
-                    पर्ची खोलें
-                  </button>
-                </div>
-              </div>
-            `
-            )
-            .join("");
-        }
+        renderKhataCustomersAndBills();
       });
 
       onSnapshot(query(collection(db, "cashbook"), where("ownerUid", "==", uid)), (snap) => {
@@ -3254,14 +3409,33 @@ _हर तरह के सॉफ्टवेयर व वेबसाइट �
         return;
       }
       currentUser = user;
-      renderUserIdentity(user, { displayName: user.displayName, photoURL: user.photoURL, planStatus: "trial" });
+      const meta = user.metadata || {};
+      if (meta.creationTime && meta.lastSignInTime && meta.creationTime === meta.lastSignInTime) {
+        isFirstSignUpSession = true;
+      }
+
+      renderUserIdentity(user, { displayName: user.displayName, photoURL: user.photoURL, planStatus: "trial", proTrialStartMs: Date.now(), proTrialEndMs: Date.now() + TRIAL_DURATION_MS });
       renderLiveBillParchi();
       renderRuledNeedList();
       renderPersonalLedgerUI();
       subscribeUserData(user.uid);
 
       try {
-        currentProfile = await ensureUserProfile(user);
+        const ensured = await ensureUserProfile(user);
+        if (ensured && typeof ensured === "object") {
+          if (ensured.isNewUser) isFirstSignUpSession = true;
+          currentProfile = ensured.profile ? ensured.profile : ensured;
+        }
+        // Backfill 30-day trial window on first login if missing on profile
+        if (currentProfile && !currentProfile.proTrialStartMs && (currentProfile.planStatus || "trial") === "trial") {
+          const startMs = currentProfile.createdAt?.toMillis ? currentProfile.createdAt.toMillis() : Date.now();
+          const endMs = startMs + TRIAL_DURATION_MS;
+          currentProfile = { ...currentProfile, proTrialStartMs: startMs, proTrialEndMs: endMs };
+          updateDoc(doc(db, "users", user.uid), {
+            proTrialStartMs: startMs,
+            proTrialEndMs: endMs
+          }).catch(() => {});
+        }
         renderUserIdentity(user, currentProfile);
         renderLiveBillParchi();
         renderRuledNeedList();
