@@ -23,27 +23,33 @@
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100vh;
+      height: 100%;
       background: #FFFFFF;
       color: #0F172A;
       font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
-    /* Clean Header with Home Button on Right */
+    /* Fixed Header at Top */
     .login-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
       background: #FFFFFF;
       border-bottom: 1px solid #E2E8F0;
-      padding: 10px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      padding: 8px 14px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
     }
     .login-header-in {
       max-width: 1120px;
+      width: 100%;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -56,7 +62,7 @@
       text-decoration: none;
     }
     .brand-home-link img {
-      height: 36px;
+      height: 34px;
       width: auto;
       object-fit: contain;
       display: block;
@@ -65,14 +71,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #071B36;
-      background: #F1F5F9;
+      background: #F8FAFC;
       border: 1px solid #CBD5E1;
       text-decoration: none;
-      padding: 6px 14px;
-      border-radius: 999px;
+      padding: 6px 12px;
+      border-radius: 10px;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
     .home-nav-btn:hover {
@@ -80,12 +86,13 @@
       border-color: #94A3B8;
     }
 
-    /* Shutter Stage with Slow Pastel Orbit & Malik Aligned to Bottom Edge */
+    /* Shutter Stage between Fixed Header (56px) and Fixed Bottom Panel */
     .shutter-stage {
-      position: relative;
-      width: 100%;
-      flex: 1;
-      min-height: 410px;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      bottom: 204px;
       background: #E5E7EB;
       overflow: hidden;
       display: flex;
@@ -102,38 +109,40 @@
       z-index: 1;
     }
 
-    /* Shared Center Anchor for Orbit Ring & Malik Photo */
+    /* Shared Center Anchor for Shifted-Up Orbit Ring & Bottom-Aligned Malik Photo */
     .showcase-anchor {
       position: relative;
       z-index: 3;
-      --orbit-diam: 320px;
-      --card-w: 114px;
-      --card-h: 36px;
+      --orbit-diam: 255px;
+      --orbit-shift-y: -58px;
+      --card-w: 66px;
+      --card-h: 40px;
       width: 100%;
       height: 100%;
-      min-height: 410px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
     @media (min-width: 768px) {
       .showcase-anchor {
-        --orbit-diam: 440px;
-        --card-w: 132px;
-        --card-h: 40px;
+        --orbit-diam: 330px;
+        --orbit-shift-y: -72px;
+        --card-w: 78px;
+        --card-h: 44px;
       }
     }
 
-    /* Slow Motion Pastel Orbit Ring Centered on Malik */
+    /* Slow Motion Pastel Orbit Ring Shifted Up Behind Upper Body / Chest */
     .orbit-ring {
       position: absolute;
-      bottom: calc(clamp(255px, 44vh, 380px) * 0.48 - var(--orbit-diam) / 2);
+      top: calc(50% + var(--orbit-shift-y));
       left: 50%;
       width: var(--orbit-diam);
       height: var(--orbit-diam);
+      margin-top: calc(var(--orbit-diam) / -2);
       margin-left: calc(var(--orbit-diam) / -2);
       border-radius: 9999px;
-      border: 1px dashed rgba(15, 41, 74, 0.22);
+      border: 1px dashed rgba(15, 41, 74, 0.24);
       z-index: 2;
       animation: slowOrbitSpin 32s linear infinite;
     }
@@ -150,26 +159,25 @@
     .orbit-card {
       width: 100%;
       height: 100%;
-      border-radius: 12px;
+      border-radius: 10px;
       background: var(--pastel-bg, #E0F2FE);
       color: #0F172A;
       border: 1.5px solid #FFFFFF;
-      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14);
-      font-size: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      font-size: 9px;
       font-weight: 800;
       line-height: 1.15;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 2px 7px;
-      white-space: nowrap;
+      padding: 2px 4px;
+      white-space: normal;
       overflow: hidden;
-      text-overflow: ellipsis;
       animation: slowCounterSpin 32s linear infinite;
     }
     @media (min-width: 768px) {
-      .orbit-card { font-size: 11px; }
+      .orbit-card { font-size: 10px; }
     }
     @keyframes slowOrbitSpin {
       from { transform: rotate(0deg); }
@@ -180,7 +188,7 @@
       to { transform: rotate(-360deg); }
     }
 
-    /* Malik Photo Strictly Aligned to Bottom of Stage across Mobile & Desktop */
+    /* Malik Photo Strictly Aligned to Bottom of Shutter Stage */
     .malik-bottom-aligned {
       position: relative;
       z-index: 4;
@@ -191,69 +199,75 @@
       line-height: 0;
     }
     .malik-bottom-aligned img {
-      height: clamp(255px, 44vh, 380px);
+      max-height: 94%;
+      height: clamp(220px, 38vh, 330px);
       width: auto;
       object-fit: contain;
       object-position: bottom center;
       display: block;
-      filter: drop-shadow(0 10px 20px rgba(15, 23, 42, 0.18));
+      filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.18));
     }
 
-    /* Compact Google Login & Fixed Footer */
-    .login-bottom-area {
+    /* Fixed Rectangular Bottom Login & Notice Panel */
+    .login-fixed-panel {
+      position: fixed;
+      bottom: 44px;
+      left: 0;
+      right: 0;
+      height: 160px;
       background: #FFFFFF;
-      padding: 14px 16px 68px;
+      border-top: 1px solid #CBD5E1;
+      padding: 10px 14px;
       text-align: center;
-      border-top: 1px solid #E2E8F0;
-      position: relative;
-      z-index: 10;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
     .login-heading-sub {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: #071B36;
-      margin: 0 0 10px;
+      margin: 0 0 7px;
     }
     .google-pill-btn {
-      width: min(320px, 88%);
+      width: min(300px, 86%);
       margin: 0 auto;
       background: #FFFFFF;
       color: #1E293B;
       border: 1.5px solid #CBD5E1;
-      border-radius: 9999px;
-      padding: 9px 16px;
-      font-size: 13.5px;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 13px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .google-pill-btn:hover {
       border-color: #64748B;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-    }
-    .google-pill-btn:active {
-      transform: scale(0.99);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
     }
     .account-warning-note {
-      width: min(460px, 94%);
-      margin: 10px auto 0;
-      font-size: 11px;
-      line-height: 1.45;
-      color: #475569;
+      width: min(520px, 96%);
+      margin: 8px auto 0;
+      font-size: 10.5px;
+      line-height: 1.38;
+      color: #334155;
       font-weight: 600;
       background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 10px;
-      padding: 6px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 5px 8px;
     }
     .status-note {
-      margin-top: 6px;
-      font-size: 11.5px;
+      margin-top: 3px;
+      font-size: 11px;
       color: #DC2626;
       font-weight: 600;
       min-height: 14px;
@@ -265,29 +279,34 @@
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 35;
+      height: 44px;
+      z-index: 50;
       background: #FFFFFF;
       border-top: 1px solid #E2E8F0;
-      padding: 7px 12px;
+      padding: 4px 12px;
       text-align: center;
-      font-size: 11px;
+      font-size: 10.5px;
       color: #334155;
       font-weight: 600;
-      line-height: 1.4;
+      line-height: 1.3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
     .powered-line {
-      margin-top: 2px;
-      font-size: 11px;
+      margin-top: 1px;
+      font-size: 10.5px;
       color: #334155;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       flex-wrap: wrap;
     }
     .powered-line img {
-      height: 14px;
+      height: 13px;
       width: auto;
       object-fit: contain;
       vertical-align: middle;
@@ -300,7 +319,13 @@
       <a href="index.html" class="brand-home-link" aria-label="MunimJi Home">
         <img src="logo.png" alt="MunimJi by Cool Art®" />
       </a>
-      <a href="index.html" class="home-nav-btn">🏠 होम</a>
+      <a href="index.html" class="home-nav-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"/>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+        <span>होम</span>
+      </a>
     </div>
   </header>
 
@@ -315,7 +340,7 @@
     </div>
   </section>
 
-  <div class="login-bottom-area">
+  <div class="login-fixed-panel">
     <div class="login-heading-sub">लॉगिन — MunimJi by Cool Art®</div>
 
     <button type="button" id="googleLoginBtn" class="google-pill-btn">
@@ -351,22 +376,22 @@
       });
     }
 
-    (function buildSlowPastelOrbit() {
+    (function buildCompactPastelOrbit() {
       const wheel = document.getElementById("loginOrbitWheel");
       if (!wheel) return;
       const items = [
-        { label: "डिजिटल बिल", bg: "#DCFCE7" },
-        { label: "उधार खाता", bg: "#FEF3C7" },
-        { label: "गल्ला रिपोर्ट", bg: "#E0F2FE" },
-        { label: "वेंडर सूची", bg: "#FCE7F3" },
-        { label: "UPI QR पेमेंट", bg: "#EDE9FE" },
-        { label: "लेने-देने खाता", bg: "#CCFBF1" },
-        { label: "गृहणी बजट", bg: "#FFEDD5" },
-        { label: "दूध / राशन", bg: "#E0E7FF" },
-        { label: "पॉकेट मनी", bg: "#FEF9C3" },
-        { label: "ट्यूशन फ़ीस", bg: "#DCFCE7" },
-        { label: "वॉयस टाइपिंग", bg: "#E0F2FE" },
-        { label: "WhatsApp पर्ची", bg: "#FCE7F3" }
+        { label: "डिजिटल<br>बिल", bg: "#DCFCE7" },
+        { label: "उधार<br>खाता", bg: "#FEF3C7" },
+        { label: "गल्ला<br>रिपोर्ट", bg: "#E0F2FE" },
+        { label: "वेंडर<br>सूची", bg: "#FCE7F3" },
+        { label: "UPI QR<br>पेमेंट", bg: "#EDE9FE" },
+        { label: "लेने-देने<br>खाता", bg: "#CCFBF1" },
+        { label: "गृहणी<br>बजट", bg: "#FFEDD5" },
+        { label: "दूध /<br>राशन", bg: "#E0E7FF" },
+        { label: "पॉकेट<br>मनी", bg: "#FEF9C3" },
+        { label: "ट्यूशन<br>फ़ीस", bg: "#DCFCE7" },
+        { label: "वॉयस<br>टाइपिंग", bg: "#E0F2FE" },
+        { label: "WhatsApp<br>पर्ची", bg: "#FCE7F3" }
       ];
       wheel.innerHTML = items
         .map((it, idx) => {
