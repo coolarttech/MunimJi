@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#071b36">
 <meta name="description" content="MunimJi by Cool Art® — गृहणी, स्टूडेंट, टीचर, आम आदमी से लेकर दुकानदार, मंडी, थोक व्यापार और स्कूल-कोचिंग तक हर किसी के हिसाब-किताब का डिजिटल साथी।">
 <title>MunimJi by Cool Art® — हर इंसान का डिजिटल मुनीम</title>
-<link rel="manifest" href="manifest.json" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
 <style>
 :root{
@@ -30,14 +30,14 @@
   --border:#e2e8f0;
 }
 
-*{box-sizing:border-box;letter-spacing:normal;word-spacing:normal}
+*{box-sizing:border-box;letter-spacing:normal;word-spacing:normal;font-stretch:normal}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{
   margin:0;
   background:var(--bg-page);
   color:var(--ink);
   font-family:"Noto Sans Devanagari","Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
-  line-height:1.58;
+  line-height:1.65;
   -webkit-font-smoothing:antialiased;
   padding-bottom:94px;
 }
@@ -45,31 +45,54 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 .wrap{width:min(1140px,calc(100% - 32px));margin:0 auto}
 
-/* Top Strip */
+/* Top Strip - Single Line Compact with Cute WhatsApp Button (No Phone Number, No Dashes) */
 .top-strip{
   background:linear-gradient(90deg,#071b36 0%,#065f46 100%);
   color:#fff;
-  text-align:center;
-  padding:8px 14px;
-  font-size:12px;
-  font-weight:700;
+  padding:6px 12px;
+  font-size:11.5px;
+  font-weight:600;
   position:sticky;
   top:0;
   z-index:60;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  white-space:nowrap;
+  overflow:hidden;
 }
-.top-strip a{color:#6ee7b7;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.top-strip-text{
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.wa-mini-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  background:#25D366;
+  color:#052e16;
+  font-size:10.5px;
+  font-weight:800;
+  padding:3px 10px;
+  border-radius:999px;
+  flex-shrink:0;
+  box-shadow:0 2px 6px rgba(0,0,0,.2);
+  transition:transform .15s ease;
+}
+.wa-mini-btn:hover{transform:scale(1.04)}
 
 /* Sticky Navbar */
 .topbar{
   position:sticky;
   top:34px;
   z-index:50;
-  background:rgba(255,255,255,.94);
+  background:rgba(255,255,255,.95);
   backdrop-filter:blur(14px);
   border-bottom:1px solid var(--border);
 }
 .topbar-in{
-  height:66px;
+  height:64px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -88,7 +111,7 @@ button{font:inherit;cursor:pointer}
   padding:10px 18px;
   border-radius:999px;
   font-size:12.5px;
-  font-weight:800;
+  font-weight:700;
   border:1px solid transparent;
   transition:all .18s ease;
 }
@@ -113,8 +136,8 @@ button{font:inherit;cursor:pointer}
 .drawer-nav{display:none}
 
 /* Section Spacing & Headers */
-.sec{padding:52px 0}
-.sec-title{text-align:center;max-width:700px;margin:0 auto 30px}
+.sec{padding:48px 0}
+.sec-title{text-align:center;max-width:700px;margin:0 auto 28px}
 .tag-pill{
   display:inline-flex;
   align-items:center;
@@ -125,49 +148,49 @@ button{font:inherit;cursor:pointer}
   padding:4px 12px;
   border-radius:999px;
   font-size:11px;
-  font-weight:800;
+  font-weight:700;
 }
 .sec-title h2{
-  font-size:clamp(24px,3.4vw,36px);
-  line-height:1.2;
+  font-size:clamp(22px,3.2vw,34px);
+  line-height:1.25;
   color:var(--navy);
   margin:10px 0 6px;
-  font-weight:900;
+  font-weight:800;
 }
 .sec-title p{margin:0;color:var(--muted);font-size:14px}
 
 /* Modern Hero Card */
 .hero-box{
-  margin-top:18px;
+  margin-top:16px;
   background:linear-gradient(135deg,#071b36 0%,#0f2e54 58%,#064e3b 100%);
   color:#fff;
   border-radius:24px;
-  padding:28px;
+  padding:26px;
   box-shadow:0 18px 42px rgba(7,27,54,.16);
   display:grid;
   grid-template-columns:1.15fr .85fr;
-  gap:28px;
+  gap:26px;
   align-items:center;
 }
 .hero-box h1{
-  font-size:clamp(28px,4.2vw,46px);
-  line-height:1.15;
+  font-size:clamp(26px,4vw,42px);
+  line-height:1.2;
   margin:12px 0 10px;
-  font-weight:900;
+  font-weight:800;
 }
 .hero-box h1 span{color:#34d399}
-.hero-box p{margin:0;color:#cbd5e1;font-size:14.5px;line-height:1.65}
-.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.hero-box p{margin:0;color:#cbd5e1;font-size:14px;line-height:1.68}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .chip-row span{
   background:rgba(255,255,255,.1);
   border:1px solid rgba(255,255,255,.16);
   padding:4px 10px;
   border-radius:999px;
   font-size:11px;
-  font-weight:700;
+  font-weight:600;
   color:#f1f5f9;
 }
-.hero-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 
 /* Live Preview Card inside Hero */
 .preview-card{
@@ -186,7 +209,7 @@ button{font:inherit;cursor:pointer}
   padding:9px 12px;
   border-radius:12px;
   font-size:11.5px;
-  font-weight:800;
+  font-weight:700;
 }
 .preview-metrics{
   display:grid;
@@ -200,15 +223,15 @@ button{font:inherit;cursor:pointer}
   border-radius:12px;
   padding:8px;
 }
-.p-stat small{display:block;font-size:10px;color:var(--muted);font-weight:700}
-.p-stat b{font-size:13px;color:var(--navy)}
+.p-stat small{display:block;font-size:10px;color:var(--muted);font-weight:600}
+.p-stat b{font-size:13px;color:var(--navy);font-weight:800}
 .p-bars{
   margin-top:10px;
   background:#f8fafc;
   border:1px solid var(--border);
   border-radius:12px;
   padding:10px;
-  height:92px;
+  height:90px;
   display:flex;
   align-items:flex-end;
   gap:7px;
@@ -226,7 +249,7 @@ button{font:inherit;cursor:pointer}
 
 /* Compact 6-Item Strip */
 .mini-strip{
-  margin-top:18px;
+  margin-top:16px;
   display:grid;
   grid-template-columns:repeat(6,1fr);
   gap:10px;
@@ -240,7 +263,7 @@ button{font:inherit;cursor:pointer}
   align-items:center;
   gap:8px;
   font-size:12px;
-  font-weight:800;
+  font-weight:700;
   color:var(--navy);
   box-shadow:0 2px 8px rgba(7,27,54,.03);
 }
@@ -251,7 +274,7 @@ button{font:inherit;cursor:pointer}
 }
 
 /* Persona Switcher Card */
-.tab-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:22px}
+.tab-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px}
 .p-btn{
   padding:8px 15px;
   border-radius:999px;
@@ -259,7 +282,7 @@ button{font:inherit;cursor:pointer}
   background:#fff;
   color:#334155;
   font-size:12px;
-  font-weight:800;
+  font-weight:700;
   transition:.16s;
 }
 .p-btn:hover{border-color:var(--green);color:var(--navy)}
@@ -269,20 +292,20 @@ button{font:inherit;cursor:pointer}
   background:#fff;
   border:1px solid var(--border);
   border-radius:22px;
-  padding:24px;
+  padding:22px;
   box-shadow:0 8px 24px rgba(7,27,54,.04);
   display:grid;
   grid-template-columns:1.1fr .9fr;
-  gap:24px;
+  gap:22px;
   align-items:center;
 }
-.persona-card h3{font-size:clamp(20px,2.5vw,28px);color:var(--navy);margin:8px 0 8px;font-weight:900;line-height:1.22}
+.persona-card h3{font-size:clamp(19px,2.4vw,26px);color:var(--navy);margin:8px 0 8px;font-weight:800;line-height:1.28}
 .persona-card p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
 .check-list{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
-.check-list li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#1e293b}
+.check-list li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#1e293b}
 .check-list li i{
   font-style:normal;width:20px;height:20px;border-radius:999px;
-  background:#d1fae5;color:#067a5c;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;
+  background:#d1fae5;color:#067a5c;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;
 }
 
 .sample-sheet{
@@ -324,7 +347,7 @@ button{font:inherit;cursor:pointer}
   display:inline-flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px;
 }
 .feat-card h3{margin:0 0 4px;font-size:15px;font-weight:800;color:var(--navy)}
-.feat-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.feat-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
 
 /* 4-Column Plans Grid */
 .plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
@@ -342,22 +365,22 @@ button{font:inherit;cursor:pointer}
 .best-badge{
   position:absolute;top:-11px;left:50%;transform:translateX(-50%);
   background:var(--green);color:#fff;padding:3px 11px;border-radius:999px;
-  font-size:10px;font-weight:900;white-space:nowrap;
+  font-size:10px;font-weight:800;white-space:nowrap;
 }
 .plan-card h3{margin:10px 0 4px;font-size:16px;font-weight:800;color:var(--navy)}
 .plan-card .p-sub{margin:0;font-size:12px;color:var(--muted);min-height:36px}
-.plan-amt{font-size:26px;font-weight:900;color:var(--navy);margin:12px 0 2px}
+.plan-amt{font-size:26px;font-weight:800;color:var(--navy);margin:12px 0 2px}
 .plan-amt small{font-size:11px;color:var(--muted);font-weight:600}
 .plan-card ul{
   list-style:none;padding:12px 0 0;margin:12px 0 18px;
   border-top:1px solid #f1f5f9;display:grid;gap:7px;flex:1;
 }
 .plan-card li{font-size:12px;color:#334155;display:flex;gap:6px;align-items:flex-start}
-.plan-card li:before{content:'✓';color:var(--green);font-weight:900}
+.plan-card li:before{content:'✓';color:var(--green);font-weight:800}
 .plan-card .ui-btn{width:100%}
 
 /* Dark 4-Step Onboarding */
-.dark-band{background:var(--navy);color:#fff;padding:52px 0}
+.dark-band{background:var(--navy);color:#fff;padding:48px 0}
 .step-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:st}
 .step-box{
   background:rgba(255,255,255,.06);
@@ -374,11 +397,11 @@ button{font:inherit;cursor:pointer}
   padding:3px 9px;
   border-radius:8px;
   font-size:10.5px;
-  font-weight:900;
+  font-weight:800;
   margin-bottom:10px;
 }
 .step-box h3{margin:0 0 5px;font-size:15px;font-weight:800;color:#fff}
-.step-box p{margin:0;font-size:12.5px;color:#cbd5e1;line-height:1.58}
+.step-box p{margin:0;font-size:12.5px;color:#cbd5e1;line-height:1.6}
 
 /* FAQ Accordion */
 .faq-wrap{max-width:780px;margin:0 auto;display:grid;gap:10px}
@@ -394,12 +417,12 @@ button{font:inherit;cursor:pointer}
   cursor:pointer;
   padding:15px 24px 15px 0;
   font-size:13.5px;
-  font-weight:800;
+  font-weight:700;
   color:var(--navy);
   position:relative;
 }
 .faq-wrap summary::-webkit-details-marker{display:none}
-.faq-wrap summary:after{content:'+';position:absolute;right:0;top:11px;font-size:20px;color:var(--green);font-weight:800}
+.faq-wrap summary:after{content:'+';position:absolute;right:0;top:11px;font-size:20px;color:var(--green);font-weight:700}
 .faq-wrap details[open] summary:after{content:'−'}
 .faq-wrap details p{margin:0;padding:0 0 15px;font-size:13px;color:var(--muted);line-height:1.65}
 
@@ -408,18 +431,18 @@ button{font:inherit;cursor:pointer}
   background:linear-gradient(120deg,#067a5c 0%,#079d76 55%,#071b36 100%);
   color:#fff;
   border-radius:22px;
-  padding:28px 32px;
+  padding:26px 30px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:20px;
   box-shadow:0 14px 32px rgba(7,157,118,.2);
 }
-.cta-strip h2{margin:0 0 4px;font-size:clamp(20px,2.8vw,28px);font-weight:900;line-height:1.22}
+.cta-strip h2{margin:0 0 4px;font-size:clamp(19px,2.6vw,26px);font-weight:800;line-height:1.25}
 .cta-strip p{margin:0;color:#d1fae5;font-size:13.5px}
 
 /* Site Footer */
-.site-footer{background:#051326;color:#cbd5e1;padding:44px 0 22px}
+.site-footer{background:#051326;color:#cbd5e1;padding:42px 0 22px}
 .foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:24px}
 .foot-logo img{height:34px;background:#fff;padding:5px 9px;border-radius:10px;margin-bottom:10px}
 .site-footer p,.site-footer a{font-size:12.5px;color:#94a3b8;line-height:1.7}
@@ -428,7 +451,7 @@ button{font:inherit;cursor:pointer}
 .site-footer a:hover{color:#34d399}
 .foot-base{
   border-top:1px solid rgba(255,255,255,.1);
-  margin-top:28px;
+  margin-top:26px;
   padding-top:16px;
   display:flex;
   justify-content:space-between;
@@ -481,6 +504,7 @@ button{font:inherit;cursor:pointer}
 }
 @media(max-width:768px){
   body{padding-bottom:88px}
+  .mj-fixed-footer{padding:5px 12px 4px}
   .mj-ff-inner{flex-direction:column;justify-content:center;gap:1px;text-align:center}
   .mj-ff-left{justify-content:center;gap:0}
   .mj-ff-coolart-img,.mj-ff-sep,.mj-ff-phone{display:none}
@@ -491,14 +515,14 @@ button{font:inherit;cursor:pointer}
 }
 @media(max-width:680px){
   .wrap{width:min(100% - 24px,540px)}
-  .sec,.dark-band{padding:40px 0}
-  .top-strip{font-size:10.5px;padding:7px 10px}
-  .topbar{top:31px}
-  .topbar-in{height:60px}
+  .sec,.dark-band{padding:38px 0}
+  .top-strip{font-size:10.5px;padding:6px 8px;gap:6px}
+  .topbar{top:32px}
+  .topbar-in{height:58px}
   .nav-links,.nav-btns .login-hide{display:none}
   .burger{display:block}
   .drawer-nav.open{
-    display:grid;gap:8px;position:absolute;top:60px;left:0;right:0;
+    display:grid;gap:8px;position:absolute;top:58px;left:0;right:0;
     background:#fff;border-bottom:1px solid var(--border);padding:14px 18px 20px;
     box-shadow:0 16px 28px rgba(0,0,0,.1);
   }
@@ -514,9 +538,12 @@ button{font:inherit;cursor:pointer}
 </head>
 <body>
 
+<!-- Compact Single-Line Top Bar with Cute WhatsApp Demo Button (No Phone Number, No Dashes) -->
 <div class="top-strip">
-  हर इंसान और हर व्यापार के हिसाब से डिजिटल समाधान ·
-  <a href="https://wa.me/919458614610?text=Namaste%2C%20MunimJi%20ka%20free%20demo%20chahiye" target="_blank" rel="noopener">WhatsApp पर फ्री डेमो बुक करें — 9458614610 ↗</a>
+  <span class="top-strip-text">हर इंसान और हर व्यापार का डिजिटल मुनीम</span>
+  <a class="wa-mini-btn" href="https://wa.me/919458614610?text=Namaste%2C%20MunimJi%20ka%20free%20demo%20book%20karna%20hai" target="_blank" rel="noopener">
+    💬 WhatsApp डेमो बुक करें
+  </a>
 </div>
 
 <header class="topbar">
@@ -544,7 +571,7 @@ button{font:inherit;cursor:pointer}
     <a href="#how">कैसे काम करता है</a>
     <a href="#faq">सवाल-जवाब</a>
     <a id="mobileAuthLink" href="login.html">लॉगिन करें</a>
-    <a class="ui-btn green" href="https://wa.me/919458614610?text=Namaste%2C%20MunimJi%20ka%20demo%20chahiye" target="_blank" rel="noopener">WhatsApp पर डेमो लें ↗</a>
+    <a class="ui-btn green" href="https://wa.me/919458614610?text=Namaste%2C%20MunimJi%20ka%20demo%20chahiye" target="_blank" rel="noopener">WhatsApp डेमो बुक करें</a>
   </nav>
 </header>
 
@@ -643,7 +670,7 @@ button{font:inherit;cursor:pointer}
           <div class="sample-inner">
             <div class="sample-head">
               <strong style="color:var(--navy);font-size:13.5px">🏠 घरेलू मासिक डायरी</strong>
-              <span style="background:#dcfce7;color:#15803d;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px">बजट कंट्रोल में</span>
+              <span style="background:#dcfce7;color:#15803d;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px">बजट कंट्रोल में</span>
             </div>
             <div class="sample-row"><span>🥛 दूध का हिसाब (30 दिन)</span><strong>₹1,800</strong></div>
             <div class="sample-row"><span>🛒 महीने का किराना राशन</span><strong>₹4,250</strong></div>
@@ -784,9 +811,9 @@ button{font:inherit;cursor:pointer}
     <div class="cta-strip">
       <div>
         <h2>सिर्फ 5 मिनट दें और देखें कि आपका हिसाब कितना आसान हो सकता है!</h2>
-        <p>WhatsApp पर DEMO लिखकर भेजें: <strong>9458614610</strong></p>
+        <p>अभी सीधे WhatsApp पर जुड़ें और फ्री डेमो लें।</p>
       </div>
-      <a class="ui-btn light" href="https://wa.me/919458614610?text=Namaste%20Krishankant%20ji%2C%20mujhe%20MunimJi%20ka%20free%20demo%20chahiye." target="_blank" rel="noopener">WhatsApp पर जुड़ें ↗</a>
+      <a class="ui-btn light" href="https://wa.me/919458614610?text=Namaste%20Krishankant%20ji%2C%20mujhe%20MunimJi%20ka%20free%20demo%20chahiye." target="_blank" rel="noopener">💬 WhatsApp डेमो बुक करें</a>
     </div>
   </section>
 </main>
@@ -857,10 +884,16 @@ button{font:inherit;cursor:pointer}
       <span>• Developed by <strong>Cool Art®</strong></span>
     </div>
   </div>
-  <div class="mj-build-version">Build v1.9 · Updated 21 Nov 2026</div>
+  <div class="mj-build-version">Build v2.0 · Updated 04 Dec 2026</div>
 </footer>
 
 <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
 const ham = document.getElementById('hamb'), menu = document.getElementById('mobilemenu');
 ham.addEventListener('click', () => {
   const open = menu.classList.toggle('open');
@@ -1012,7 +1045,7 @@ function showPersona(key, btnEl) {
       <div class="sample-inner">
         <div class="sample-head">
           <strong style="color:var(--navy);font-size:13.5px">${d.cardTitle}</strong>
-          <span style="background:#dcfce7;color:#15803d;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px">${d.cardStatus}</span>
+          <span style="background:#dcfce7;color:#15803d;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px">${d.cardStatus}</span>
         </div>
         ${rowsHtml}
       </div>
