@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#071B36" />
-  <title>लॉगिन — MunimJi by Cool Art®</title>
+  <title>Login — MunimJi by Cool Art®</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="manifest" href="manifest.json" />
@@ -31,16 +31,16 @@
       overflow: hidden;
     }
 
-    /* Fixed Header: MunimJi Logo Centered at Top + Home Button on Right */
+    /* Fixed Header: MunimJi Logo Centered + Borderless Icon-Only Home Button on Right */
     .login-header {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 56px;
+      height: 54px;
       background: #FFFFFF;
       border-bottom: 1px solid #E2E8F0;
-      padding: 8px 14px;
+      padding: 6px 14px;
       z-index: 50;
       display: flex;
       align-items: center;
@@ -58,45 +58,42 @@
       object-fit: contain;
       display: block;
     }
-    .home-nav-btn {
+    .home-icon-only-btn {
       position: absolute;
       right: 14px;
       top: 50%;
       transform: translateY(-50%);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 800;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
       color: #071B36;
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
+      background: transparent;
+      border: none;
       text-decoration: none;
-      padding: 6px 11px;
-      border-radius: 10px;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
     }
-    .home-nav-btn:hover {
-      background: #E2E8F0;
-      border-color: #94A3B8;
+    .home-icon-only-btn:hover {
+      opacity: 0.72;
     }
 
-    /* Main Responsive Shell (Mobile: Stacked | Desktop >= 900px: 2-Column Split) */
+    /* Main Responsive Shell */
     .login-main-shell {
       position: fixed;
-      top: 56px;
+      top: 54px;
       left: 0;
       right: 0;
-      bottom: 44px;
+      bottom: 42px;
       display: flex;
       flex-direction: column;
       background: #FFFFFF;
     }
 
-    /* Left / Top Shutter + Orbit + Malik Stage */
+    /* Shutter Stage Shifted Slightly Up on Mobile to Leave Space for Login Panel */
     .shutter-stage {
       position: relative;
-      flex: 1;
+      flex: 1.18;
       width: 100%;
       background: #E5E7EB;
       overflow: hidden;
@@ -114,14 +111,14 @@
       z-index: 1;
     }
 
-    /* Orbit Ring Centered Behind Head & Hand (Shifted down 50% from previous high offset) */
+    /* Shared Center Anchor for Orbit Ring & Enlarged Malik Photo */
     .showcase-anchor {
       position: relative;
       z-index: 3;
-      --orbit-diam: 268px;
-      --orbit-shift-y: -26px;
-      --card-w: 68px;
-      --card-h: 38px;
+      --orbit-diam: 285px;
+      --orbit-shift-y: -36px;
+      --card-w: 92px;
+      --card-h: 32px;
       width: 100%;
       height: 100%;
       display: flex;
@@ -140,7 +137,7 @@
       border-radius: 9999px;
       border: 1px dashed rgba(15, 41, 74, 0.24);
       z-index: 2;
-      animation: slowOrbitSpin 32s linear infinite;
+      animation: slowOrbitSpin 34s linear infinite;
     }
     .orbit-slot {
       position: absolute;
@@ -155,22 +152,42 @@
     .orbit-card {
       width: 100%;
       height: 100%;
-      border-radius: 10px;
+      border-radius: 9px;
       background-color: var(--pastel-bg);
       color: #0F172A;
       border: 1.5px solid #FFFFFF;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
       font-size: 9px;
       font-weight: 800;
-      line-height: 1.15;
       display: flex;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2px 4px;
-      white-space: normal;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 0 6px;
+      gap: 4px;
       overflow: hidden;
-      animation: slowCounterSpin 32s linear infinite;
+      animation: slowCounterSpin 34s linear infinite;
+    }
+    .orbit-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #0F172A;
+      flex-shrink: 0;
+    }
+    .orbit-sep {
+      display: inline-block;
+      width: 1px;
+      height: 14px;
+      background: rgba(15, 23, 42, 0.35);
+      flex-shrink: 0;
+    }
+    .orbit-label {
+      flex: 1;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     @keyframes slowOrbitSpin {
       from { transform: rotate(0deg); }
@@ -181,7 +198,7 @@
       to { transform: rotate(-360deg); }
     }
 
-    /* Malik Photo Strictly Aligned to Bottom Edge */
+    /* Enlarged Malik Photo Reaching Near Top Blue Reference Line on Mobile */
     .malik-bottom-aligned {
       position: relative;
       z-index: 4;
@@ -192,8 +209,8 @@
       line-height: 0;
     }
     .malik-bottom-aligned img {
-      max-height: 92%;
-      height: clamp(235px, 41vh, 345px);
+      max-height: 98%;
+      height: clamp(295px, 50vh, 410px);
       width: auto;
       object-fit: contain;
       object-position: bottom center;
@@ -201,9 +218,10 @@
       filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.18));
     }
 
-    /* Right / Bottom Login Panel */
+    /* Login Panel with Subtle Pencil-Sketch Doodles */
     .login-action-panel {
-      flex-shrink: 0;
+      position: relative;
+      flex: 0.82;
       background: #FFFFFF;
       border-top: 1px solid #CBD5E1;
       padding: 12px 14px;
@@ -212,42 +230,52 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
+      overflow: hidden;
     }
-
-    /* Mobile Row: MunimJi Logo Left + Google Button Right */
-    .login-cta-row {
-      width: min(440px, 100%);
+    .sketch-doodles-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      color: #64748B;
+    }
+    .login-panel-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 6px;
     }
-    .side-mj-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #F8FAFC;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 12px;
-      padding: 6px 10px;
-      height: 40px;
-      flex-shrink: 0;
-    }
-    .side-mj-badge img {
-      height: 24px;
-      width: auto;
-      object-fit: contain;
+    .dukandar-badge-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1.5px solid #E2E8F0;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.1);
       display: block;
     }
-    .google-pill-btn {
-      flex: 1;
-      max-width: 260px;
+    .login-title-heading {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.25;
+    }
+    .google-signin-btn {
+      width: min(310px, 88%);
       height: 40px;
       background: #FFFFFF;
       color: #1E293B;
       border: 1.5px solid #CBD5E1;
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 0 14px;
       font-size: 13px;
       font-weight: 800;
@@ -259,85 +287,85 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .google-pill-btn:hover {
+    .google-signin-btn:hover {
       border-color: #64748B;
       box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
     }
-
     .short-en-note {
-      width: min(440px, 100%);
+      width: min(440px, 95%);
       margin: 0;
-      font-size: 11px;
+      font-size: 10.5px;
       line-height: 1.35;
       color: #475569;
       font-weight: 600;
       text-align: center;
-      background: #F8FAFC;
+      background: rgba(248, 250, 252, 0.92);
       border: 1px solid #E2E8F0;
       border-radius: 8px;
-      padding: 5px 10px;
+      padding: 4px 10px;
     }
     .status-note {
       font-size: 11px;
       color: #DC2626;
       font-weight: 600;
-      min-height: 14px;
+      min-height: 13px;
       text-align: center;
     }
 
-    /* Desktop 2-Column Split Layout (>= 900px) */
+    /* Desktop 2-Column Split with Enlarged Malik Photo & Enlarged Orbit Together (>= 900px) */
     @media (min-width: 900px) {
       .login-main-shell {
         flex-direction: row;
       }
       .shutter-stage {
-        flex: 1.25;
+        flex: 1.3;
         height: 100%;
       }
       .showcase-anchor {
-        --orbit-diam: 400px;
-        --orbit-shift-y: -28px;
-        --card-w: 88px;
-        --card-h: 46px;
+        --orbit-diam: 465px;
+        --orbit-shift-y: -36px;
+        --card-w: 114px;
+        --card-h: 38px;
       }
       .orbit-card {
-        font-size: 10.5px;
+        font-size: 11px;
+        padding: 0 8px;
+        gap: 5px;
       }
       .malik-bottom-aligned img {
-        max-height: 92%;
-        height: clamp(360px, 68vh, 520px);
+        max-height: 96%;
+        height: clamp(440px, 78vh, 620px);
       }
       .login-action-panel {
-        flex: 0.75;
-        min-width: 360px;
-        max-width: 440px;
+        flex: 0.7;
+        min-width: 370px;
+        max-width: 450px;
         height: 100%;
         border-top: none;
         border-left: 1px solid #CBD5E1;
-        padding: 32px 28px;
-        gap: 14px;
+        padding: 28px 24px;
       }
-      .login-cta-row {
-        flex-direction: column;
-        gap: 14px;
+      .login-panel-content {
+        gap: 12px;
       }
-      .side-mj-badge {
-        height: 54px;
-        padding: 8px 18px;
+      .dukandar-badge-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 13px;
       }
-      .side-mj-badge img {
-        height: 34px;
+      .login-title-heading {
+        font-size: 19px;
       }
-      .google-pill-btn {
+      .google-signin-btn {
         width: 100%;
-        max-width: 300px;
-        height: 46px;
+        max-width: 310px;
+        height: 44px;
         font-size: 14px;
       }
       .short-en-note {
-        max-width: 300px;
+        max-width: 310px;
         font-size: 11.5px;
-        padding: 8px 12px;
+        padding: 7px 12px;
       }
     }
 
@@ -347,7 +375,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 44px;
+      height: 42px;
       z-index: 50;
       background: #FFFFFF;
       border-top: 1px solid #E2E8F0;
@@ -356,7 +384,7 @@
       font-size: 10.5px;
       color: #334155;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.28;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -386,12 +414,11 @@
     <a href="index.html" class="brand-home-link" aria-label="MunimJi Home">
       <img src="logo.png" alt="MunimJi by Cool Art®" />
     </a>
-    <a href="index.html" class="home-nav-btn">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <a href="index.html" class="home-icon-only-btn" aria-label="Home" title="Home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 10.5L12 3l9 7.5"/>
         <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
       </svg>
-      <span>होम</span>
     </a>
   </header>
 
@@ -410,24 +437,40 @@
 
     <!-- Right / Bottom Login Panel -->
     <aside class="login-action-panel">
-      <div class="login-cta-row">
-        <div class="side-mj-badge">
-          <img src="logo.png" alt="MunimJi" />
-        </div>
+      <!-- Subtle Pencil-Sketch Feature Doodles in Background -->
+      <svg class="sketch-doodles-bg" viewBox="0 0 400 320" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="28" y="34" width="66" height="84" rx="8" />
+        <line x1="40" y1="56" x2="82" y2="56" />
+        <line x1="40" y1="72" x2="76" y2="72" />
+        <line x1="40" y1="88" x2="68" y2="88" />
+        <path d="M300 42h64v78l-10-7-11 7-11-7-11 7-11-7-10 7z" />
+        <line x1="312" y1="64" x2="352" y2="64" />
+        <line x1="312" y1="82" x2="342" y2="82" />
+        <circle cx="58" cy="240" r="26" />
+        <path d="M48 232h16a6 6 0 0 1 0 12h-8l12 12" />
+        <rect x="298" y="215" width="72" height="52" rx="8" />
+        <polyline points="310,252 324,236 336,244 356,224" />
+        <circle cx="195" cy="28" r="14" stroke-dasharray="3 3" />
+        <path d="M188 28h14M195 21v14" />
+      </svg>
 
-        <button type="button" id="googleLoginBtn" class="google-pill-btn">
+      <div class="login-panel-content">
+        <img src="dukandar favicon.jpg" alt="MunimJi Dukandar" class="dukandar-badge-icon" />
+        <h1 class="login-title-heading">Login</h1>
+
+        <button type="button" id="googleLoginBtn" class="google-signin-btn">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.92z"/>
             <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
             <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
             <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
           </svg>
-          <span>Google से जारी रखें</span>
+          <span>Sign in with Google</span>
         </button>
-      </div>
 
-      <p class="short-en-note">Note: Always sign in with the same Google ID to access your saved data.</p>
-      <div id="loginStatusMsg" class="status-note"></div>
+        <p class="short-en-note">Note: Always sign in with the same Google ID to access your saved data.</p>
+        <div id="loginStatusMsg" class="status-note"></div>
+      </div>
     </aside>
   </main>
 
@@ -447,27 +490,44 @@
       });
     }
 
-    (function buildMultiColorPastelOrbit() {
+    (function buildPastelOrbitWithIcons() {
       const wheel = document.getElementById("loginOrbitWheel");
       if (!wheel) return;
+
+      const svgIcons = {
+        bill: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 3-2V8z"/><path d="M8 12h8"/></svg>',
+        khata: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+        galla: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+        vendor: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        upi: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
+        ledger: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+        budget: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>',
+        ration: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>',
+        pocket: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>',
+        fees: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>',
+        voice: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>',
+        wa: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'
+      };
+
       const items = [
-        { label: "डिजिटल<br>बिल", bg: "#DCFCE7" },
-        { label: "उधार<br>खाता", bg: "#FEF3C7" },
-        { label: "गल्ला<br>रिपोर्ट", bg: "#DBEAFE" },
-        { label: "वेंडर<br>सूची", bg: "#FCE7F3" },
-        { label: "UPI QR<br>पेमेंट", bg: "#EDE9FE" },
-        { label: "लेने-देने<br>खाता", bg: "#CCFBF1" },
-        { label: "गृहणी<br>बजट", bg: "#FFEDD5" },
-        { label: "दूध /<br>राशन", bg: "#E0E7FF" },
-        { label: "पॉकेट<br>मनी", bg: "#FEF9C3" },
-        { label: "ट्यूशन<br>फ़ीस", bg: "#F3E8FF" },
-        { label: "वॉयस<br>टाइपिंग", bg: "#CFFAFE" },
-        { label: "WhatsApp<br>पर्ची", bg: "#FFE4E6" }
+        { label: "डिजिटल बिल", bg: "#DCFCE7", icon: svgIcons.bill },
+        { label: "उधार खाता", bg: "#FEF3C7", icon: svgIcons.khata },
+        { label: "गल्ला रिपोर्ट", bg: "#DBEAFE", icon: svgIcons.galla },
+        { label: "वेंडर सूची", bg: "#FCE7F3", icon: svgIcons.vendor },
+        { label: "UPI QR", bg: "#EDE9FE", icon: svgIcons.upi },
+        { label: "लेने-देने", bg: "#CCFBF1", icon: svgIcons.ledger },
+        { label: "गृहणी बजट", bg: "#FFEDD5", icon: svgIcons.budget },
+        { label: "दूध / राशन", bg: "#E0E7FF", icon: svgIcons.ration },
+        { label: "पॉकेट मनी", bg: "#FEF9C3", icon: svgIcons.pocket },
+        { label: "ट्यूशन फ़ीस", bg: "#F3E8FF", icon: svgIcons.fees },
+        { label: "वॉयस नोट", bg: "#CFFAFE", icon: svgIcons.voice },
+        { label: "WhatsApp", bg: "#FFE4E6", icon: svgIcons.wa }
       ];
+
       wheel.innerHTML = items
         .map((it, idx) => {
           const deg = (360 / items.length) * idx;
-          return `<div class="orbit-slot" style="--deg:${deg}deg;"><div class="orbit-card" style="background-color:${it.bg};">${it.label}</div></div>`;
+          return `<div class="orbit-slot" style="--deg:${deg}deg;"><div class="orbit-card" style="background-color:${it.bg};"><span class="orbit-icon">${it.icon}</span><span class="orbit-sep"></span><span class="orbit-label">${it.label}</span></div></div>`;
         })
         .join("");
     })();
