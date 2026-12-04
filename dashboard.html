@@ -6,6 +6,9 @@
   <title>MunimJi — Digital Billing, Parchi & Khata</title>
   <link id="dynamicFavicon" rel="icon" type="image/png" href="favicon.png" />
   <link id="dynamicAppleIcon" rel="apple-touch-icon" href="favicon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -29,7 +32,6 @@
       --ticker-border: rgba(15, 23, 42, 0.08);
     }
 
-    /* Theme 2: Cream, Wine & Golden (PRO) */
     body[data-theme="cream-wine"] {
       --bg-app: #FAF5EE;
       --bg-surface: #FFFDF9;
@@ -46,7 +48,6 @@
       --ticker-border: rgba(91, 24, 48, 0.14);
     }
 
-    /* Theme 3: Dark 60-30-10 (PRO) */
     body[data-theme="dark-603010"] {
       --bg-app: #14141F;
       --bg-surface: #1F1F2E;
@@ -63,7 +64,6 @@
       --ticker-border: rgba(167, 139, 250, 0.22);
     }
 
-    /* Theme 4: Light Minimal (PRO) */
     body[data-theme="light-minimal"] {
       --bg-app: #F8F9FB;
       --bg-surface: #FFFFFF;
@@ -80,7 +80,6 @@
       --ticker-border: rgba(91, 79, 233, 0.14);
     }
 
-    /* Theme 5: Warm Cream & Emerald (PRO) */
     body[data-theme="warm-emerald"] {
       --bg-app: #F6F3EA;
       --bg-surface: #FFFDF8;
@@ -101,6 +100,7 @@
       box-sizing: border-box;
       letter-spacing: normal;
       word-spacing: normal;
+      font-stretch: normal;
       -webkit-user-select: none;
       -moz-user-select: none;
       -ms-user-select: none;
@@ -223,7 +223,6 @@
       flex-shrink: 0;
     }
 
-    /* Trial vs PRO styling */
     body.tier-pro .tier-badge {
       background: #FCD34D;
       color: #111827;
@@ -237,19 +236,18 @@
       color: #FFFFFF;
     }
 
-    /* Black & White preview for PRO-only cards when on TRIAL */
     body.tier-trial .pro-bw-card {
       filter: grayscale(100%);
       opacity: 0.78;
     }
 
-    /* Full-Width Nature Hero Banner with Embedded Right-Side Digital Clock */
+    /* Full-Width Nature Hero Banner */
     .nature-hero-full {
       position: relative;
       width: 100%;
       border-radius: 16px;
       overflow: hidden;
-      min-height: 96px;
+      min-height: 92px;
       background: linear-gradient(135deg, #064E3B 0%, #0F766E 52%, #071B36 100%);
       border: 1px solid var(--border-subtle);
       box-shadow: 0 5px 16px rgba(0, 0, 0, 0.06);
@@ -268,7 +266,7 @@
       display: flex;
       align-items: stretch;
       justify-content: space-between;
-      min-height: 96px;
+      min-height: 92px;
       background: linear-gradient(90deg, rgba(7, 27, 54, 0.76) 0%, rgba(7, 27, 54, 0.42) 64%, rgba(7, 27, 54, 0.68) 100%);
       color: #FFFFFF;
     }
@@ -297,7 +295,6 @@
       flex-shrink: 0;
     }
 
-    /* Separate Tinted Personal Section */
     .personal-separate-zone {
       background: var(--personal-zone-bg);
       border: 1px solid var(--personal-zone-border);
@@ -305,7 +302,6 @@
       padding: 10px;
     }
 
-    /* Theme Button & Drawer */
     .theme-fab-btn {
       position: fixed;
       right: 12px;
@@ -318,7 +314,7 @@
       border-radius: 9999px;
       padding: 6px 11px;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -338,7 +334,6 @@
       padding: 12px;
     }
 
-    /* Soft Theme-Adaptive Scrolling Customization Strip */
     .mj-scroll-ticker {
       position: fixed;
       left: 0;
@@ -371,7 +366,6 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* Voice Mic & Wave Animation */
     .voice-wrap {
       position: relative;
       display: flex;
@@ -421,12 +415,12 @@
       50% { height: 12px; }
     }
 
-    /* Modern Parchi Sheet */
+    /* Clean Modern Parchi Sheet (No Cutout Zigzag Line, Clean Border) */
     .mj-parchi-sheet {
       background: #FFFFFF;
-      border: 1px solid #CBD5E1;
+      border: 1.5px solid #CBD5E1;
       border-radius: 18px;
-      box-shadow: 0 12px 30px rgba(15, 41, 74, 0.08);
+      box-shadow: 0 10px 26px rgba(15, 41, 74, 0.08);
       overflow: hidden;
       color: #1E293B;
       font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
@@ -435,13 +429,7 @@
       background: linear-gradient(135deg, #071B36 0%, #0F2E54 100%);
       color: #FFFFFF;
       padding: 15px 18px;
-    }
-    .mj-parchi-zigzag {
-      height: 8px;
-      background-image: linear-gradient(135deg, #0F2E54 50%, transparent 50%), linear-gradient(225deg, #0F2E54 50%, transparent 50%);
-      background-position: top left, top left;
-      background-size: 14px 8px;
-      background-repeat: repeat-x;
+      border-bottom: 3px solid #079D76;
     }
 
     /* Ruled Notebook Page */
@@ -508,7 +496,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: #0F172A;
       line-height: 1.45;
@@ -520,7 +508,6 @@
       padding: 6px 14px;
     }
 
-    /* Parchi Bottom Footer */
     .mj-parchi-footer-wrap {
       border-top: 1px dashed #CBD5E1;
       background: #FFFFFF;
@@ -557,7 +544,6 @@
       line-height: 1.35;
     }
 
-    /* Fixed Bottom App Footer + Subtle Light Gray Version Note */
     .mj-fixed-footer {
       position: fixed;
       bottom: 0;
@@ -662,7 +648,7 @@
     <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-13 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <a href="index.html" class="flex-shrink-0 bg-white px-2.5 py-1 rounded-xl shadow-sm">
-          <img src="logo.png" crossorigin="anonymous" alt="MunimJi Logo" class="h-7 sm:h-8 w-auto object-contain" />
+          <img src="logo.png" alt="MunimJi Logo" class="h-7 sm:h-8 w-auto object-contain" />
         </a>
         <span id="headerTierBadge" class="tier-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full">TRIAL</span>
       </div>
@@ -703,7 +689,7 @@
     <!-- 1. Compact User / Shop Identity Strip -->
     <section class="clean-card px-3 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <img id="cardAvatarImg" src="favicon.png" crossorigin="anonymous" alt="Avatar" class="w-8 h-8 rounded-full object-cover border border-black/10 bg-white hidden flex-shrink-0" />
+        <img id="cardAvatarImg" src="favicon.png" alt="Avatar" class="w-8 h-8 rounded-full object-cover border border-black/10 bg-white hidden flex-shrink-0" />
         <div id="cardAvatarInitial" class="w-8 h-8 rounded-full text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0" style="background: var(--brand-primary);">M</div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
@@ -730,48 +716,64 @@
         </div>
 
         <div class="nature-right-clock">
-          <div id="liveClockDay" class="text-[10px] font-bold text-amber-300">शनिवार</div>
+          <div id="liveClockDay" class="text-[10px] font-bold text-amber-300">शुक्रवार</div>
           <div class="flex items-baseline justify-center gap-1 mt-0.5">
-            <span id="liveClockTime" class="text-base sm:text-xl font-extrabold text-white">09:06</span>
-            <span id="liveClockAmPm" class="text-[9px] font-bold text-amber-200">AM</span>
+            <span id="liveClockTime" class="text-base sm:text-xl font-extrabold text-white">02:08</span>
+            <span id="liveClockAmPm" class="text-[9px] font-bold text-amber-200">PM</span>
           </div>
-          <div id="liveClockDate" class="text-[9.5px] text-white/85 mt-0.5 pt-0.5 border-t border-white/20 w-full">21/11/2026</div>
+          <div id="liveClockDate" class="text-[9.5px] text-white/85 mt-0.5 pt-0.5 border-t border-white/20 w-full">04/12/2026</div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Compact 4-Card Action Row (Bill, Customer, Khata, UPI QR) -->
+    <!-- 3. 4-Card Action Row with Big Live Counts (Total Bills & Total Customers) -->
     <section class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
-      <button type="button" id="openBillingCardBtn" class="clean-card p-2.5 sm:p-3.5 text-left flex items-center gap-2.5">
-        <span class="vector-icon-box">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 3-2V8z"/><path d="M14 2v6h6"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
-        </span>
-        <div class="min-w-0">
-          <div class="text-xs sm:text-sm font-extrabold truncate">नया बिल बनाएं</div>
-          <div class="text-[10px] opacity-65 truncate">पर्ची व शेयर</div>
+      <!-- Card 1: Naya Bill Banayein + Total Bills Big Count -->
+      <button type="button" id="openBillingCardBtn" class="clean-card p-2.5 sm:p-3.5 text-left flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="vector-icon-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 3-2V8z"/><path d="M14 2v6h6"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-extrabold truncate">नया बिल बनाएं</div>
+            <div class="text-[10px] opacity-65 truncate">पर्ची व शेयर</div>
+          </div>
+        </div>
+        <div class="text-right flex-shrink-0 pl-1 border-l border-current/10">
+          <div id="totalBillsCountDisplay" class="text-lg sm:text-xl font-extrabold leading-none" style="color: var(--brand-accent);">0</div>
+          <div class="text-[9px] font-bold opacity-65 mt-0.5">कुल बिल</div>
         </div>
       </button>
 
-      <button type="button" id="openCustomerBtn" class="clean-card p-2.5 sm:p-3.5 text-left flex items-center gap-2.5">
-        <span class="vector-icon-box">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-        </span>
-        <div class="min-w-0">
-          <div class="text-xs sm:text-sm font-extrabold truncate">नया ग्राहक जोड़ें</div>
-          <div class="text-[10px] opacity-65 truncate">नाम व मोबाइल</div>
+      <!-- Card 2: Naya Grahak Jodein + Total Customers Big Count -->
+      <button type="button" id="openCustomerBtn" class="clean-card p-2.5 sm:p-3.5 text-left flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="vector-icon-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-extrabold truncate">नया ग्राहक जोड़ें</div>
+            <div class="text-[10px] opacity-65 truncate">पार्टी / ग्राहक</div>
+          </div>
+        </div>
+        <div class="text-right flex-shrink-0 pl-1 border-l border-current/10">
+          <div id="totalCustomersCountDisplay" class="text-lg sm:text-xl font-extrabold leading-none" style="color: var(--brand-primary);">0</div>
+          <div class="text-[9px] font-bold opacity-65 mt-0.5">कुल ग्राहक</div>
         </div>
       </button>
 
+      <!-- Card 3: Udhar Khata & Bill History -->
       <button type="button" id="openKhataBtn" class="clean-card p-2.5 sm:p-3.5 text-left flex items-center gap-2.5">
         <span class="vector-icon-box">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/></svg>
         </span>
         <div class="min-w-0">
           <div class="text-xs sm:text-sm font-extrabold truncate">उधार खाता देखें</div>
-          <div class="text-[10px] opacity-65 truncate">रिमाइंडर पर्ची</div>
+          <div class="text-[10px] opacity-65 truncate">पर्ची रिमाइंडर व बिल</div>
         </div>
       </button>
 
+      <!-- Card 4: UPI QR -->
       <button type="button" id="upiSetupCardBtn" class="clean-card pro-bw-card p-2.5 sm:p-3.5 text-left flex items-center gap-2.5">
         <span class="vector-icon-box font-extrabold text-sm">₹</span>
         <div class="min-w-0">
@@ -791,7 +793,7 @@
           <div class="text-[11px] font-bold opacity-70">बाकी कुल उधार</div>
           <div id="totalUdharDisplay" class="text-sm sm:text-lg font-extrabold text-rose-600 mt-0.5">₹0.00</div>
         </div>
-        <div class="text-[10px] opacity-60 sm:mt-1">ग्राहक बकाया →</div>
+        <div class="text-[10px] opacity-60 sm:mt-1">ग्राहक बकाया व बिल →</div>
       </button>
 
       <button type="button" id="openCashbookBtn" class="clean-card p-2.5 sm:p-3.5 text-left flex flex-col justify-between">
@@ -1080,7 +1082,7 @@
         <div class="mj-parchi-top flex justify-between items-start gap-2">
           <div>
             <div class="inline-flex items-center gap-1.5 bg-white px-2 py-0.5 rounded-md mb-1.5">
-              <img src="logo.png" crossorigin="anonymous" alt="MunimJi" class="h-4 w-auto object-contain" />
+              <img src="logo.png" alt="MunimJi" class="h-4 w-auto object-contain" />
             </div>
             <div id="ppOwnerName" class="text-base font-extrabold">मेरा खाता</div>
             <div class="text-[11px] text-slate-300">निजी लेन-देन विवरण पर्ची</div>
@@ -1090,7 +1092,6 @@
             <div id="ppTypeBadge" class="text-amber-300 font-bold mt-0.5">विवरण</div>
           </div>
         </div>
-        <div class="mj-parchi-zigzag"></div>
 
         <div class="p-4 space-y-2.5 text-xs">
           <div class="flex justify-between py-1 border-b border-slate-100">
@@ -1122,7 +1123,7 @@
         <div class="mj-parchi-footer-wrap">
           <div class="mj-parchi-powered">
             <span>Powered by</span>
-            <img src="logo.png" crossorigin="anonymous" alt="MunimJi" />
+            <img src="logo.png" alt="MunimJi" />
             <span>• Developed by <strong>Cool Art®</strong></span>
           </div>
           <div class="mj-parchi-black-strip">
@@ -1142,7 +1143,7 @@
     </div>
   </div>
 
-  <!-- MODAL: Profile Edit (Shop Name & Full Address PRO-only) -->
+  <!-- MODAL: Profile Edit -->
   <div id="profileModal" class="fixed inset-0 bg-black/45 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 w-full max-w-md rounded-3xl shadow-2xl border border-black/[0.08] p-6 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-200">
@@ -1151,7 +1152,7 @@
       </div>
       <div class="space-y-3.5">
         <div class="flex items-center gap-3 bg-amber-50 border border-amber-200 p-3 rounded-2xl">
-          <img id="modalAvatarPreview" src="favicon.png" crossorigin="anonymous" alt="Preview" class="w-11 h-11 rounded-full object-cover bg-white border border-amber-300 hidden" />
+          <img id="modalAvatarPreview" src="favicon.png" alt="Preview" class="w-11 h-11 rounded-full object-cover bg-white border border-amber-300 hidden" />
           <div id="modalAvatarInitial" class="w-11 h-11 rounded-full bg-[#071B36] text-amber-300 font-bold flex items-center justify-center text-sm">M</div>
           <div class="text-xs min-w-0">
             <div id="modalEmailText" class="font-bold truncate"></div>
@@ -1213,19 +1214,30 @@
     </div>
   </div>
 
-  <!-- MODAL 1: Billing + Live Modern Parchi Preview -->
+  <!-- MODAL 1: Billing + Party Dropdown + Live Modern Parchi Preview -->
   <div id="billingModal" class="fixed inset-0 bg-black/45 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white text-slate-900 w-full max-w-4xl rounded-3xl shadow-2xl border border-black/[0.08] p-5 sm:p-6 max-h-[92vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-200">
-        <h3 class="text-lg font-bold">नया बिल व पर्ची</h3>
+        <div>
+          <h3 class="text-lg font-bold">नया बिल व पर्ची</h3>
+          <p class="text-[11px] text-slate-500">सेव किए गए ग्राहक चुनें या नया नाम डालकर तुरंत पर्ची बनाएं</p>
+        </div>
         <button type="button" class="close-modal text-slate-500 hover:text-slate-900 text-2xl leading-none">&times;</button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-6 space-y-3.5">
+        <div class="lg:col-span-6 space-y-3">
+          <!-- Saved Party Selector -->
+          <div class="bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+            <label class="block text-[11px] font-bold text-[#071B36] mb-1">पार्टी / ग्राहक चुनें (सेव की गई सूची से)</label>
+            <select id="billPartySelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+              <option value="">-- नया / सामान्य ग्राहक (या नीचे नाम लिखें) --</option>
+            </select>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold mb-1">ग्राहक का नाम (PRO पर्ची में दिखेगा)</label>
+              <label class="block text-xs font-semibold mb-1">ग्राहक का नाम</label>
               <div class="voice-wrap">
                 <input type="text" id="billCustomerName" placeholder="जैसे: राम कुमार" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
                 <button type="button" data-voice-target="billCustomerName" class="mic-btn" title="बोलकर लिखें">🎤</button>
@@ -1266,7 +1278,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">बिल नंबर</label>
-              <input type="text" id="billNumberInput" value="Nov'26/001" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50" />
+              <input type="text" id="billNumberInput" value="Dec'26/001" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50" />
             </div>
           </div>
 
@@ -1289,19 +1301,18 @@
           <div id="liveBillParchiCapture" class="mj-parchi-sheet">
             <div class="mj-parchi-top flex justify-between items-start gap-3">
               <div>
-                <div class="inline-flex items-center gap-1.5 bg-white px-2 py-0.5 rounded-md mb-1.5">
-                  <img src="logo.png" crossorigin="anonymous" alt="MunimJi" class="h-4 w-auto object-contain" />
+                <div class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg mb-1.5 shadow-sm">
+                  <img src="logo.png" alt="MunimJi" class="h-4 w-auto object-contain" />
                 </div>
-                <div id="parchiShopTitle" class="text-base font-extrabold leading-snug">MunimJi खाता</div>
+                <div id="parchiShopTitle" class="text-base font-extrabold leading-snug">MunimJi पर्ची</div>
                 <div id="parchiShopSub" class="text-[11px] text-slate-300 mt-0.5"></div>
               </div>
               <div id="parchiRightMeta" class="text-right text-[11px]">
-                <div class="font-bold text-amber-300">Bill No: <span id="parchiBillNo">Nov'26/001</span></div>
+                <div class="font-bold text-amber-300">Bill No: <span id="parchiBillNo">Dec'26/001</span></div>
                 <div id="parchiDateTime" class="text-slate-200 mt-0.5"></div>
                 <div id="parchiCustomerBadge" class="mt-1 inline-block bg-white/15 px-2 py-0.5 rounded-full text-[10px] font-semibold">ग्राहक: सामान्य</div>
               </div>
             </div>
-            <div class="mj-parchi-zigzag"></div>
 
             <div class="p-4 space-y-3">
               <div class="flex justify-between text-[11px] font-bold text-slate-500 border-b border-slate-200 pb-1.5">
@@ -1346,7 +1357,7 @@
             <div class="mj-parchi-footer-wrap">
               <div class="mj-parchi-powered">
                 <span>Powered by</span>
-                <img src="logo.png" crossorigin="anonymous" alt="MunimJi" />
+                <img src="logo.png" alt="MunimJi" />
                 <span>• Developed by <strong>Cool Art®</strong></span>
               </div>
               <div class="mj-parchi-black-strip">
@@ -1359,46 +1370,74 @@
     </div>
   </div>
 
-  <!-- MODAL 2: Add Customer -->
+  <!-- MODAL 2: Add Customer + Saved Customers List Underneath -->
   <div id="customerModal" class="fixed inset-0 bg-black/45 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white text-slate-900 w-full max-w-md rounded-3xl shadow-2xl border border-black/[0.08] p-6">
-      <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-200">
-        <h3 class="text-lg font-bold">नया ग्राहक जोड़ें</h3>
-        <button type="button" class="close-modal text-slate-500 hover:text-slate-900 text-2xl leading-none">&times;</button>
-      </div>
-      <div class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold mb-1">ग्राहक का नाम</label>
-          <div class="voice-wrap">
-            <input type="text" id="modalCustomerName" placeholder="जैसे: राम कुमार" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
-            <button type="button" data-voice-target="modalCustomerName" class="mic-btn" title="बोलकर लिखें">🎤</button>
+    <div class="bg-white text-slate-900 w-full max-w-lg rounded-3xl shadow-2xl border border-black/[0.08] p-6 max-h-[90vh] overflow-y-auto space-y-5">
+      <div>
+        <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-200">
+          <div class="flex items-center gap-2">
+            <h3 class="text-lg font-bold">नया ग्राहक जोड़ें</h3>
+            <span id="modalCustomerBadgeCount" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#079D76]">कुल: 0</span>
+          </div>
+          <button type="button" class="close-modal text-slate-500 hover:text-slate-900 text-2xl leading-none">&times;</button>
+        </div>
+        <div class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">ग्राहक का नाम</label>
+            <div class="voice-wrap">
+              <input type="text" id="modalCustomerName" placeholder="जैसे: राम कुमार" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              <button type="button" data-voice-target="modalCustomerName" class="mic-btn" title="बोलकर लिखें">🎤</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">मोबाइल नंबर</label>
+              <input type="tel" id="modalCustomerMobile" maxlength="15" placeholder="9458600000" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">बकाया उधार (₹)</label>
+              <input type="number" id="modalCustomerAmount" min="0" step="any" placeholder="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+          <div id="duplicateMobileWarning" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold"></div>
+          <div class="flex gap-3 pt-1">
+            <button type="button" class="close-modal w-1/2 bg-slate-100 text-slate-800 font-semibold py-2.5 rounded-full text-sm">रद्द करें</button>
+            <button type="button" id="saveCustomerBtn" class="w-1/2 bg-[#079D76] text-white font-semibold py-2.5 rounded-full text-sm">सुरक्षित करें</button>
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">मोबाइल नंबर</label>
-          <input type="tel" id="modalCustomerMobile" maxlength="15" placeholder="9458600000" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          <div id="duplicateMobileWarning" class="hidden mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold"></div>
+      </div>
+
+      <!-- Saved Parties / Customers List Directly Underneath -->
+      <div class="border-t border-slate-200 pt-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs font-extrabold text-[#071B36]">📋 सभी सेव किए गए ग्राहक / पार्टी की सूची</span>
+          <span class="text-[11px] text-slate-500">क्लिक करके सीधा बिल बनाएं</span>
         </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">बकाया उधार (₹)</label>
-          <input type="number" id="modalCustomerAmount" min="0" step="any" placeholder="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
-        </div>
-        <div class="flex gap-3 pt-2">
-          <button type="button" class="close-modal w-1/2 bg-slate-100 text-slate-800 font-semibold py-2.5 rounded-full text-sm">रद्द करें</button>
-          <button type="button" id="saveCustomerBtn" class="w-1/2 bg-[#079D76] text-white font-semibold py-2.5 rounded-full text-sm">सुरक्षित करें</button>
+        <div id="savedPartiesMiniList" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+          <p class="text-xs text-slate-400 italic text-center py-4">अभी कोई ग्राहक दर्ज नहीं है।</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: Khata List -->
+  <!-- MODAL 3: Khata List + Saved Bills List -->
   <div id="khataModal" class="fixed inset-0 bg-black/45 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white text-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl border border-black/[0.08] p-6 max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-200">
-        <h3 class="text-lg font-bold">डिजिटल उधार खाता</h3>
+    <div class="bg-white text-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl border border-black/[0.08] p-6 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+        <div>
+          <h3 class="text-lg font-bold">डिजिटल उधार खाता व बिल सूची</h3>
+          <p class="text-xs text-slate-500">ग्राहकों का बकाया और बनाए गए सभी बिलों की पर्ची यहाँ देखें</p>
+        </div>
         <button type="button" class="close-modal text-slate-500 hover:text-slate-900 text-2xl leading-none">&times;</button>
       </div>
-      <div class="overflow-x-auto">
+
+      <div class="flex gap-2 text-xs">
+        <button type="button" id="tabKhataCustomersBtn" class="px-3.5 py-1.5 rounded-full font-bold bg-[#071B36] text-white">ग्राहक उधार सूची</button>
+        <button type="button" id="tabKhataBillsBtn" class="px-3.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-800">बनाए गए बिल (<span id="khataTabBillCount">0</span>)</button>
+      </div>
+
+      <!-- Tab 1: Customers Table -->
+      <div id="khataCustomersPane" class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-slate-100 text-slate-800 text-xs uppercase">
@@ -1412,6 +1451,11 @@
             <tr><td colspan="4" class="p-5 text-center text-slate-400 italic">अभी कोई ग्राहक नहीं जोड़ा गया है।</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- Tab 2: Saved Bills List -->
+      <div id="khataBillsPane" class="hidden space-y-2 max-h-80 overflow-y-auto">
+        <p class="text-xs text-slate-400 italic text-center py-6">अभी तक कोई बिल सेव नहीं हुआ है।</p>
       </div>
     </div>
   </div>
@@ -1427,8 +1471,8 @@
       <div id="reminderParchiCapture" class="mj-parchi-sheet">
         <div class="mj-parchi-top flex justify-between items-start gap-2">
           <div>
-            <div class="inline-flex items-center gap-1.5 bg-white px-2 py-0.5 rounded-md mb-1.5">
-              <img src="logo.png" crossorigin="anonymous" alt="MunimJi" class="h-4 w-auto object-contain" />
+            <div class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg mb-1.5 shadow-sm">
+              <img src="logo.png" alt="MunimJi" class="h-4 w-auto object-contain" />
             </div>
             <div id="remShopName" class="text-base font-extrabold">MunimJi खाता</div>
             <div id="remShopPhone" class="text-[11px] text-slate-300"></div>
@@ -1438,7 +1482,6 @@
             <div class="text-amber-300 font-bold mt-0.5">उधार विवरण</div>
           </div>
         </div>
-        <div class="mj-parchi-zigzag"></div>
 
         <div class="p-4 space-y-3 text-xs">
           <div id="remCustRow" class="flex justify-between py-1 border-b border-slate-100">
@@ -1470,7 +1513,7 @@
         <div class="mj-parchi-footer-wrap">
           <div class="mj-parchi-powered">
             <span>Powered by</span>
-            <img src="logo.png" crossorigin="anonymous" alt="MunimJi" />
+            <img src="logo.png" alt="MunimJi" />
             <span>• Developed by <strong>Cool Art®</strong></span>
           </div>
           <div class="mj-parchi-black-strip">
@@ -1615,15 +1658,15 @@
             <div class="ruled-page-top">
               <div>
                 <div class="flex items-center gap-2 mb-1.5">
-                  <img src="logo.png" crossorigin="anonymous" alt="MunimJi" class="h-5 w-auto object-contain" />
+                  <img src="logo.png" alt="MunimJi" class="h-5 w-auto object-contain" />
                 </div>
                 <div id="needListSheetTitle" class="font-extrabold text-[#071B36] text-lg leading-snug">स्टॉक भरने / वेंडर से मंगाने वाले सामान की सूची</div>
                 <div id="hindiCopyShopLabel" class="text-xs font-semibold text-[#475569] mt-0.5">MunimJi खाता</div>
               </div>
               <div id="ruledDateMetaBox" class="ruled-date-card">
-                <div id="hindiCopyDayLabel" class="text-[11px] font-bold text-[#0F294A]">शनिवार</div>
-                <div id="hindiCopyDate" class="text-xs font-extrabold text-[#DC2626]">21/11/2026</div>
-                <div id="hindiCopyTimeLabel" class="text-[10.5px] font-bold text-[#475569]">09:06 AM</div>
+                <div id="hindiCopyDayLabel" class="text-[11px] font-bold text-[#0F294A]">शुक्रवार</div>
+                <div id="hindiCopyDate" class="text-xs font-extrabold text-[#DC2626]">04/12/2026</div>
+                <div id="hindiCopyTimeLabel" class="text-[10.5px] font-bold text-[#475569]">02:08 PM</div>
               </div>
             </div>
 
@@ -1640,7 +1683,7 @@
             <div class="mj-parchi-footer-wrap">
               <div class="mj-parchi-powered">
                 <span>Powered by</span>
-                <img src="logo.png" crossorigin="anonymous" alt="MunimJi" />
+                <img src="logo.png" alt="MunimJi" />
                 <span>• Developed by <strong>Cool Art®</strong></span>
               </div>
               <div class="mj-parchi-black-strip">
@@ -1657,18 +1700,18 @@
   <footer class="mj-fixed-footer" role="contentinfo">
     <div class="mj-ff-inner">
       <div class="mj-ff-left">
-        <img src="cool art logo.png" crossorigin="anonymous" alt="Cool Art" class="mj-ff-coolart-img" />
+        <img src="cool art logo.png" alt="Cool Art" class="mj-ff-coolart-img" />
         <span class="mj-ff-copy">© 2026 <strong>Cool Art®</strong>. All Rights Reserved.</span>
         <span class="mj-ff-sep">|</span>
         <a href="tel:+919458614610" class="mj-ff-phone">📞 Helpline: +91 9458614610</a>
       </div>
       <div class="mj-ff-right">
         <span>Powered by</span>
-        <img src="logo.png" crossorigin="anonymous" alt="MunimJi by Cool Art®" class="mj-ff-mj-img" />
+        <img src="logo.png" alt="MunimJi by Cool Art®" class="mj-ff-mj-img" />
         <span>• Developed by <strong>Cool Art®</strong></span>
       </div>
     </div>
-    <div class="mj-build-version">Build v1.9 · Updated 21 Nov 2026</div>
+    <div class="mj-build-version">Build v2.0 · Updated 04 Dec 2026</div>
   </footer>
 
   <script type="module">
@@ -1688,7 +1731,13 @@
       serverTimestamp
     } from "./firebase-config.js";
 
-    // Frontend Deterrence (Blocks right-click & DevTools shortcuts while keeping inputs & buttons usable)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Frontend Deterrence
     document.addEventListener("contextmenu", (e) => {
       if (!["INPUT", "TEXTAREA"].includes(e.target.tagName)) e.preventDefault();
     });
@@ -1706,6 +1755,7 @@
     let currentUser = null;
     let currentProfile = null;
     let existingCustomers = [];
+    let savedBills = [];
     let duplicateConfirmedFor = "";
     let currentBillItems = [];
 
@@ -1751,7 +1801,7 @@
             setTimeout(() => {
               splashEl.classList.add("fade-out");
               setTimeout(() => splashEl.classList.add("hidden"), 480);
-            }, 2400);
+            }, 2200);
           }
         }
       } else {
@@ -1766,7 +1816,6 @@
       }
     }
 
-    // Immediate startup check if cached category is shopkeeper
     try {
       if (localStorage.getItem("mj_last_category") === "shop") {
         updateCategoryFaviconAndSplash("shop", true);
@@ -1805,7 +1854,6 @@
       return { dayName, dateStr, timeStr };
     }
 
-    // Live Digital Clock Updater
     function updateDigitalClock() {
       const now = new Date();
       const { dayName, dateStr } = getHindiDayDateTime(now);
@@ -1822,7 +1870,6 @@
     updateDigitalClock();
     setInterval(updateDigitalClock, 15000);
 
-    // Auto-Rotating Nature Hero Banner
     const natureSlides = [
       {
         url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
@@ -1857,7 +1904,6 @@
       natureQuoteEl.textContent = item.quote;
     }, 10000);
 
-    // Theme Switcher
     function syncThemeAvailabilityForTier() {
       const pro = isProAccount();
       document.getElementById("proThemeNotice").classList.toggle("hidden", pro);
@@ -1915,7 +1961,7 @@
       });
     });
 
-    // Continuous Voice Input with Wave Animation
+    // Voice Input
     let activeRecognition = null;
     let activeMicBtn = null;
 
@@ -2034,53 +2080,83 @@
       });
     }
 
-    async function waitForImagesLoaded(containerEl) {
-      const imgs = Array.from(containerEl.querySelectorAll("img"));
+    // Inline Data-URL Conversion for Local Logos so html2canvas NEVER drops logo.png
+    let cachedLogoDataUrl = "";
+    async function getLocalLogoDataUrl() {
+      if (cachedLogoDataUrl) return cachedLogoDataUrl;
+      try {
+        const res = await fetch("logo.png");
+        const blob = await res.blob();
+        cachedLogoDataUrl = await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(reader.result || "");
+          reader.onerror = () => resolve("");
+          reader.readAsDataURL(blob);
+        });
+      } catch (_) {}
+      return cachedLogoDataUrl;
+    }
+
+    async function shareOrDownloadElementAsImage(elementId, filenameBase) {
+      const target = document.getElementById(elementId);
+      if (!target || typeof html2canvas === "undefined") return;
+
+      const dataUrl = await getLocalLogoDataUrl();
+      const imgs = Array.from(target.querySelectorAll("img"));
+      const origSrcs = imgs.map((img) => img.getAttribute("src"));
+
+      if (dataUrl) {
+        imgs.forEach((img) => {
+          if ((img.getAttribute("src") || "").includes("logo.png")) {
+            img.src = dataUrl;
+          }
+        });
+      }
+
       await Promise.all(
         imgs.map((img) => {
           if (img.complete && img.naturalWidth > 0) return Promise.resolve();
           return new Promise((resolve) => {
             img.addEventListener("load", resolve, { once: true });
             img.addEventListener("error", resolve, { once: true });
-            setTimeout(resolve, 1200);
+            setTimeout(resolve, 1000);
           });
         })
       );
-    }
 
-    async function shareOrDownloadElementAsImage(elementId, filenameBase) {
-      const target = document.getElementById(elementId);
-      if (!target || typeof html2canvas === "undefined") return;
-      await waitForImagesLoaded(target);
-
-      const canvas = await html2canvas(target, {
-        scale: 2,
-        useCORS: true,
-        allowTaint: false,
-        backgroundColor: "#FFFFFF"
-      });
-      canvas.toBlob(async (blob) => {
-        if (!blob) return;
-        const file = new File([blob], `${filenameBase}.png`, { type: "image/png" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({
-              files: [file],
-              title: "MunimJi Parchi",
-              text: "MunimJi डिजिटल पर्ची"
-            });
-            return;
-          } catch (_) {}
-        }
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${filenameBase}.png`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-      }, "image/png");
+      try {
+        const canvas = await html2canvas(target, {
+          scale: 2,
+          backgroundColor: "#FFFFFF",
+          logging: false
+        });
+        canvas.toBlob(async (blob) => {
+          if (!blob) return;
+          const file = new File([blob], `${filenameBase}.png`, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: "MunimJi Parchi",
+                text: "MunimJi डिजिटल पर्ची"
+              });
+              return;
+            } catch (_) {}
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${filenameBase}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+        }, "image/png");
+      } finally {
+        imgs.forEach((img, i) => {
+          if (origSrcs[i]) img.src = origSrcs[i];
+        });
+      }
     }
 
     function isBlockedUser() {
@@ -2098,7 +2174,8 @@
 
     function requireProFeature(msgText) {
       if (isProAccount()) return true;
-      alert(`${msgText}\nयह सुविधा PRO खाते में उपलब्ध है। PRO के लिए +91 9458614610 पर संपर्क करें।`);
+      alert(`${msgText}
+यह सुविधा PRO खाते में उपलब्ध है। PRO के लिए +91 9458614610 पर संपर्क करें।`);
       return false;
     }
 
@@ -2141,17 +2218,30 @@
       btn.addEventListener("click", () => switchInfoTab(btn.getAttribute("data-switch-info")));
     });
 
-    function openBillingWithRefresh() {
+    function openBillingWithRefresh(prefillCust = null) {
       if (guardBlockedAction()) return;
+      syncPartySelectorsUI();
+      if (prefillCust) {
+        document.getElementById("billPartySelect").value = prefillCust.id || "";
+        document.getElementById("billCustomerName").value = prefillCust.name || "";
+        document.getElementById("billCustomerMobile").value = prefillCust.mobile || "";
+      }
       renderLiveBillParchi();
       openModal("billingModal");
     }
 
-    document.getElementById("openBillingCardBtn").addEventListener("click", openBillingWithRefresh);
+    window.startBillForParty = function (custId) {
+      const found = existingCustomers.find((c) => c.id === custId);
+      closeAllModals();
+      openBillingWithRefresh(found || null);
+    };
+
+    document.getElementById("openBillingCardBtn").addEventListener("click", () => openBillingWithRefresh(null));
     document.getElementById("openCustomerBtn").addEventListener("click", () => {
       if (!guardBlockedAction()) {
         duplicateConfirmedFor = "";
         checkDuplicateMobile();
+        syncPartySelectorsUI();
         openModal("customerModal");
       }
     });
@@ -2164,6 +2254,70 @@
         openModal("stockModal");
       }
     });
+
+    // Khata Tabs (Customers vs Saved Bills)
+    document.getElementById("tabKhataCustomersBtn").addEventListener("click", () => {
+      document.getElementById("khataCustomersPane").classList.remove("hidden");
+      document.getElementById("khataBillsPane").classList.add("hidden");
+      document.getElementById("tabKhataCustomersBtn").className = "px-3.5 py-1.5 rounded-full font-bold bg-[#071B36] text-white";
+      document.getElementById("tabKhataBillsBtn").className = "px-3.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-800";
+    });
+    document.getElementById("tabKhataBillsBtn").addEventListener("click", () => {
+      document.getElementById("khataCustomersPane").classList.add("hidden");
+      document.getElementById("khataBillsPane").classList.remove("hidden");
+      document.getElementById("tabKhataBillsBtn").className = "px-3.5 py-1.5 rounded-full font-bold bg-[#071B36] text-white";
+      document.getElementById("tabKhataCustomersBtn").className = "px-3.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-800";
+    });
+
+    // Party Select Dropdown in Billing Modal
+    document.getElementById("billPartySelect").addEventListener("change", (e) => {
+      const selectedId = e.target.value;
+      const party = existingCustomers.find((c) => c.id === selectedId);
+      if (party) {
+        document.getElementById("billCustomerName").value = party.name || "";
+        document.getElementById("billCustomerMobile").value = party.mobile || "";
+      } else {
+        document.getElementById("billCustomerName").value = "";
+        document.getElementById("billCustomerMobile").value = "";
+      }
+      renderLiveBillParchi();
+    });
+
+    function syncPartySelectorsUI() {
+      const count = existingCustomers.length;
+      document.getElementById("totalCustomersCountDisplay").textContent = String(count);
+      document.getElementById("modalCustomerBadgeCount").textContent = `कुल: ${count}`;
+
+      const selectEl = document.getElementById("billPartySelect");
+      const currentVal = selectEl.value;
+      selectEl.innerHTML =
+        '<option value="">-- नया / सामान्य ग्राहक (या नीचे नाम लिखें) --</option>' +
+        existingCustomers
+          .map((c) => `<option value="${c.id}">${c.name} (${c.mobile}) — बकाया ₹${Number(c.balance || 0).toFixed(0)}</option>`)
+          .join("");
+      if (currentVal) selectEl.value = currentVal;
+
+      const miniList = document.getElementById("savedPartiesMiniList");
+      if (!existingCustomers.length) {
+        miniList.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-4">अभी कोई ग्राहक दर्ज नहीं है।</p>';
+      } else {
+        miniList.innerHTML = existingCustomers
+          .map(
+            (c) => `
+            <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-slate-900 truncate">${c.name}</div>
+                <div class="text-[11px] text-slate-500">📞 ${c.mobile} · बकाया: <strong class="text-rose-600">₹${Number(c.balance || 0).toFixed(0)}</strong></div>
+              </div>
+              <button type="button" onclick="window.startBillForParty('${c.id}')" class="bg-[#071B36] text-amber-300 text-[10.5px] font-bold px-3 py-1.5 rounded-full flex-shrink-0">
+                बिल बनाएं →
+              </button>
+            </div>
+          `
+          )
+          .join("");
+      }
+    }
 
     function openProfileEditor(focusUpi = false) {
       if (!currentUser) return;
@@ -2403,9 +2557,15 @@
       document.getElementById("ppAmountVal").textContent = `₹${Number(item.amount || 0).toFixed(2)}`;
       document.getElementById("ppAmountVal").className = `text-lg font-extrabold ${isRec ? "text-emerald-700" : "text-rose-700"}`;
 
-      const waMsg = `*${ownerName} — निजी लेन-देन विवरण*\nनाम: ${item.personName}${item.place ? ` (${item.place})` : ""}\nप्रकार: ${
+      const waMsg = `*${ownerName} — निजी लेन-देन विवरण*
+नाम: ${item.personName}${item.place ? ` (${item.place})` : ""}
+प्रकार: ${
         isRec ? "रुपये लेने हैं" : "रुपये देने हैं"
-      }\nराशि: *₹${Number(item.amount || 0).toFixed(2)}*\nतारीख: ${item.txDate || "-"}${item.note ? `\nविवरण: ${item.note}` : ""}\n_Powered by MunimJi • Developed by Cool Art®_`;
+      }
+राशि: *₹${Number(item.amount || 0).toFixed(2)}*
+तारीख: ${item.txDate || "-"}${item.note ? `
+विवरण: ${item.note}` : ""}
+_Powered by MunimJi • Developed by Cool Art®_`;
       const cleanPhone = String(item.phone || "").replace(/\D/g, "");
       document.getElementById("ppWhatsappLink").href = cleanPhone.length >= 10
         ? `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(waMsg)}`
@@ -2547,7 +2707,6 @@
       document.getElementById("modalCustomerName").value = "";
       document.getElementById("modalCustomerMobile").value = "";
       document.getElementById("modalCustomerAmount").value = "";
-      closeAllModals();
     });
 
     // Live Modern Bill Parchi Builder
@@ -2563,7 +2722,7 @@
       const addressText = pro && currentProfile?.shopAddress ? currentProfile.shopAddress.trim() : "";
       const phone = currentProfile?.phone || "9458614610";
       const custName = document.getElementById("billCustomerName").value.trim() || "सामान्य";
-      const billNo = document.getElementById("billNumberInput").value.trim() || "Nov'26/001";
+      const billNo = document.getElementById("billNumberInput").value.trim() || "Dec'26/001";
       const { itemsSum, extra, grandTotal } = getBillTotals();
 
       document.getElementById("parchiShopTitle").textContent = shopTitle;
@@ -2638,22 +2797,50 @@
       document.getElementById(id).addEventListener("input", renderLiveBillParchi);
     });
 
-    async function maybeSyncBillToKhata(grandTotal) {
-      const addToKhata = document.getElementById("addBillToKhataCheck").checked;
-      if (!addToKhata || !currentUser || grandTotal <= 0) return;
-      const custName = document.getElementById("billCustomerName").value.trim();
+    async function recordSavedBillAndSyncKhata(grandTotal, extra) {
+      if (!currentUser || !currentBillItems.length) return;
+      const custName = document.getElementById("billCustomerName").value.trim() || "सामान्य ग्राहक";
       const custMobile = document.getElementById("billCustomerMobile").value.replace(/\D/g, "");
-      if (!custName || custMobile.length < 10) {
-        alert("उधार खाते में जोड़ने के लिए ग्राहक का नाम और 10 अंकों का मोबाइल नंबर ज़रूरी है।");
-        return;
-      }
-      await addDoc(collection(db, "customers"), {
+      const billNo = document.getElementById("billNumberInput").value.trim() || `Dec'26/${String(savedBills.length + 1).padStart(3, "0")}`;
+      const { dayName, dateStr, timeStr } = getHindiDayDateTime(new Date());
+
+      await addDoc(collection(db, "bills"), {
         ownerUid: currentUser.uid,
-        name: custName,
-        mobile: custMobile,
-        balance: grandTotal,
-        createdAt: serverTimestamp()
-      });
+        billNo,
+        customerName: custName,
+        customerMobile: custMobile,
+        items: currentBillItems.map((x) => ({ ...x })),
+        extraCharges: extra,
+        grandTotal,
+        dayName,
+        dateStr,
+        timeStr,
+        createdAt: serverTimestamp(),
+        createdAtMs: Date.now()
+      }).catch(() => {});
+
+      const addToKhata = document.getElementById("addBillToKhataCheck").checked;
+      if (addToKhata && grandTotal > 0) {
+        if (!custName || custMobile.length < 10) {
+          alert("उधार खाते में जोड़ने के लिए ग्राहक का नाम और 10 अंकों का मोबाइल नंबर ज़रूरी है।");
+          return;
+        }
+        const existing = existingCustomers.find((c) => String(c.mobile || "").replace(/\D/g, "") === custMobile);
+        if (existing) {
+          await updateDoc(doc(db, "customers", existing.id), {
+            balance: Number(existing.balance || 0) + grandTotal,
+            updatedAt: serverTimestamp()
+          });
+        } else {
+          await addDoc(collection(db, "customers"), {
+            ownerUid: currentUser.uid,
+            name: custName,
+            mobile: custMobile,
+            balance: grandTotal,
+            createdAt: serverTimestamp()
+          });
+        }
+      }
     }
 
     document.getElementById("shareBillImageBtn").addEventListener("click", async () => {
@@ -2661,8 +2848,8 @@
         alert("कृपया कम से कम एक आइटम जोड़ें।");
         return;
       }
-      const { grandTotal } = getBillTotals();
-      await maybeSyncBillToKhata(grandTotal);
+      const { extra, grandTotal } = getBillTotals();
+      await recordSavedBillAndSyncKhata(grandTotal, extra);
       renderLiveBillParchi();
       const billNo = (document.getElementById("billNumberInput").value.trim() || "parchi").replace(/[^a-zA-Z0-9_-]/g, "_");
       await shareOrDownloadElementAsImage("liveBillParchiCapture", `MunimJi_${billNo}`);
@@ -2675,30 +2862,54 @@
       }
       const pro = isProAccount();
       const { itemsSum, extra, grandTotal } = getBillTotals();
-      await maybeSyncBillToKhata(grandTotal);
+      await recordSavedBillAndSyncKhata(grandTotal, extra);
 
       const shopTitle = pro && currentProfile?.shopName ? currentProfile.shopName.trim() : "MunimJi पर्ची";
-      const addrLine = pro && currentProfile?.shopAddress ? `\nपता: ${currentProfile.shopAddress.trim()}` : "";
+      const addrLine = pro && currentProfile?.shopAddress ? `
+पता: ${currentProfile.shopAddress.trim()}` : "";
       const custName = document.getElementById("billCustomerName").value.trim() || "ग्राहक";
       const custMobile = document.getElementById("billCustomerMobile").value.replace(/\D/g, "");
-      const billNo = document.getElementById("billNumberInput").value.trim() || "Nov'26/001";
-      const upiLine = pro && currentProfile?.upiId ? `\nUPI: ${currentProfile.upiId}` : "";
+      const billNo = document.getElementById("billNumberInput").value.trim() || "Dec'26/001";
+      const upiLine = pro && currentProfile?.upiId ? `
+UPI: ${currentProfile.upiId}` : "";
 
-      let msg = `*${shopTitle}*${addrLine}\n`;
+      let msg = `*${shopTitle}*${addrLine}
+`;
       if (pro) {
-        msg += `Bill No: ${billNo} (${formatNowLabel()})\nग्राहक: ${custName}\n`;
+        msg += `Bill No: ${billNo} (${formatNowLabel()})
+ग्राहक: ${custName}
+`;
       }
-      msg += `------------------\n`;
+      msg += `------------------
+`;
       currentBillItems.forEach((i, idx) => {
-        msg += `${idx + 1}. ${i.name}${i.qty ? ` (${i.qty})` : ""} : ₹${i.price}\n`;
+        msg += `${idx + 1}. ${i.name}${i.qty ? ` (${i.qty})` : ""} : ₹${i.price}
+`;
       });
-      msg += `------------------\nसामान योग: ₹${itemsSum}\nअतिरिक्त चार्ज: + ₹${extra}\n*कुल योग: ₹${grandTotal}*${upiLine}\n_Powered by MunimJi • Developed by Cool Art®_`;
+      msg += `------------------
+सामान योग: ₹${itemsSum}
+अतिरिक्त चार्ज: + ₹${extra}
+*कुल योग: ₹${grandTotal}*${upiLine}
+_Powered by MunimJi • Developed by Cool Art®_`;
 
       const url = custMobile.length >= 10
         ? `https://wa.me/91${custMobile}?text=${encodeURIComponent(msg)}`
         : `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
       window.open(url, "_blank");
     });
+
+    window.loadSavedBillIntoParchi = function (billId) {
+      const b = savedBills.find((x) => x.id === billId);
+      if (!b) return;
+      currentBillItems = Array.isArray(b.items) ? b.items.map((x) => ({ ...x })) : [];
+      document.getElementById("billCustomerName").value = b.customerName || "";
+      document.getElementById("billCustomerMobile").value = b.customerMobile || "";
+      document.getElementById("billExtraCharges").value = b.extraCharges || 0;
+      document.getElementById("billNumberInput").value = b.billNo || "Dec'26/001";
+      closeAllModals();
+      renderLiveBillParchi();
+      openModal("billingModal");
+    };
 
     // Reminder Parchi Handler
     window.openReminderParchi = function (name, mobile, balance) {
@@ -2728,11 +2939,15 @@
 
       renderQrInto("remQrCanvas", "remQrBox", "remUpiLabel", pro ? (currentProfile?.upiId || "") : "", shopTitle, numBal);
 
-      let waText = `*${shopTitle} — बकाया उधार विवरण*\n`;
-      if (pro) waText += `नाम: ${name}\n`;
+      let waText = `*${shopTitle} — बकाया उधार विवरण*
+`;
+      if (pro) waText += `नाम: ${name}
+`;
       waText += `कुल बकाया: *₹${numBal.toFixed(2)}*${
-        pro && currentProfile?.upiId ? `\nUPI ID: ${currentProfile.upiId}` : ""
-      }\n_Powered by MunimJi • Developed by Cool Art®_`;
+        pro && currentProfile?.upiId ? `
+UPI ID: ${currentProfile.upiId}` : ""
+      }
+_Powered by MunimJi • Developed by Cool Art®_`;
       const cleanMob = String(mobile || "").replace(/\D/g, "");
       document.getElementById("shareReminderWaLink").href = cleanMob.length >= 10
         ? `https://wa.me/91${cleanMob}?text=${encodeURIComponent(waText)}`
@@ -2767,7 +2982,7 @@
       document.getElementById("entryDesc").value = "";
     });
 
-    // Persistent Editable Vendor Stock / Need List
+    // Vendor Stock / Need List
     async function persistCurrentNeedList() {
       if (!currentUser) return;
       const now = new Date();
@@ -2989,15 +3204,22 @@
       const listTitles = getPositiveListTitles();
       const vendorPhone = document.getElementById("vendorWhatsappInput").value.replace(/\D/g, "");
 
-      let msg = `*${listTitles.sheetTitle}*\n*${titlePart}*\n`;
+      let msg = `*${listTitles.sheetTitle}*
+*${titlePart}*
+`;
       if (pro) {
-        msg += `दिन व तारीख: ${nowInfo.dayName}, ${nowInfo.dateStr} (${nowInfo.timeStr})\n`;
+        msg += `दिन व तारीख: ${nowInfo.dayName}, ${nowInfo.dateStr} (${nowInfo.timeStr})
+`;
       }
-      msg += `------------------\n`;
+      msg += `------------------
+`;
       needItemsList.forEach((s, idx) => {
-        msg += `${idx + 1}. ${s.item} — *${s.qty}*\n`;
+        msg += `${idx + 1}. ${s.item} — *${s.qty}*
+`;
       });
-      msg += `------------------\n_Powered by MunimJi • Developed by Cool Art®_\n_हर तरह के सॉफ्टवेयर व वेबसाइट बनवाने के लिए संपर्क करें: Cool Art® · +91 9458614610_`;
+      msg += `------------------
+_Powered by MunimJi • Developed by Cool Art®_
+_हर तरह के सॉफ्टवेयर व वेबसाइट बनवाने के लिए संपर्क करें: Cool Art® · +91 9458614610_`;
 
       const url = vendorPhone.length >= 10
         ? `https://wa.me/91${vendorPhone}?text=${encodeURIComponent(msg)}`
@@ -3032,18 +3254,57 @@
               <td class="p-3 font-semibold">${data.name}</td>
               <td class="p-3 text-slate-500">${data.mobile}</td>
               <td class="p-3 font-bold text-red-600">₹${bal.toFixed(2)}</td>
-              <td class="p-3 text-right">
-                <button type="button" onclick="window.openReminderParchi('${safeName}', '${safeMobile}', ${bal})" class="bg-emerald-50 text-[#079D76] border border-emerald-200 px-3 py-1 rounded-full text-xs font-bold hover:bg-emerald-100">
+              <td class="p-3 text-right space-x-1">
+                <button type="button" onclick="window.startBillForParty('${d.id}')" class="bg-slate-100 text-slate-800 px-2.5 py-1 rounded-full text-xs font-bold hover:bg-slate-200">
+                  + बिल
+                </button>
+                <button type="button" onclick="window.openReminderParchi('${safeName}', '${safeMobile}', ${bal})" class="bg-emerald-50 text-[#079D76] border border-emerald-200 px-2.5 py-1 rounded-full text-xs font-bold hover:bg-emerald-100">
                   पर्ची / रिमाइंडर
                 </button>
               </td>
             </tr>
           `);
         });
+        syncPartySelectorsUI();
         document.getElementById("totalUdharDisplay").textContent = `₹${totalUdhar.toLocaleString("en-IN", { minimumFractionDigits: 2 })}`;
         document.getElementById("customerTableBody").innerHTML = rows.length
           ? rows.join("")
           : '<tr><td colspan="4" class="p-5 text-center text-slate-400 italic">अभी कोई ग्राहक नहीं जोड़ा गया है।</td></tr>';
+      });
+
+      onSnapshot(query(collection(db, "bills"), where("ownerUid", "==", uid)), (snap) => {
+        const list = [];
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        savedBills = list;
+
+        document.getElementById("totalBillsCountDisplay").textContent = String(savedBills.length);
+        document.getElementById("khataTabBillCount").textContent = String(savedBills.length);
+        document.getElementById("billNumberInput").value = `Dec'26/${String(savedBills.length + 1).padStart(3, "0")}`;
+
+        const billsPane = document.getElementById("khataBillsPane");
+        if (!savedBills.length) {
+          billsPane.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-6">अभी तक कोई बिल सेव नहीं हुआ है।</p>';
+        } else {
+          billsPane.innerHTML = savedBills
+            .map(
+              (b) => `
+              <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-[#071B36] truncate">${b.customerName || "ग्राहक"} · <span class="text-[#079D76]">${b.billNo || ""}</span></div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">${b.dateStr || ""} ${b.timeStr || ""} · ${(b.items || []).length} सामान</div>
+                </div>
+                <div class="text-right flex-shrink-0">
+                  <div class="text-sm font-extrabold text-slate-900">₹${Number(b.grandTotal || 0).toFixed(0)}</div>
+                  <button type="button" onclick="window.loadSavedBillIntoParchi('${b.id}')" class="mt-1 text-[10.5px] font-bold bg-[#071B36] text-amber-300 px-2.5 py-0.5 rounded-full">
+                    पर्ची खोलें
+                  </button>
+                </div>
+              </div>
+            `
+            )
+            .join("");
+        }
       });
 
       onSnapshot(query(collection(db, "cashbook"), where("ownerUid", "==", uid)), (snap) => {
