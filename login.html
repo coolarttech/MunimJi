@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#071B36" />
-  <title>लॉगिन करें — MunimJi by Cool Art®</title>
+  <title>लॉगिन — MunimJi by Cool Art®</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="manifest" href="manifest.json" />
@@ -20,8 +20,9 @@
       word-spacing: normal;
       font-stretch: normal;
     }
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
       min-height: 100vh;
       background: #FFFFFF;
       color: #0F172A;
@@ -29,16 +30,17 @@
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    /* Clean Header matching demo.jpg (No top green strip) */
+    /* Clean Header with Home Button on Right */
     .login-header {
       background: #FFFFFF;
       border-bottom: 1px solid #E2E8F0;
       padding: 10px 16px;
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
     }
     .login-header-in {
       max-width: 1120px;
@@ -59,30 +61,35 @@
       object-fit: contain;
       display: block;
     }
-    .back-site-link {
+    .home-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 13px;
-      font-weight: 700;
-      color: #334155;
-      text-decoration: none;
-      padding: 6px 10px;
-      border-radius: 999px;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .back-site-link:hover {
-      background: #F1F5F9;
+      font-weight: 800;
       color: #071B36;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .home-nav-btn:hover {
+      background: #E2E8F0;
+      border-color: #94A3B8;
     }
 
-    /* Shutter Stage with Slow Pastel Orbit & Center Malik Photo */
+    /* Shutter Stage with Slow Pastel Orbit & Malik Aligned to Bottom Edge */
     .shutter-stage {
       position: relative;
       width: 100%;
       flex: 1;
-      min-height: 430px;
-      background: #F8FAFC;
+      min-height: 410px;
+      background: #E5E7EB;
       overflow: hidden;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
     }
     .shutter-bg-img {
@@ -95,66 +102,74 @@
       z-index: 1;
     }
 
-    /* Slow Motion Pastel Orbit Ring */
-    .orbit-layer {
+    /* Shared Center Anchor for Orbit Ring & Malik Photo */
+    .showcase-anchor {
       position: relative;
-      z-index: 2;
+      z-index: 3;
+      --orbit-diam: 320px;
+      --card-w: 114px;
+      --card-h: 36px;
       width: 100%;
       height: 100%;
-      min-height: 430px;
+      min-height: 410px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
     }
-    .orbit-wheel {
-      position: relative;
-      --wheel-size: 310px;
-      --pill-w: 92px;
-      --pill-h: 34px;
-      width: var(--wheel-size);
-      height: var(--wheel-size);
-      border-radius: 9999px;
-      border: 1px dashed rgba(15, 41, 74, 0.16);
-      animation: slowOrbitSpin 28s linear infinite;
-    }
-    @media (min-width: 640px) {
-      .orbit-wheel {
-        --wheel-size: 420px;
-        --pill-w: 118px;
-        --pill-h: 38px;
+    @media (min-width: 768px) {
+      .showcase-anchor {
+        --orbit-diam: 440px;
+        --card-w: 132px;
+        --card-h: 40px;
       }
     }
-    .orbit-item {
+
+    /* Slow Motion Pastel Orbit Ring Centered on Malik */
+    .orbit-ring {
+      position: absolute;
+      bottom: calc(clamp(255px, 44vh, 380px) * 0.48 - var(--orbit-diam) / 2);
+      left: 50%;
+      width: var(--orbit-diam);
+      height: var(--orbit-diam);
+      margin-left: calc(var(--orbit-diam) / -2);
+      border-radius: 9999px;
+      border: 1px dashed rgba(15, 41, 74, 0.22);
+      z-index: 2;
+      animation: slowOrbitSpin 32s linear infinite;
+    }
+    .orbit-slot {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: var(--pill-w);
-      height: var(--pill-h);
-      margin-top: calc(var(--pill-h) / -2);
-      margin-left: calc(var(--pill-w) / -2);
-      transform: rotate(var(--deg)) translateY(calc(var(--wheel-size) / -2)) rotate(calc(var(--deg) * -1));
+      width: var(--card-w);
+      height: var(--card-h);
+      margin-top: calc(var(--card-h) / -2);
+      margin-left: calc(var(--card-w) / -2);
+      transform: rotate(var(--deg)) translateY(calc(var(--orbit-diam) / -2)) rotate(calc(var(--deg) * -1));
     }
-    .orbit-pill {
+    .orbit-card {
       width: 100%;
       height: 100%;
-      border-radius: 9999px;
-      background: var(--bg-pastel, #E0F2FE);
+      border-radius: 12px;
+      background: var(--pastel-bg, #E0F2FE);
       color: #0F172A;
       border: 1.5px solid #FFFFFF;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14);
       font-size: 10px;
       font-weight: 800;
+      line-height: 1.15;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 6px;
+      text-align: center;
+      padding: 2px 7px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      animation: slowCounterSpin 28s linear infinite;
+      animation: slowCounterSpin 32s linear infinite;
     }
-    @media (min-width: 640px) {
-      .orbit-pill { font-size: 11px; }
+    @media (min-width: 768px) {
+      .orbit-card { font-size: 11px; }
     }
     @keyframes slowOrbitSpin {
       from { transform: rotate(0deg); }
@@ -165,75 +180,104 @@
       to { transform: rotate(-360deg); }
     }
 
-    /* Malik Photo standing cleanly in center */
-    .malik-center-box {
+    /* Malik Photo Strictly Aligned to Bottom of Stage across Mobile & Desktop */
+    .malik-bottom-aligned {
       position: relative;
       z-index: 4;
-      margin-left: calc(var(--wheel-size, 310px) * -1);
       display: flex;
       align-items: flex-end;
       justify-content: center;
       pointer-events: none;
+      line-height: 0;
     }
-    .malik-center-box img {
-      height: clamp(270px, 46vh, 410px);
+    .malik-bottom-aligned img {
+      height: clamp(255px, 44vh, 380px);
       width: auto;
       object-fit: contain;
+      object-position: bottom center;
       display: block;
-      filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.18));
+      filter: drop-shadow(0 10px 20px rgba(15, 23, 42, 0.18));
     }
 
-    /* Bottom Google Sign-In & Footer Section matching demo.jpg */
+    /* Compact Google Login & Fixed Footer */
     .login-bottom-area {
       background: #FFFFFF;
-      padding: 20px 16px 24px;
+      padding: 14px 16px 68px;
       text-align: center;
-      border-top: 1px solid #F1F5F9;
+      border-top: 1px solid #E2E8F0;
       position: relative;
       z-index: 10;
     }
+    .login-heading-sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: #071B36;
+      margin: 0 0 10px;
+    }
     .google-pill-btn {
-      width: min(440px, 100%);
+      width: min(320px, 88%);
       margin: 0 auto;
       background: #FFFFFF;
       color: #1E293B;
       border: 1.5px solid #CBD5E1;
       border-radius: 9999px;
-      padding: 13px 20px;
-      font-size: 15px;
+      padding: 9px 16px;
+      font-size: 13.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
       transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
     }
     .google-pill-btn:hover {
-      border-color: #94A3B8;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+      border-color: #64748B;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
     .google-pill-btn:active {
       transform: scale(0.99);
     }
+    .account-warning-note {
+      width: min(460px, 94%);
+      margin: 10px auto 0;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #475569;
+      font-weight: 600;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
     .status-note {
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 11.5px;
       color: #DC2626;
       font-weight: 600;
-      min-height: 16px;
+      min-height: 14px;
     }
-    .login-footer-copy {
-      margin-top: 14px;
-      font-size: 12px;
+
+    /* Fixed Bottom Footer Bar */
+    .login-fixed-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: #FFFFFF;
+      border-top: 1px solid #E2E8F0;
+      padding: 7px 12px;
+      text-align: center;
+      font-size: 11px;
       color: #334155;
       font-weight: 600;
-      line-height: 1.6;
+      line-height: 1.4;
     }
     .powered-line {
-      margin-top: 4px;
-      font-size: 12px;
+      margin-top: 2px;
+      font-size: 11px;
       color: #334155;
       font-weight: 700;
       display: inline-flex;
@@ -243,7 +287,7 @@
       flex-wrap: wrap;
     }
     .powered-line img {
-      height: 16px;
+      height: 14px;
       width: auto;
       object-fit: contain;
       vertical-align: middle;
@@ -256,24 +300,26 @@
       <a href="index.html" class="brand-home-link" aria-label="MunimJi Home">
         <img src="logo.png" alt="MunimJi by Cool Art®" />
       </a>
-      <a href="index.html" class="back-site-link">← मुख्य वेबसाइट पर जाएं</a>
+      <a href="index.html" class="home-nav-btn">🏠 होम</a>
     </div>
   </header>
 
   <section class="shutter-stage" aria-label="MunimJi Shutter Showcase">
     <img src="Shutter copy.jpg" alt="Shop Shutter" class="shutter-bg-img" />
 
-    <div class="orbit-layer">
-      <div id="loginOrbitWheel" class="orbit-wheel"></div>
-      <div class="malik-center-box">
+    <div class="showcase-anchor">
+      <div id="loginOrbitWheel" class="orbit-ring"></div>
+      <div class="malik-bottom-aligned">
         <img src="malik photo.png" alt="MunimJi" />
       </div>
     </div>
   </section>
 
   <div class="login-bottom-area">
+    <div class="login-heading-sub">लॉगिन — MunimJi by Cool Art®</div>
+
     <button type="button" id="googleLoginBtn" class="google-pill-btn">
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
         <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.92z"/>
         <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
         <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
@@ -284,15 +330,19 @@
 
     <div id="loginStatusMsg" class="status-note"></div>
 
-    <div class="login-footer-copy">
-      <div>© 2026 Cool Art®. All Rights Reserved.</div>
-      <div class="powered-line">
-        <span>Powered by</span>
-        <img src="logo.png" alt="MunimJi" />
-        <span>• Developed by <strong>Cool Art®</strong></span>
-      </div>
+    <div class="account-warning-note">
+      ⚠️ ध्यान दें: आपका खाता और सारा डेटा उसी Google ID से जुड़ा रहता है जिससे आपने शुरुआत में साइन-अप किया था। दूसरी ID से लॉगिन करने पर पुराना डेटा नहीं दिखेगा, इसलिए हमेशा उसी ID का उपयोग करें।
     </div>
   </div>
+
+  <footer class="login-fixed-footer" role="contentinfo">
+    <div>© 2026 Cool Art®. All Rights Reserved.</div>
+    <div class="powered-line">
+      <span>Powered by</span>
+      <img src="logo.png" alt="MunimJi" />
+      <span>• Developed by <strong>Cool Art®</strong></span>
+    </div>
+  </footer>
 
   <script>
     if ('serviceWorker' in navigator) {
@@ -321,7 +371,7 @@
       wheel.innerHTML = items
         .map((it, idx) => {
           const deg = (360 / items.length) * idx;
-          return `<div class="orbit-item" style="--deg:${deg}deg;"><div class="orbit-pill" style="--bg-pastel:${it.bg};">${it.label}</div></div>`;
+          return `<div class="orbit-slot" style="--deg:${deg}deg;"><div class="orbit-card" style="--bg-pastel:${it.bg};">${it.label}</div></div>`;
         })
         .join("");
     })();
